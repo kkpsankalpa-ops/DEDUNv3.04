@@ -26,12 +26,19 @@
         if (anim === 'off') {
           document.documentElement.classList.add('anim-intensity-off');
         }
-        // Dedun 4 opens once in its new look. Older themes stay in Appearance.
+        // Dedun 4 opens once in its new look
         if (!localStorage.getItem('dedun_look')) {
           localStorage.setItem('ledger_theme_preset', 'dedun');
           localStorage.setItem('dedun_look', '4');
         }
-        document.documentElement.setAttribute('data-theme-preset', localStorage.getItem('ledger_theme_preset') || 'dedun');
+        // Presets from before the worlds, and the world that replaced each
+        var moved = { nebula: 'cosmic', cosmic_ledger: 'cosmic', neo_ledger: 'city', premium_slate: 'city', cool_mint: 'ocean', terracotta_bazaar: 'sunset', passbook_gold: 'sunset', vivid: 'dedun' };
+        var preset = localStorage.getItem('ledger_theme_preset') || 'dedun';
+        if (moved[preset]) {
+          preset = moved[preset];
+          localStorage.setItem('ledger_theme_preset', preset);
+        }
+        document.documentElement.setAttribute('data-theme-preset', preset);
         var theme = localStorage.getItem('ledger_theme') || 'dark';
         var isDark = theme === 'dark' || (theme === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
@@ -1102,848 +1109,22 @@
        ========================================================= */
 
     /* --- 1. PASSBOOK GOLD (Classic Heritage Ledger) --- */
-    [data-theme-preset="passbook_gold"] .hero-ledger-card,
-    [data-theme-preset="passbook_gold"] .settings-group-card,
-    [data-theme-preset="passbook_gold"] .form-panel,
-    [data-theme-preset="passbook_gold"] .chart-card,
-    [data-theme-preset="passbook_gold"] .summary-card,
-    [data-theme-preset="passbook_gold"] .safe-to-spend-card,
-    [data-theme-preset="passbook_gold"] .passbook-table-card,
-    [data-theme-preset="passbook_gold"] .safe-stat-card {
-      border-color: rgba(201, 166, 107, 0.3) !important;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.42), 0 0 8px rgba(201, 166, 107, 0.1) !important;
-    }
-    body.has-custom-wallpaper[data-theme-preset="passbook_gold"] .ledger-page {
-      box-shadow: 0 10px 36px 0 rgba(0, 0, 0, 0.5), 0 0 18px rgba(201, 166, 107, 0.18) !important;
-    }
-    body.has-custom-wallpaper[data-theme-preset="passbook_gold"] .hero-ledger-card,
-    body.has-custom-wallpaper[data-theme-preset="passbook_gold"] .settings-group-card,
-    body.has-custom-wallpaper[data-theme-preset="passbook_gold"] .form-panel,
-    body.has-custom-wallpaper[data-theme-preset="passbook_gold"] .chart-card,
-    body.has-custom-wallpaper[data-theme-preset="passbook_gold"] .summary-card,
-    body.has-custom-wallpaper[data-theme-preset="passbook_gold"] .safe-to-spend-card,
-    body.has-custom-wallpaper[data-theme-preset="passbook_gold"] .passbook-table-card {
-      border-color: rgba(201, 166, 107, 0.42) !important;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45), 0 0 12px rgba(201, 166, 107, 0.22) !important;
-    }
-    body.has-custom-wallpaper[data-theme-preset="passbook_gold"] .hero-balance,
-    body.has-custom-wallpaper[data-theme-preset="passbook_gold"] .safe-val-number,
-    body.has-custom-wallpaper[data-theme-preset="passbook_gold"] .passbook-amount,
-    body.has-custom-wallpaper[data-theme-preset="passbook_gold"] .stat-val {
-      text-shadow: 0 2px 10px rgba(201, 166, 107, 0.32);
-    }
-    [data-theme-preset="passbook_gold"] .category-chip.selected {
-      background: #c9a66b !important;
-      color: #12100b !important;
-      border-color: #dfc28d !important;
-      box-shadow: 0 2px 10px rgba(201, 166, 107, 0.4) !important;
-    }
-    [data-theme-preset="passbook_gold"] .category-chip.selected .category-chip-icon svg {
-      stroke: #12100b !important;
-    }
-    [data-theme-preset="passbook_gold"] .category-chip:hover {
-      border-color: rgba(201, 166, 107, 0.55);
-    }
-    [data-theme-preset="passbook_gold"] .safe-status-pill.status-on-track {
-      background: rgba(74, 222, 128, 0.15) !important;
-      color: #4ade80 !important;
-      border: 1px solid rgba(74, 222, 128, 0.35) !important;
-    }
-    [data-theme-preset="passbook_gold"] .safe-status-pill.status-approaching {
-      background: rgba(251, 191, 36, 0.15) !important;
-      color: #fbbf24 !important;
-      border: 1px solid rgba(251, 191, 36, 0.35) !important;
-    }
-    [data-theme-preset="passbook_gold"] .safe-status-pill.status-over {
-      background: rgba(239, 83, 80, 0.15) !important;
-      color: #ef5350 !important;
-      border: 1px solid rgba(239, 83, 80, 0.35) !important;
-    }
-    [data-theme-preset="passbook_gold"] .app-splash-screen {
-      background-color: #1c1b17;
-    }
-    [data-theme="light"][data-theme-preset="passbook_gold"] .app-splash-screen,
-    [data-theme-preset="passbook_gold"][data-theme="light"] .app-splash-screen {
-      background-color: #ece6dc !important;
-    }
-    [data-theme-preset="passbook_gold"] .app-splash-halo {
-      background: radial-gradient(circle, rgba(201, 166, 107, 0.28) 0%, rgba(201, 166, 107, 0) 70%) !important;
-    }
-    [data-theme-preset="passbook_gold"] .app-splash-logo-img {
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), 0 0 20px rgba(201, 166, 107, 0.35) !important;
-    }
-    [data-theme-preset="passbook_gold"] .app-splash-brand-title {
-      color: #c9a66b !important;
-      font-family: var(--font-serif, 'Newsreader', Georgia, serif) !important;
-    }
-    [data-theme-preset="passbook_gold"] .btn-tags-toggle {
-      color: #c9a66b;
-      text-decoration-color: rgba(201, 166, 107, 0.45);
-    }
-    [data-theme-preset="passbook_gold"] .btn-tags-toggle:hover {
-      color: #dfc28d;
-      text-decoration-color: #dfc28d;
-    }
 
     /* --- 2. NEO LEDGER (Cyber Blue Glow & High Contrast) --- */
-    [data-theme-preset="neo_ledger"],
-    [data-theme-preset="neo_ledger"] body,
-    body[data-theme-preset="neo_ledger"] {
-      background-color: #0A0A0F !important;
-      background-image: radial-gradient(circle at 100% 0%, rgba(61, 127, 255, 0.18) 0%, rgba(61, 127, 255, 0.04) 40%, transparent 60%) !important;
-      background-attachment: fixed;
-      background-repeat: no-repeat;
-    }
-    [data-theme-preset="neo_ledger"] .hero-ledger-card,
-    [data-theme-preset="neo_ledger"] .settings-group-card,
-    [data-theme-preset="neo_ledger"] .form-panel,
-    [data-theme-preset="neo_ledger"] .chart-card,
-    [data-theme-preset="neo_ledger"] .summary-card,
-    [data-theme-preset="neo_ledger"] .safe-to-spend-card,
-    [data-theme-preset="neo_ledger"] .passbook-table-card,
-    [data-theme-preset="neo_ledger"] .safe-stat-card {
-      border-color: rgba(61, 127, 255, 0.35) !important;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 12px rgba(61, 127, 255, 0.18) !important;
-    }
-    body.has-custom-wallpaper[data-theme-preset="neo_ledger"] .ledger-page {
-      box-shadow: 0 10px 36px 0 rgba(0, 0, 0, 0.5), 0 0 20px rgba(61, 127, 255, 0.22) !important;
-    }
-    body.has-custom-wallpaper[data-theme-preset="neo_ledger"] .hero-ledger-card,
-    body.has-custom-wallpaper[data-theme-preset="neo_ledger"] .settings-group-card,
-    body.has-custom-wallpaper[data-theme-preset="neo_ledger"] .form-panel,
-    body.has-custom-wallpaper[data-theme-preset="neo_ledger"] .chart-card,
-    body.has-custom-wallpaper[data-theme-preset="neo_ledger"] .summary-card,
-    body.has-custom-wallpaper[data-theme-preset="neo_ledger"] .safe-to-spend-card,
-    body.has-custom-wallpaper[data-theme-preset="neo_ledger"] .passbook-table-card {
-      border-color: rgba(61, 127, 255, 0.44) !important;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45), 0 0 14px rgba(61, 127, 255, 0.25) !important;
-    }
-    body.has-custom-wallpaper[data-theme-preset="neo_ledger"] .hero-balance,
-    body.has-custom-wallpaper[data-theme-preset="neo_ledger"] .safe-val-number,
-    body.has-custom-wallpaper[data-theme-preset="neo_ledger"] .passbook-amount,
-    body.has-custom-wallpaper[data-theme-preset="neo_ledger"] .stat-val {
-      text-shadow: 0 2px 14px rgba(61, 127, 255, 0.45);
-    }
-    [data-theme-preset="neo_ledger"] .action-icon-circle,
-    [data-theme-preset="neo_ledger"] .hero-quick-links .quick-link-btn {
-      border-radius: 9999px;
-      box-shadow: 0 0 12px rgba(61, 127, 255, 0.35);
-      border-color: rgba(61, 127, 255, 0.45);
-    }
-    [data-theme-preset="neo_ledger"] .btn-safe-spend-pill {
-      border-radius: 9999px;
-      box-shadow: 0 0 10px rgba(61, 127, 255, 0.3);
-      border-color: rgba(61, 127, 255, 0.4);
-    }
-    [data-theme-preset="neo_ledger"] .category-chip {
-      font-family: 'Inter', sans-serif !important;
-    }
-    [data-theme-preset="neo_ledger"] .category-chip.selected {
-      background: #3d7fff !important;
-      color: #ffffff !important;
-      border-color: #70a1ff !important;
-      box-shadow: 0 0 14px rgba(61, 127, 255, 0.6), 0 2px 6px rgba(0, 0, 0, 0.4) !important;
-      font-family: 'Inter', sans-serif !important;
-    }
-    [data-theme-preset="neo_ledger"] .category-chip.selected .category-chip-icon svg {
-      stroke: #ffffff !important;
-    }
-    [data-theme-preset="neo_ledger"] .category-chip:hover {
-      border-color: rgba(61, 127, 255, 0.55);
-      color: #ffffff;
-    }
-    [data-theme-preset="neo_ledger"] .safe-status-pill.status-on-track {
-      background: rgba(0, 229, 255, 0.14) !important;
-      color: #00e5ff !important;
-      border: 1px solid rgba(0, 229, 255, 0.4) !important;
-      box-shadow: 0 0 8px rgba(0, 229, 255, 0.2) !important;
-    }
-    [data-theme-preset="neo_ledger"] .safe-status-pill.status-approaching {
-      background: rgba(255, 209, 102, 0.14) !important;
-      color: #ffd166 !important;
-      border: 1px solid rgba(255, 209, 102, 0.4) !important;
-    }
-    [data-theme-preset="neo_ledger"] .safe-status-pill.status-over {
-      background: rgba(255, 92, 92, 0.14) !important;
-      color: #ff5c5c !important;
-      border: 1px solid rgba(255, 92, 92, 0.4) !important;
-      box-shadow: 0 0 8px rgba(255, 92, 92, 0.2) !important;
-    }
-    [data-theme-preset="neo_ledger"] .app-splash-screen {
-      background-color: #0A0A0F !important;
-      background-image: radial-gradient(circle at 50% 40%, rgba(61, 127, 255, 0.22) 0%, rgba(10, 10, 15, 0) 70%) !important;
-    }
-    [data-theme-preset="neo_ledger"] .app-splash-halo {
-      background: radial-gradient(circle, rgba(61, 127, 255, 0.35) 0%, rgba(61, 127, 255, 0) 70%) !important;
-    }
-    [data-theme-preset="neo_ledger"] .app-splash-logo-img {
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 24px rgba(61, 127, 255, 0.45) !important;
-    }
-    [data-theme-preset="neo_ledger"] .app-splash-brand-title {
-      color: #3d7fff !important;
-      font-family: 'Inter', system-ui, sans-serif !important;
-      letter-spacing: 0.2em;
-    }
-    [data-theme-preset="neo_ledger"] .btn-tags-toggle {
-      color: #3d7fff;
-      text-decoration-color: rgba(61, 127, 255, 0.45);
-      font-family: 'Inter', sans-serif;
-    }
-    [data-theme-preset="neo_ledger"] .btn-tags-toggle:hover {
-      color: #70a1ff;
-      text-decoration-color: #70a1ff;
-    }
-    [data-theme-preset="neo_ledger"] .safe-pill-badge.status-overdue {
-      border-radius: 9999px;
-      font-family: var(--font-mono);
-      box-shadow: 0 0 10px rgba(255, 92, 92, 0.4);
-    }
 
     /* --- 3. NEBULA (Cosmic Violet & Starfield Radiance) --- */
-    [data-theme-preset="nebula"],
-    [data-theme-preset="nebula"] body,
-    body[data-theme-preset="nebula"] {
-      background: linear-gradient(180deg, #1A0A2E 0%, #0D0317 100%) !important;
-      background-attachment: fixed;
-    }
-    [data-theme-preset="nebula"] .hero-ledger-card,
-    [data-theme-preset="nebula"] .settings-group-card,
-    [data-theme-preset="nebula"] .form-panel,
-    [data-theme-preset="nebula"] .chart-card,
-    [data-theme-preset="nebula"] .summary-card,
-    [data-theme-preset="nebula"] .safe-to-spend-card,
-    [data-theme-preset="nebula"] .passbook-table-card,
-    [data-theme-preset="nebula"] .safe-stat-card {
-      border-color: rgba(178, 75, 243, 0.32) !important;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 14px rgba(178, 75, 243, 0.22) !important;
-    }
-    body.has-custom-wallpaper[data-theme-preset="nebula"] .ledger-page {
-      box-shadow: 0 10px 36px 0 rgba(0, 0, 0, 0.52), 0 0 22px rgba(178, 75, 243, 0.25) !important;
-    }
-    body.has-custom-wallpaper[data-theme-preset="nebula"] .hero-ledger-card,
-    body.has-custom-wallpaper[data-theme-preset="nebula"] .settings-group-card,
-    body.has-custom-wallpaper[data-theme-preset="nebula"] .form-panel,
-    body.has-custom-wallpaper[data-theme-preset="nebula"] .chart-card,
-    body.has-custom-wallpaper[data-theme-preset="nebula"] .summary-card,
-    body.has-custom-wallpaper[data-theme-preset="nebula"] .safe-to-spend-card,
-    body.has-custom-wallpaper[data-theme-preset="nebula"] .passbook-table-card {
-      border-color: rgba(178, 75, 243, 0.44) !important;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45), 0 0 16px rgba(178, 75, 243, 0.28) !important;
-    }
-    body.has-custom-wallpaper[data-theme-preset="nebula"] .hero-balance,
-    body.has-custom-wallpaper[data-theme-preset="nebula"] .safe-val-number,
-    body.has-custom-wallpaper[data-theme-preset="nebula"] .passbook-amount,
-    body.has-custom-wallpaper[data-theme-preset="nebula"] .stat-val {
-      text-shadow: 0 2px 14px rgba(178, 75, 243, 0.45);
-    }
-    [data-theme-preset="nebula"] .theme-choice-card.active,
-    [data-theme-preset="nebula"] .theme-preset-card.active,
-    [data-theme-preset="nebula"] .segmented-toggle-btn.active,
-    [data-theme-preset="nebula"] .nav-tab-btn.active {
-      box-shadow: 0 0 12px rgba(178, 75, 243, 0.35) !important;
-    }
-    .nebula-cosmic-bg-accent {
-      display: none;
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      width: 100px;
-      height: 100px;
-      pointer-events: none;
-      opacity: 0.22;
-      z-index: 1;
-    }
-    [data-theme-preset="nebula"] .tab-page-section[data-section="home"] .nebula-cosmic-bg-accent {
-      display: block;
-    }
-    body.has-custom-wallpaper[data-theme-preset="nebula"] .nebula-cosmic-bg-accent {
-      opacity: 0.48 !important;
-      filter: drop-shadow(0 0 8px rgba(178, 75, 243, 0.6)) !important;
-    }
-    [data-theme-preset="nebula"] .category-chip {
-      font-family: 'Outfit', sans-serif !important;
-    }
-    [data-theme-preset="nebula"] .category-chip.selected {
-      background: #b24bf3 !important;
-      color: #ffffff !important;
-      border-color: #d18aff !important;
-      box-shadow: 0 0 14px rgba(178, 75, 243, 0.6), 0 2px 6px rgba(0, 0, 0, 0.4) !important;
-      font-family: 'Outfit', sans-serif !important;
-    }
-    [data-theme-preset="nebula"] .category-chip.selected .category-chip-icon svg {
-      stroke: #ffffff !important;
-    }
-    [data-theme-preset="nebula"] .category-chip:hover {
-      border-color: rgba(178, 75, 243, 0.55);
-      color: #ffffff;
-    }
-    [data-theme-preset="nebula"] .safe-status-pill.status-on-track {
-      background: rgba(0, 245, 212, 0.14) !important;
-      color: #00f5d4 !important;
-      border: 1px solid rgba(0, 245, 212, 0.4) !important;
-      box-shadow: 0 0 8px rgba(0, 245, 212, 0.2) !important;
-    }
-    [data-theme-preset="nebula"] .safe-status-pill.status-approaching {
-      background: rgba(255, 183, 3, 0.14) !important;
-      color: #ffb703 !important;
-      border: 1px solid rgba(255, 183, 3, 0.4) !important;
-    }
-    [data-theme-preset="nebula"] .safe-status-pill.status-over {
-      background: rgba(255, 67, 101, 0.14) !important;
-      color: #ff4365 !important;
-      border: 1px solid rgba(255, 67, 101, 0.4) !important;
-      box-shadow: 0 0 8px rgba(255, 67, 101, 0.2) !important;
-    }
-    [data-theme-preset="nebula"] .app-splash-screen {
-      background: linear-gradient(180deg, #1A0A2E 0%, #0D0317 100%) !important;
-    }
-    [data-theme-preset="nebula"] .app-splash-halo {
-      background: radial-gradient(circle, rgba(178, 75, 243, 0.38) 0%, rgba(178, 75, 243, 0) 70%) !important;
-    }
-    [data-theme-preset="nebula"] .app-splash-logo-img {
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 24px rgba(178, 75, 243, 0.48) !important;
-    }
-    [data-theme-preset="nebula"] .app-splash-brand-title {
-      color: #b24bf3 !important;
-      font-family: 'Outfit', sans-serif !important;
-    }
-    [data-theme-preset="nebula"] .btn-tags-toggle {
-      color: #b24bf3;
-      text-decoration-color: rgba(178, 75, 243, 0.45);
-      font-family: 'Outfit', sans-serif;
-    }
-    [data-theme-preset="nebula"] .btn-tags-toggle:hover {
-      color: #d18aff;
-      text-decoration-color: #d18aff;
-    }
-    [data-theme-preset="nebula"] .safe-pill-badge.status-overdue {
-      border-radius: 9999px;
-      font-family: var(--font-mono);
-      box-shadow: 0 0 12px rgba(255, 67, 101, 0.45);
-    }
 
     /* --- 4. TERRACOTTA BAZAAR (Warm Earth, Rust & Organic Curves) --- */
-    [data-theme-preset="terracotta_bazaar"],
-    [data-theme-preset="terracotta_bazaar"] body,
-    body[data-theme-preset="terracotta_bazaar"] {
-      background-color: #F5EBE0 !important;
-      color: #3b2a22 !important;
-    }
-    [data-theme-preset="terracotta_bazaar"] .hero-ledger-card,
-    [data-theme-preset="terracotta_bazaar"] .settings-group-card,
-    [data-theme-preset="terracotta_bazaar"] .form-panel,
-    [data-theme-preset="terracotta_bazaar"] .chart-card,
-    [data-theme-preset="terracotta_bazaar"] .summary-card,
-    [data-theme-preset="terracotta_bazaar"] .safe-to-spend-card,
-    [data-theme-preset="terracotta_bazaar"] .passbook-table-card,
-    [data-theme-preset="terracotta_bazaar"] .safe-stat-card {
-      border-radius: 18px !important;
-      background: #FDFBF7 !important;
-      border: 1px solid rgba(193, 98, 45, 0.22) !important;
-      box-shadow: 0 4px 18px rgba(135, 78, 48, 0.08) !important;
-    }
-    body.has-custom-wallpaper[data-theme-preset="terracotta_bazaar"] .ledger-page {
-      box-shadow: 0 10px 36px 0 rgba(0, 0, 0, 0.38), 0 0 18px rgba(193, 98, 45, 0.18) !important;
-    }
-    body.has-custom-wallpaper[data-theme-preset="terracotta_bazaar"] .hero-ledger-card,
-    body.has-custom-wallpaper[data-theme-preset="terracotta_bazaar"] .settings-group-card,
-    body.has-custom-wallpaper[data-theme-preset="terracotta_bazaar"] .form-panel,
-    body.has-custom-wallpaper[data-theme-preset="terracotta_bazaar"] .chart-card,
-    body.has-custom-wallpaper[data-theme-preset="terracotta_bazaar"] .summary-card,
-    body.has-custom-wallpaper[data-theme-preset="terracotta_bazaar"] .safe-to-spend-card,
-    body.has-custom-wallpaper[data-theme-preset="terracotta_bazaar"] .passbook-table-card {
-      border-radius: 18px !important;
-      border-color: rgba(193, 98, 45, 0.38) !important;
-      box-shadow: 0 4px 18px rgba(135, 78, 48, 0.15) !important;
-    }
-    body.has-custom-wallpaper[data-theme-preset="terracotta_bazaar"] .hero-balance,
-    body.has-custom-wallpaper[data-theme-preset="terracotta_bazaar"] .safe-val-number,
-    body.has-custom-wallpaper[data-theme-preset="terracotta_bazaar"] .passbook-amount,
-    body.has-custom-wallpaper[data-theme-preset="terracotta_bazaar"] .stat-val {
-      text-shadow: 0 2px 10px rgba(193, 98, 45, 0.28);
-    }
-    [data-theme-preset="terracotta_bazaar"] .brand-wordmark,
-    [data-theme-preset="terracotta_bazaar"] .header-title-text,
-    [data-theme-preset="terracotta_bazaar"] .serif-title {
-      font-family: 'Playfair Display', Georgia, serif !important;
-      letter-spacing: 0.01em;
-    }
     /* Strictly never use decorative fonts for data */
-    [data-theme-preset="terracotta_bazaar"] .label,
-    [data-theme-preset="terracotta_bazaar"] .desc,
-    [data-theme-preset="terracotta_bazaar"] td,
-    [data-theme-preset="terracotta_bazaar"] th,
-    [data-theme-preset="terracotta_bazaar"] input,
-    [data-theme-preset="terracotta_bazaar"] button,
-    [data-theme-preset="terracotta_bazaar"] body {
-      font-family: 'Work Sans', system-ui, -apple-system, sans-serif !important;
-    }
     /* Softer rounded corners consistent with its softer aesthetic */
-    [data-theme-preset="terracotta_bazaar"] .category-chip {
-      border-radius: 12px !important;
-      font-family: 'Work Sans', sans-serif !important;
-    }
-    [data-theme-preset="terracotta_bazaar"] .category-chip.selected {
-      background: #c1622d !important;
-      color: #ffffff !important;
-      border-color: #d97843 !important;
-      border-radius: 12px !important;
-      box-shadow: 0 3px 12px rgba(193, 98, 45, 0.35) !important;
-      font-family: 'Work Sans', sans-serif !important;
-    }
-    [data-theme-preset="terracotta_bazaar"] .category-chip.selected .category-chip-icon svg {
-      stroke: #ffffff !important;
-    }
-    [data-theme-preset="terracotta_bazaar"] .category-chip:hover {
-      border-color: rgba(193, 98, 45, 0.55);
-    }
-    [data-theme-preset="terracotta_bazaar"] .safe-status-pill.status-on-track {
-      background: rgba(46, 125, 50, 0.12) !important;
-      color: #2e7d32 !important;
-      border: 1px solid rgba(46, 125, 50, 0.3) !important;
-      border-radius: 8px !important;
-      font-family: 'Work Sans', sans-serif !important;
-    }
-    [data-theme-preset="terracotta_bazaar"] .safe-status-pill.status-approaching {
-      background: rgba(217, 119, 6, 0.12) !important;
-      color: #d97706 !important;
-      border: 1px solid rgba(217, 119, 6, 0.3) !important;
-      border-radius: 8px !important;
-      font-family: 'Work Sans', sans-serif !important;
-    }
-    [data-theme-preset="terracotta_bazaar"] .safe-status-pill.status-over {
-      background: rgba(216, 67, 21, 0.12) !important;
-      color: #d84315 !important;
-      border: 1px solid rgba(216, 67, 21, 0.3) !important;
-      border-radius: 8px !important;
-      font-family: 'Work Sans', sans-serif !important;
-    }
-    [data-theme-preset="terracotta_bazaar"] .app-splash-screen {
-      background-color: #1c1511;
-    }
-    [data-theme="light"][data-theme-preset="terracotta_bazaar"] .app-splash-screen,
-    [data-theme-preset="terracotta_bazaar"][data-theme="light"] .app-splash-screen {
-      background-color: #F5EBE0 !important;
-    }
-    [data-theme-preset="terracotta_bazaar"] .app-splash-halo {
-      background: radial-gradient(circle, rgba(193, 98, 45, 0.3) 0%, rgba(193, 98, 45, 0) 70%) !important;
-    }
-    [data-theme-preset="terracotta_bazaar"] .app-splash-logo-img {
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), 0 0 20px rgba(193, 98, 45, 0.32) !important;
-    }
-    [data-theme-preset="terracotta_bazaar"] .app-splash-brand-title {
-      color: #c1622d !important;
-      font-family: 'Playfair Display', Georgia, serif !important;
-    }
-    [data-theme-preset="terracotta_bazaar"] .btn-entry-action {
-      border-radius: 16px !important;
-    }
-    [data-theme-preset="terracotta_bazaar"] .btn-tags-toggle {
-      color: #c1622d;
-      text-decoration-color: rgba(193, 98, 45, 0.45);
-      font-family: 'Work Sans', sans-serif;
-    }
-    [data-theme-preset="terracotta_bazaar"] .btn-tags-toggle:hover {
-      color: #d97843;
-      text-decoration-color: #d97843;
-    }
-    [data-theme-preset="terracotta_bazaar"] .safe-pill-badge.status-overdue {
-      border-radius: 8px;
-      font-family: 'Work Sans', sans-serif;
-      border-color: rgba(224, 96, 96, 0.45);
-    }
 
     /* --- 5. COSMIC LEDGER (Deep Space Midnight & Gold Glow) --- */
-    [data-theme-preset="cosmic_ledger"],
-    [data-theme-preset="cosmic_ledger"] body,
-    body[data-theme-preset="cosmic_ledger"] {
-      background-color: #0A0A14 !important;
-      background-image: radial-gradient(circle at 50% -10%, rgba(229, 192, 123, 0.08) 0%, rgba(10, 10, 20, 0) 65%), #0A0A14 !important;
-      background-attachment: fixed;
-    }
-    [data-theme-preset="cosmic_ledger"] .hero-ledger-card,
-    [data-theme-preset="cosmic_ledger"] .settings-group-card,
-    [data-theme-preset="cosmic_ledger"] .form-panel,
-    [data-theme-preset="cosmic_ledger"] .chart-card,
-    [data-theme-preset="cosmic_ledger"] .summary-card,
-    [data-theme-preset="cosmic_ledger"] .safe-to-spend-card,
-    [data-theme-preset="cosmic_ledger"] .passbook-table-card,
-    [data-theme-preset="cosmic_ledger"] .safe-stat-card {
-      background: #111122 !important;
-      border: 1px solid rgba(229, 192, 123, 0.28) !important;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 1px rgba(229, 192, 123, 0.4) !important;
-    }
-    body.has-custom-wallpaper[data-theme-preset="cosmic_ledger"] .ledger-page {
-      box-shadow: 0 10px 36px 0 rgba(0, 0, 0, 0.52), 0 0 20px rgba(229, 192, 123, 0.2) !important;
-    }
-    body.has-custom-wallpaper[data-theme-preset="cosmic_ledger"] .hero-ledger-card,
-    body.has-custom-wallpaper[data-theme-preset="cosmic_ledger"] .settings-group-card,
-    body.has-custom-wallpaper[data-theme-preset="cosmic_ledger"] .form-panel,
-    body.has-custom-wallpaper[data-theme-preset="cosmic_ledger"] .chart-card,
-    body.has-custom-wallpaper[data-theme-preset="cosmic_ledger"] .summary-card,
-    body.has-custom-wallpaper[data-theme-preset="cosmic_ledger"] .safe-to-spend-card,
-    body.has-custom-wallpaper[data-theme-preset="cosmic_ledger"] .passbook-table-card {
-      border: 1px solid rgba(229, 192, 123, 0.42) !important;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45), 0 0 14px rgba(229, 192, 123, 0.26) !important;
-    }
-    body.has-custom-wallpaper[data-theme-preset="cosmic_ledger"] .hero-balance,
-    body.has-custom-wallpaper[data-theme-preset="cosmic_ledger"] .safe-val-number,
-    body.has-custom-wallpaper[data-theme-preset="cosmic_ledger"] .passbook-amount,
-    body.has-custom-wallpaper[data-theme-preset="cosmic_ledger"] .stat-val {
-      text-shadow: 0 2px 14px rgba(229, 192, 123, 0.42);
-    }
-    [data-theme-preset="cosmic_ledger"] .category-chip.selected {
-      background: #e5c07b !important;
-      color: #0a0a14 !important;
-      border-color: #f3d79b !important;
-      box-shadow: 0 0 14px rgba(229, 192, 123, 0.55), 0 2px 6px rgba(0, 0, 0, 0.4) !important;
-      font-weight: 700 !important;
-    }
-    [data-theme-preset="cosmic_ledger"] .category-chip.selected .category-chip-icon svg {
-      stroke: #0a0a14 !important;
-    }
-    [data-theme-preset="cosmic_ledger"] .category-chip:hover {
-      border-color: rgba(229, 192, 123, 0.55);
-      color: #ffffff;
-    }
-    [data-theme-preset="cosmic_ledger"] .safe-status-pill.status-on-track {
-      background: rgba(52, 211, 153, 0.16) !important;
-      color: #34d399 !important;
-      border: 1px solid rgba(52, 211, 153, 0.35) !important;
-    }
-    [data-theme-preset="cosmic_ledger"] .safe-status-pill.status-approaching {
-      background: rgba(229, 192, 123, 0.16) !important;
-      color: #e5c07b !important;
-      border: 1px solid rgba(229, 192, 123, 0.35) !important;
-    }
-    [data-theme-preset="cosmic_ledger"] .safe-status-pill.status-over {
-      background: rgba(248, 113, 113, 0.16) !important;
-      color: #f87171 !important;
-      border: 1px solid rgba(248, 113, 113, 0.35) !important;
-    }
-    [data-theme-preset="cosmic_ledger"] .val-income,
-    [data-theme-preset="cosmic_ledger"] .substat-val.val-income {
-      background: rgba(52, 211, 153, 0.16) !important;
-      color: #34d399 !important;
-      border: 1px solid rgba(52, 211, 153, 0.35) !important;
-      border-radius: 9999px !important;
-      padding: 2px 8px !important;
-      display: inline-block !important;
-    }
-    [data-theme-preset="cosmic_ledger"] .val-spend,
-    [data-theme-preset="cosmic_ledger"] .substat-val.val-spend {
-      background: rgba(248, 113, 113, 0.16) !important;
-      color: #f87171 !important;
-      border: 1px solid rgba(248, 113, 113, 0.35) !important;
-      border-radius: 9999px !important;
-      padding: 2px 8px !important;
-      display: inline-block !important;
-    }
-    [data-theme-preset="cosmic_ledger"] .app-splash-screen {
-      background-color: #0a0a14 !important;
-      background-image: radial-gradient(circle at 50% -10%, rgba(229, 192, 123, 0.15) 0%, rgba(10, 10, 20, 0) 65%) !important;
-    }
-    [data-theme-preset="cosmic_ledger"] .app-splash-halo {
-      background: radial-gradient(circle, rgba(229, 192, 123, 0.35) 0%, rgba(229, 192, 123, 0) 70%) !important;
-    }
-    [data-theme-preset="cosmic_ledger"] .app-splash-logo-img {
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 24px rgba(229, 192, 123, 0.42) !important;
-    }
-    [data-theme-preset="cosmic_ledger"] .app-splash-brand-title {
-      color: #e5c07b !important;
-      font-family: var(--font-serif, 'Newsreader', Georgia, serif) !important;
-    }
-    [data-theme-preset="cosmic_ledger"] .btn-tags-toggle {
-      color: #e5c07b;
-      text-decoration-color: rgba(229, 192, 123, 0.45);
-    }
-    [data-theme-preset="cosmic_ledger"] .btn-tags-toggle:hover {
-      color: #f3d79b;
-      text-decoration-color: #f3d79b;
-    }
-    [data-theme-preset="cosmic_ledger"] .safe-pill-badge.status-overdue {
-      border-radius: 9999px;
-      font-family: 'Newsreader', Georgia, serif;
-      box-shadow: 0 0 10px rgba(248, 113, 113, 0.35);
-    }
 
     /* --- 6. PREMIUM SLATE (Executive Charcoal & Steel) --- */
-    [data-theme-preset="premium_slate"] .hero-ledger-card,
-    [data-theme-preset="premium_slate"] .settings-group-card,
-    [data-theme-preset="premium_slate"] .form-panel,
-    [data-theme-preset="premium_slate"] .chart-card,
-    [data-theme-preset="premium_slate"] .summary-card,
-    [data-theme-preset="premium_slate"] .safe-to-spend-card,
-    [data-theme-preset="premium_slate"] .passbook-table-card,
-    [data-theme-preset="premium_slate"] .safe-stat-card {
-      border-color: rgba(148, 163, 184, 0.3) !important;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.48), 0 0 1px rgba(148, 163, 184, 0.3) !important;
-    }
-    body.has-custom-wallpaper[data-theme-preset="premium_slate"] .ledger-page {
-      box-shadow: 0 10px 36px 0 rgba(0, 0, 0, 0.5), 0 0 18px rgba(148, 163, 184, 0.18) !important;
-    }
-    body.has-custom-wallpaper[data-theme-preset="premium_slate"] .hero-ledger-card,
-    body.has-custom-wallpaper[data-theme-preset="premium_slate"] .settings-group-card,
-    body.has-custom-wallpaper[data-theme-preset="premium_slate"] .form-panel,
-    body.has-custom-wallpaper[data-theme-preset="premium_slate"] .chart-card,
-    body.has-custom-wallpaper[data-theme-preset="premium_slate"] .summary-card,
-    body.has-custom-wallpaper[data-theme-preset="premium_slate"] .safe-to-spend-card,
-    body.has-custom-wallpaper[data-theme-preset="premium_slate"] .passbook-table-card {
-      border-color: rgba(148, 163, 184, 0.38) !important;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45), 0 0 10px rgba(148, 163, 184, 0.2) !important;
-    }
-    body.has-custom-wallpaper[data-theme-preset="premium_slate"] .hero-balance,
-    body.has-custom-wallpaper[data-theme-preset="premium_slate"] .safe-val-number,
-    body.has-custom-wallpaper[data-theme-preset="premium_slate"] .passbook-amount,
-    body.has-custom-wallpaper[data-theme-preset="premium_slate"] .stat-val {
-      text-shadow: 0 2px 12px rgba(148, 163, 184, 0.35);
-    }
-    [data-theme-preset="premium_slate"] .category-chip {
-      font-family: 'Inter', sans-serif !important;
-    }
-    [data-theme-preset="premium_slate"] .category-chip.selected {
-      background: #94a3b8 !important;
-      color: #0a0d14 !important;
-      border-color: #cbd5e1 !important;
-      box-shadow: 0 0 12px rgba(148, 163, 184, 0.42), 0 2px 6px rgba(0, 0, 0, 0.4) !important;
-      font-family: 'Inter', sans-serif !important;
-      font-weight: 700 !important;
-    }
-    [data-theme-preset="premium_slate"] .category-chip.selected .category-chip-icon svg {
-      stroke: #0a0d14 !important;
-    }
-    [data-theme-preset="premium_slate"] .category-chip:hover {
-      border-color: rgba(148, 163, 184, 0.55);
-      color: #ffffff;
-    }
-    [data-theme-preset="premium_slate"] .safe-status-pill.status-on-track {
-      background: rgba(56, 189, 248, 0.14) !important;
-      color: #38bdf8 !important;
-      border: 1px solid rgba(56, 189, 248, 0.35) !important;
-    }
-    [data-theme-preset="premium_slate"] .safe-status-pill.status-approaching {
-      background: rgba(251, 191, 36, 0.14) !important;
-      color: #fbbf24 !important;
-      border: 1px solid rgba(251, 191, 36, 0.35) !important;
-    }
-    [data-theme-preset="premium_slate"] .safe-status-pill.status-over {
-      background: rgba(248, 113, 113, 0.14) !important;
-      color: #f87171 !important;
-      border: 1px solid rgba(248, 113, 113, 0.35) !important;
-    }
-    [data-theme-preset="premium_slate"] .app-splash-screen {
-      background-color: #0a0d14 !important;
-    }
-    [data-theme-preset="premium_slate"] .app-splash-halo {
-      background: radial-gradient(circle, rgba(148, 163, 184, 0.3) 0%, rgba(148, 163, 184, 0) 70%) !important;
-    }
-    [data-theme-preset="premium_slate"] .app-splash-logo-img {
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(148, 163, 184, 0.35) !important;
-    }
-    [data-theme-preset="premium_slate"] .app-splash-brand-title {
-      color: #94a3b8 !important;
-      font-family: 'Inter', system-ui, sans-serif !important;
-    }
-    [data-theme-preset="premium_slate"] .btn-tags-toggle {
-      color: #94a3b8;
-      text-decoration-color: rgba(148, 163, 184, 0.45);
-      font-family: 'Inter', sans-serif;
-    }
-    [data-theme-preset="premium_slate"] .btn-tags-toggle:hover {
-      color: #cbd5e1;
-      text-decoration-color: #cbd5e1;
-    }
-    [data-theme-preset="premium_slate"] .safe-pill-badge.status-overdue {
-      border-radius: 6px;
-      font-family: var(--font-mono);
-      border-color: rgba(248, 113, 113, 0.5);
-    }
 
     /* --- 7. VIVID (Bold Coral & Energetic Pulse) --- */
-    [data-theme-preset="vivid"] .hero-ledger-card,
-    [data-theme-preset="vivid"] .settings-group-card,
-    [data-theme-preset="vivid"] .form-panel,
-    [data-theme-preset="vivid"] .chart-card,
-    [data-theme-preset="vivid"] .summary-card,
-    [data-theme-preset="vivid"] .safe-to-spend-card,
-    [data-theme-preset="vivid"] .passbook-table-card,
-    [data-theme-preset="vivid"] .safe-stat-card {
-      border-color: rgba(255, 92, 92, 0.32) !important;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 12px rgba(255, 92, 92, 0.18) !important;
-    }
-    body.has-custom-wallpaper[data-theme-preset="vivid"] .ledger-page {
-      box-shadow: 0 10px 36px 0 rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 92, 92, 0.22) !important;
-    }
-    body.has-custom-wallpaper[data-theme-preset="vivid"] .hero-ledger-card,
-    body.has-custom-wallpaper[data-theme-preset="vivid"] .settings-group-card,
-    body.has-custom-wallpaper[data-theme-preset="vivid"] .form-panel,
-    body.has-custom-wallpaper[data-theme-preset="vivid"] .chart-card,
-    body.has-custom-wallpaper[data-theme-preset="vivid"] .summary-card,
-    body.has-custom-wallpaper[data-theme-preset="vivid"] .safe-to-spend-card,
-    body.has-custom-wallpaper[data-theme-preset="vivid"] .passbook-table-card {
-      border-color: rgba(255, 92, 92, 0.42) !important;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45), 0 0 12px rgba(255, 92, 92, 0.25) !important;
-    }
-    body.has-custom-wallpaper[data-theme-preset="vivid"] .hero-balance,
-    body.has-custom-wallpaper[data-theme-preset="vivid"] .safe-val-number,
-    body.has-custom-wallpaper[data-theme-preset="vivid"] .passbook-amount,
-    body.has-custom-wallpaper[data-theme-preset="vivid"] .stat-val {
-      text-shadow: 0 2px 14px rgba(255, 92, 92, 0.4);
-    }
-    [data-theme-preset="vivid"] .category-chip {
-      font-family: 'Plus Jakarta Sans', sans-serif !important;
-    }
-    [data-theme-preset="vivid"] .category-chip.selected {
-      background: #ff5c5c !important;
-      color: #ffffff !important;
-      border-color: #ff8585 !important;
-      box-shadow: 0 0 14px rgba(255, 92, 92, 0.55), 0 2px 6px rgba(0, 0, 0, 0.4) !important;
-      font-family: 'Plus Jakarta Sans', sans-serif !important;
-      font-weight: 700 !important;
-    }
-    [data-theme-preset="vivid"] .category-chip.selected .category-chip-icon svg {
-      stroke: #ffffff !important;
-    }
-    [data-theme-preset="vivid"] .category-chip:hover {
-      border-color: rgba(255, 92, 92, 0.55);
-      color: #ffffff;
-    }
-    [data-theme-preset="vivid"] .safe-status-pill.status-on-track {
-      background: rgba(16, 185, 129, 0.14) !important;
-      color: #10b981 !important;
-      border: 1px solid rgba(16, 185, 129, 0.35) !important;
-    }
-    [data-theme-preset="vivid"] .safe-status-pill.status-approaching {
-      background: rgba(245, 158, 11, 0.14) !important;
-      color: #f59e0b !important;
-      border: 1px solid rgba(245, 158, 11, 0.35) !important;
-    }
-    [data-theme-preset="vivid"] .safe-status-pill.status-over {
-      background: rgba(255, 92, 92, 0.14) !important;
-      color: #ff5c5c !important;
-      border: 1px solid rgba(255, 92, 92, 0.35) !important;
-    }
-    [data-theme-preset="vivid"] .app-splash-screen {
-      background-color: #0d0f1a !important;
-      background-image: radial-gradient(circle at 50% 40%, rgba(255, 92, 92, 0.2) 0%, rgba(13, 15, 26, 0) 70%) !important;
-    }
-    [data-theme-preset="vivid"] .app-splash-halo {
-      background: radial-gradient(circle, rgba(255, 92, 92, 0.35) 0%, rgba(255, 92, 92, 0) 70%) !important;
-    }
-    [data-theme-preset="vivid"] .app-splash-logo-img {
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 24px rgba(255, 92, 92, 0.45) !important;
-    }
-    [data-theme-preset="vivid"] .app-splash-brand-title {
-      color: #ff5c5c !important;
-      font-family: 'Outfit', sans-serif !important;
-    }
-    [data-theme-preset="vivid"] .btn-tags-toggle {
-      color: #ff5c5c;
-      text-decoration-color: rgba(255, 92, 92, 0.45);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-    [data-theme-preset="vivid"] .btn-tags-toggle:hover {
-      color: #ff8585;
-      text-decoration-color: #ff8585;
-    }
-    [data-theme-preset="vivid"] .safe-pill-badge.status-overdue {
-      border-radius: 8px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      box-shadow: 0 0 10px rgba(255, 67, 101, 0.4);
-    }
 
     /* --- 8. COOL MINT (Emerald Teal & Modern Tech) --- */
-    [data-theme-preset="cool_mint"] .hero-ledger-card,
-    [data-theme-preset="cool_mint"] .settings-group-card,
-    [data-theme-preset="cool_mint"] .form-panel,
-    [data-theme-preset="cool_mint"] .chart-card,
-    [data-theme-preset="cool_mint"] .summary-card,
-    [data-theme-preset="cool_mint"] .safe-to-spend-card,
-    [data-theme-preset="cool_mint"] .passbook-table-card,
-    [data-theme-preset="cool_mint"] .safe-stat-card {
-      border-color: rgba(45, 212, 191, 0.32) !important;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 12px rgba(45, 212, 191, 0.18) !important;
-    }
-    body.has-custom-wallpaper[data-theme-preset="cool_mint"] .ledger-page {
-      box-shadow: 0 10px 36px 0 rgba(0, 0, 0, 0.5), 0 0 20px rgba(45, 212, 191, 0.22) !important;
-    }
-    body.has-custom-wallpaper[data-theme-preset="cool_mint"] .hero-ledger-card,
-    body.has-custom-wallpaper[data-theme-preset="cool_mint"] .settings-group-card,
-    body.has-custom-wallpaper[data-theme-preset="cool_mint"] .form-panel,
-    body.has-custom-wallpaper[data-theme-preset="cool_mint"] .chart-card,
-    body.has-custom-wallpaper[data-theme-preset="cool_mint"] .summary-card,
-    body.has-custom-wallpaper[data-theme-preset="cool_mint"] .safe-to-spend-card,
-    body.has-custom-wallpaper[data-theme-preset="cool_mint"] .passbook-table-card {
-      border-color: rgba(45, 212, 191, 0.42) !important;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45), 0 0 12px rgba(45, 212, 191, 0.25) !important;
-    }
-    body.has-custom-wallpaper[data-theme-preset="cool_mint"] .hero-balance,
-    body.has-custom-wallpaper[data-theme-preset="cool_mint"] .safe-val-number,
-    body.has-custom-wallpaper[data-theme-preset="cool_mint"] .passbook-amount,
-    body.has-custom-wallpaper[data-theme-preset="cool_mint"] .stat-val {
-      text-shadow: 0 2px 14px rgba(45, 212, 191, 0.4);
-    }
-    [data-theme-preset="cool_mint"] .category-chip {
-      font-family: 'Work Sans', sans-serif !important;
-    }
-    [data-theme-preset="cool_mint"] .category-chip.selected {
-      background: #2dd4bf !important;
-      color: #051817 !important;
-      border-color: #5eead4 !important;
-      box-shadow: 0 0 14px rgba(45, 212, 191, 0.55), 0 2px 6px rgba(0, 0, 0, 0.4) !important;
-      font-family: 'Work Sans', sans-serif !important;
-      font-weight: 700 !important;
-    }
-    [data-theme-preset="cool_mint"] .category-chip.selected .category-chip-icon svg {
-      stroke: #051817 !important;
-    }
-    [data-theme-preset="cool_mint"] .category-chip:hover {
-      border-color: rgba(45, 212, 191, 0.55);
-      color: #ffffff;
-    }
-    [data-theme-preset="cool_mint"] .safe-status-pill.status-on-track {
-      background: rgba(45, 212, 191, 0.14) !important;
-      color: #2dd4bf !important;
-      border: 1px solid rgba(45, 212, 191, 0.35) !important;
-    }
-    [data-theme-preset="cool_mint"] .safe-status-pill.status-approaching {
-      background: rgba(251, 191, 36, 0.14) !important;
-      color: #fbbf24 !important;
-      border: 1px solid rgba(251, 191, 36, 0.35) !important;
-    }
-    [data-theme-preset="cool_mint"] .safe-status-pill.status-over {
-      background: rgba(251, 113, 133, 0.14) !important;
-      color: #fb7185 !important;
-      border: 1px solid rgba(251, 113, 133, 0.35) !important;
-    }
-    [data-theme-preset="cool_mint"] .app-splash-screen {
-      background-color: #051817 !important;
-      background-image: radial-gradient(circle at 50% 40%, rgba(45, 212, 191, 0.2) 0%, rgba(5, 24, 23, 0) 70%) !important;
-    }
-    [data-theme-preset="cool_mint"] .app-splash-halo {
-      background: radial-gradient(circle, rgba(45, 212, 191, 0.35) 0%, rgba(45, 212, 191, 0) 70%) !important;
-    }
-    [data-theme-preset="cool_mint"] .app-splash-logo-img {
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 24px rgba(45, 212, 191, 0.42) !important;
-    }
-    [data-theme-preset="cool_mint"] .app-splash-brand-title {
-      color: #2dd4bf !important;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
-    }
-    [data-theme-preset="cool_mint"] .btn-tags-toggle {
-      color: #2dd4bf;
-      text-decoration-color: rgba(45, 212, 191, 0.45);
-      font-family: 'Work Sans', sans-serif;
-    }
-    [data-theme-preset="cool_mint"] .btn-tags-toggle:hover {
-      color: #5eead4;
-      text-decoration-color: #5eead4;
-    }
-    [data-theme-preset="cool_mint"] .safe-pill-badge.status-overdue {
-      border-radius: 9999px;
-      font-family: var(--font-mono);
-      border-color: rgba(251, 113, 133, 0.5);
-    }
 
     /* Custom Theme Controls */
     .custom-theme-box {
@@ -7129,87 +6310,6 @@
       --cat-7: #f59bd0;
       --cat-8: #9a93ad;
       --border-subtle: var(--border-color);
-      --arc-1: var(--accent-gold);
-      --arc-2: color-mix(in srgb, var(--accent-gold) 75%, transparent);
-      --arc-3: color-mix(in srgb, var(--accent-gold) 55%, transparent);
-      --arc-4: color-mix(in srgb, var(--accent-gold) 38%, transparent);
-      --arc-5: color-mix(in srgb, var(--accent-gold) 24%, transparent);
-      --arc-6: color-mix(in srgb, var(--accent-gold) 12%, transparent);
-    }
-
-    :root[data-theme-preset="dedun"] {
-      --font-serif: 'Bricolage Grotesque', system-ui, sans-serif;
-      --font-sans: 'Manrope', system-ui, sans-serif;
-      --arc-1: var(--cat-1);
-      --arc-2: var(--cat-2);
-      --arc-3: var(--cat-3);
-      --arc-4: var(--cat-4);
-      --arc-5: var(--cat-5);
-      --arc-6: var(--cat-6);
-
-      --bg-desk: #f4f1fd;
-      --bg-page: #f4f1fd;
-      --bg-page-inner: #f4f1fd;
-      --bg-card: #ffffff;
-      --bg-card-subtle: #ebe5fb;
-      --border-color: #e4ddf6;
-      --border-strong: #d3c9ef;
-      --border-focus: #6741d9;
-      --ruled-line: #ebe5fb;
-      --text-primary: #1b1628;
-      --text-secondary: #5c5373;
-      --text-muted: #746b8a;
-      --accent-gold: #6741d9;
-      --accent-spend: #c9334a;
-      --accent-spend-bg: #fde8eb;
-      --accent-spend-border: #f5bdc6;
-      --accent-income: #0b7a52;
-      --accent-income-bg: #dcf6ea;
-      --accent-income-border: #a6e2c8;
-      --accent-goal: #6741d9;
-      --accent-goal-bg: #ebe5fb;
-      --accent-goal-border: #cbbcf5;
-      --input-bg: #ffffff;
-      --btn-primary-bg: #6741d9;
-      --btn-primary-text: #ffffff;
-      --btn-secondary-bg: #ebe5fb;
-      --btn-secondary-text: #1b1628;
-      --toast-bg: #1b1628;
-      --toast-text: #f7f4ff;
-      --ledger-stamp: #6741d9;
-    }
-
-    :root[data-theme-preset="dedun"][data-theme="dark"] {
-      --bg-desk: #12101c;
-      --bg-page: #12101c;
-      --bg-page-inner: #12101c;
-      --bg-card: #1d1a2b;
-      --bg-card-subtle: #292540;
-      --border-color: #2b2740;
-      --border-strong: #3a3556;
-      --border-focus: #b9a3ff;
-      --ruled-line: #2b2740;
-      --text-primary: #f7f4ff;
-      --text-secondary: #b3abc9;
-      --text-muted: #958da9;
-      --accent-gold: #b9a3ff;
-      --accent-spend: #ff8279;
-      --accent-spend-bg: #3a1f2a;
-      --accent-spend-border: #6b3541;
-      --accent-income: #6fdca0;
-      --accent-income-bg: #1b3430;
-      --accent-income-border: #2f5f50;
-      --accent-goal: #b9a3ff;
-      --accent-goal-bg: #292540;
-      --accent-goal-border: #4a4270;
-      --input-bg: #12101c;
-      --btn-primary-bg: #b9a3ff;
-      --btn-primary-text: #12101c;
-      --btn-secondary-bg: #292540;
-      --btn-secondary-text: #f7f4ff;
-      --toast-bg: #f7f4ff;
-      --toast-text: #12101c;
-      --ledger-stamp: #b9a3ff;
     }
 
     button {
@@ -7274,10 +6374,6 @@
       font-style: normal;
       font-weight: 700;
       letter-spacing: -0.02em;
-    }
-
-    [data-theme-preset="passbook_gold"] .serif-title {
-      font-style: italic;
     }
 
     .app-header {
@@ -7379,21 +6475,9 @@
       padding: 16px;
     }
 
-    /* The rainbow in the name: six flat arcs rising from the corner of the balance card */
     .home-stack > .today-balance-section {
-      padding: 22px 20px 64px;
+      padding: 22px 20px;
       border-radius: 28px;
-      background:
-        radial-gradient(circle at 100% 100%,
-          transparent 0 24px,
-          var(--arc-6) 24.5px 34px,
-          var(--arc-5) 34.5px 44px,
-          var(--arc-4) 44.5px 54px,
-          var(--arc-3) 54.5px 64px,
-          var(--arc-2) 64.5px 74px,
-          var(--arc-1) 74.5px 84px,
-          transparent 84.5px),
-        var(--bg-card);
     }
 
     .today-balance-label,
@@ -7889,19 +6973,6 @@
       color: var(--btn-primary-text);
     }
 
-    /* Terracotta keeps a cream page in dark mode, so text on the page stays dark */
-    [data-theme-preset="terracotta_bazaar"] .brand-name,
-    [data-theme-preset="terracotta_bazaar"] .section-title,
-    [data-theme-preset="terracotta_bazaar"] .report-chart-heading,
-    [data-theme-preset="terracotta_bazaar"] .settings-drilldown-title {
-      color: #3b2a22;
-    }
-
-    [data-theme-preset="terracotta_bazaar"] .brand-date,
-    [data-theme-preset="terracotta_bazaar"] .app-version {
-      color: #6b5548;
-    }
-
     /* Settings */
     .settings-topic-item {
       min-height: 76px;
@@ -7989,24 +7060,623 @@
       color: var(--text-secondary);
     }
 
-    .dedun-swatch {
-      background: conic-gradient(var(--cat-1), var(--cat-2), var(--cat-3), var(--cat-4), var(--cat-5), var(--cat-6), var(--cat-1));
+    /* ======================================================== */
+    /* WORLDS: each preset is a drawn scene plus its own colours */
+    /* ======================================================== */
+    .scene {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      background: var(--scene-ground);
     }
 
-    [data-theme-preset="dedun"] .app-splash-screen {
+    .scene[hidden] {
+      display: none;
+    }
+
+    .scene-art {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 360 / 260;
+      max-height: 420px;
+      overflow: hidden;
+      background: var(--scene-sky);
+    }
+
+    .scene-art svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .scene-air {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .scene-cosmic .scene-art {
+      background: none;
+    }
+
+    /* Ocean: starts below the drawn water line */
+    .scene-under {
+      position: absolute;
+      inset: min(70vw, 408px) 0 0;
+      overflow: hidden;
+    }
+
+    @keyframes sceneTwinkle { 50% { opacity: 0.25; } }
+    @keyframes sceneShoot {
+      0%, 88% { transform: translate(0, 0); opacity: 0; }
+      90% { opacity: 1; }
+      97%, 100% { transform: translate(-230px, 115px); opacity: 0; }
+    }
+    @keyframes sceneFall { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+    @keyframes sceneRise { from { transform: translateY(0); } to { transform: translateY(-100vh); } }
+    @keyframes sceneWave { to { transform: translateX(-120px); } }
+    @keyframes sceneBob { 50% { transform: translateY(4px) rotate(1.5deg); } }
+    @keyframes sceneDrift { 50% { transform: translateX(14px); } }
+
+    .sc-tw1 { animation: sceneTwinkle 3.5s ease-in-out infinite; }
+    .sc-tw2 { animation: sceneTwinkle 5s ease-in-out 1.2s infinite; }
+    .sc-shoot { opacity: 0; animation: sceneShoot 11s linear 2s infinite; }
+    .sc-rain { animation: sceneFall 2.4s linear infinite; }
+    .sc-rise { animation: sceneRise 16s linear infinite; }
+    .sc-wave1 { animation: sceneWave 9s linear infinite; }
+    .sc-wave2 { animation: sceneWave 14s linear infinite; }
+    .sc-bob { transform-box: fill-box; transform-origin: center bottom; animation: sceneBob 4.5s ease-in-out infinite; }
+    .sc-drift { animation: sceneDrift 18s ease-in-out infinite; }
+
+    /* Still pictures in the picker, and for anyone who turned motion down */
+    .theme-preset-card .scene-art *,
+    .anim-intensity-reduced .scene *,
+    .anim-intensity-off .scene * {
+      animation: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scene * { animation: none; }
+    }
+
+    /* Page over a scene: the balance sits in the sky, cards let a little through */
+    [data-scene-on] body {
+      background: transparent;
+    }
+
+    html[data-scene-on] {
       background: var(--bg-desk);
     }
 
-    [data-theme-preset="dedun"] .category-chip.selected {
+    [data-scene-on] .home-stack > .today-balance-section {
+      min-height: clamp(150px, 47vw, 250px);
+      padding: 12px 4px;
+      border: 0;
+      background: none;
+    }
+
+    [data-scene-on] .home-stack > .dedun-card,
+    [data-scene-on] .home-stack > .weekly-goal-section,
+    [data-scene-on] .home-stack .substat-item,
+    [data-scene-on] .hero-quick-links .quick-link-btn,
+    [data-scene-on] .recent-activity-card,
+    [data-scene-on] .report-card,
+    [data-scene-on] .report-stats > div,
+    [data-scene-on] .chart-box,
+    [data-scene-on] .cashflow-calendar-card,
+    [data-scene-on] .passbook-export-row .btn-safety,
+    [data-scene-on] .pb-day,
+    [data-scene-on] .settings-topic-item,
+    [data-scene-on] .settings-group-card {
+      background: var(--bg-card);
+      background: color-mix(in srgb, var(--bg-card) 92%, transparent);
+    }
+
+    /* Preset picker */
+    .compact-presets-grid,
+    .compact-presets-grid#themePresetsGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .theme-preset-card[data-preset] {
+      position: relative;
+      display: block;
+      padding: 0;
+      overflow: hidden;
+      border: 2px solid transparent;
+      border-radius: 20px;
+      background: var(--bg-card-subtle);
+      box-shadow: none;
+    }
+
+    .theme-preset-card[data-preset].active {
+      border-color: var(--accent-gold);
+    }
+
+    .theme-preset-card .scene-thumb {
+      display: block;
+      background: var(--scene-ground);
+    }
+
+    .theme-preset-card .compact-preset-name {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .theme-preset-card .compact-preset-check {
+      position: absolute;
+      right: 14px;
+      bottom: 12px;
+    }
+
+    .app-splash-screen {
+      background: var(--bg-desk);
+    }
+
+    .category-chip.selected {
       background: var(--accent-goal-bg);
       border-color: var(--accent-gold);
       color: var(--text-primary);
       box-shadow: none;
     }
 
-    [data-theme-preset="dedun"] .cp-key {
+    .cp-key {
       font-family: var(--font-mono);
       border-radius: 18px;
+    }
+
+    .home-stack > .today-balance-section {
+      background: var(--bg-card);
+    }
+
+    :root:not([data-theme-preset="custom"]) {
+      --font-serif: 'Bricolage Grotesque', system-ui, sans-serif;
+      --font-sans: 'Manrope', system-ui, sans-serif;
+    }
+
+    :root[data-theme-preset="dedun"] {
+      --bg-desk: #f4f1fd;
+      --bg-page: #f4f1fd;
+      --bg-page-inner: #f4f1fd;
+      --bg-card: #ffffff;
+      --bg-card-subtle: #ebe5fb;
+      --border-color: #e4ddf6;
+      --border-strong: #d3c9ef;
+      --border-focus: #6741d9;
+      --ruled-line: #e4ddf6;
+      --text-primary: #1b1628;
+      --text-secondary: #5c5373;
+      --text-muted: #706884;
+      --accent-gold: #6741d9;
+      --accent-spend: #bf2c43;
+      --accent-spend-bg: #fde8eb;
+      --accent-spend-border: #edb2bb;
+      --accent-income: #0b7a52;
+      --accent-income-bg: #dcf6ea;
+      --accent-income-border: #9dd1bc;
+      --accent-goal: #6741d9;
+      --accent-goal-bg: #ebe5fb;
+      --accent-goal-border: #bdacef;
+      --input-bg: #ffffff;
+      --btn-primary-bg: #6741d9;
+      --btn-primary-text: #ffffff;
+      --btn-secondary-bg: #ebe5fb;
+      --btn-secondary-text: #1b1628;
+      --toast-bg: #1b1628;
+      --toast-text: #f4f1fd;
+      --ledger-stamp: #6741d9;
+    }
+
+    :root[data-theme-preset="dedun"][data-theme="dark"] {
+      --bg-desk: #15122a;
+      --bg-page: #15122a;
+      --bg-page-inner: #15122a;
+      --bg-card: #1f1b34;
+      --bg-card-subtle: #2b2646;
+      --border-color: #302a4c;
+      --border-strong: #413a63;
+      --border-focus: #b9a3ff;
+      --ruled-line: #302a4c;
+      --text-primary: #f7f4ff;
+      --text-secondary: #b9b1d0;
+      --text-muted: #a79fbd;
+      --accent-gold: #b9a3ff;
+      --accent-spend: #ff8279;
+      --accent-spend-bg: #3f2130;
+      --accent-spend-border: #793e46;
+      --accent-income: #6fdca0;
+      --accent-income-bg: #1c3836;
+      --accent-income-border: #356956;
+      --accent-goal: #b9a3ff;
+      --accent-goal-bg: #2b2646;
+      --accent-goal-border: #5d5287;
+      --input-bg: #15122a;
+      --btn-primary-bg: #b9a3ff;
+      --btn-primary-text: #15122a;
+      --btn-secondary-bg: #2b2646;
+      --btn-secondary-text: #f7f4ff;
+      --toast-bg: #f7f4ff;
+      --toast-text: #15122a;
+      --ledger-stamp: #b9a3ff;
+    }
+
+    .scene-dedun {
+      --scene-ground: #ece6fb;
+      --scene-sky: linear-gradient(#cfdcff,#e6dcfb 65%,#fbe3ea);
+      --s-cloud: #ffffff;
+      --s-hill1: #cdbff0;
+      --s-hill2: #ece6fb;
+      --s-rain: rgba(103,65,217,.22);
+    }
+
+    [data-theme="dark"] .scene-dedun {
+      --scene-ground: #15122a;
+      --scene-sky: linear-gradient(#17143a,#2b2358 60%,#4a3670);
+      --s-cloud: #4d4279;
+      --s-hill1: #2a2350;
+      --s-hill2: #15122a;
+      --s-rain: rgba(190,180,255,.28);
+    }
+
+    :root[data-theme-preset="cosmic"] {
+      --bg-desk: #eceafc;
+      --bg-page: #eceafc;
+      --bg-page-inner: #eceafc;
+      --bg-card: #ffffff;
+      --bg-card-subtle: #e4e1fa;
+      --border-color: #d9d5f5;
+      --border-strong: #c3bdec;
+      --border-focus: #4b3fc4;
+      --ruled-line: #d9d5f5;
+      --text-primary: #17133a;
+      --text-secondary: #544f7a;
+      --text-muted: #69648a;
+      --accent-gold: #4b3fc4;
+      --accent-spend: #c42f55;
+      --accent-spend-bg: #fde6ec;
+      --accent-spend-border: #ecafbf;
+      --accent-income: #08775c;
+      --accent-income-bg: #d8f4ec;
+      --accent-income-border: #9acec1;
+      --accent-goal: #4b3fc4;
+      --accent-goal-bg: #e4e1fa;
+      --accent-goal-border: #aea8e7;
+      --input-bg: #ffffff;
+      --btn-primary-bg: #4b3fc4;
+      --btn-primary-text: #ffffff;
+      --btn-secondary-bg: #e4e1fa;
+      --btn-secondary-text: #17133a;
+      --toast-bg: #17133a;
+      --toast-text: #eceafc;
+      --ledger-stamp: #4b3fc4;
+    }
+
+    :root[data-theme-preset="cosmic"][data-theme="dark"] {
+      --bg-desk: #070716;
+      --bg-page: #070716;
+      --bg-page-inner: #070716;
+      --bg-card: #13132b;
+      --bg-card-subtle: #1e1e40;
+      --border-color: #24244a;
+      --border-strong: #36366a;
+      --border-focus: #ffd27a;
+      --ruled-line: #24244a;
+      --text-primary: #f4f3ff;
+      --text-secondary: #aeacd2;
+      --text-muted: #9b9abe;
+      --accent-gold: #ffd27a;
+      --accent-spend: #ff7f8f;
+      --accent-spend-bg: #3a1a30;
+      --accent-spend-border: #75384c;
+      --accent-income: #63e0c0;
+      --accent-income-bg: #12363a;
+      --accent-income-border: #2a6962;
+      --accent-goal: #ffd27a;
+      --accent-goal-bg: #1e1e40;
+      --accent-goal-border: #6d5d54;
+      --input-bg: #070716;
+      --btn-primary-bg: #ffd27a;
+      --btn-primary-text: #070716;
+      --btn-secondary-bg: #1e1e40;
+      --btn-secondary-text: #f4f3ff;
+      --toast-bg: #f4f3ff;
+      --toast-text: #070716;
+      --ledger-stamp: #ffd27a;
+    }
+
+    .scene-cosmic {
+      --scene-ground: radial-gradient(90% 40% at 85% 20%,#ffd9ec,transparent),radial-gradient(90% 45% at 5% 60%,#cfd8ff,transparent),#eceafc;
+      --s-star: #7b6fe0;
+      --s-planet: #ffb27a;
+      --s-planet2: #f08f7a;
+      --s-ring: #7b6fe0;
+      --s-moon: #c3bdec;
+    }
+
+    [data-theme="dark"] .scene-cosmic {
+      --scene-ground: radial-gradient(80% 34% at 88% 18%,rgba(150,60,190,.55),transparent),radial-gradient(90% 40% at 0% 52%,rgba(40,80,200,.38),transparent),radial-gradient(80% 36% at 90% 92%,rgba(200,60,130,.28),transparent),#070716;
+      --s-star: #ffffff;
+      --s-planet: #ffb46b;
+      --s-planet2: #e9795f;
+      --s-ring: #ffe3b0;
+      --s-moon: #c9c6e6;
+    }
+
+    :root[data-theme-preset="city"] {
+      --bg-desk: #e6eef8;
+      --bg-page: #e6eef8;
+      --bg-page-inner: #e6eef8;
+      --bg-card: #ffffff;
+      --bg-card-subtle: #dde8f5;
+      --border-color: #cfdcec;
+      --border-strong: #b3c6de;
+      --border-focus: #c21a78;
+      --ruled-line: #cfdcec;
+      --text-primary: #101c30;
+      --text-secondary: #48597a;
+      --text-muted: #5e6d8a;
+      --accent-gold: #c21a78;
+      --accent-spend: #c22f3f;
+      --accent-spend-bg: #fde7e9;
+      --accent-spend-border: #ebb0b6;
+      --accent-income: #08775c;
+      --accent-income-bg: #d8f3ea;
+      --accent-income-border: #9acebf;
+      --accent-goal: #c21a78;
+      --accent-goal-bg: #dde8f5;
+      --accent-goal-border: #d4a0c9;
+      --input-bg: #ffffff;
+      --btn-primary-bg: #c21a78;
+      --btn-primary-text: #ffffff;
+      --btn-secondary-bg: #dde8f5;
+      --btn-secondary-text: #101c30;
+      --toast-bg: #101c30;
+      --toast-text: #e6eef8;
+      --ledger-stamp: #c21a78;
+    }
+
+    :root[data-theme-preset="city"][data-theme="dark"] {
+      --bg-desk: #0a0d1c;
+      --bg-page: #0a0d1c;
+      --bg-page-inner: #0a0d1c;
+      --bg-card: #131830;
+      --bg-card-subtle: #1d2444;
+      --border-color: #222a4e;
+      --border-strong: #343f70;
+      --border-focus: #ff5fb0;
+      --ruled-line: #222a4e;
+      --text-primary: #f2f6ff;
+      --text-secondary: #a6b1d4;
+      --text-muted: #949fc0;
+      --accent-gold: #ff5fb0;
+      --accent-spend: #ff8573;
+      --accent-spend-bg: #3b1d2a;
+      --accent-spend-border: #763c40;
+      --accent-income: #4fe3c1;
+      --accent-income-bg: #0f3540;
+      --accent-income-border: #226967;
+      --accent-goal: #ff5fb0;
+      --accent-goal-bg: #1d2444;
+      --accent-goal-border: #6c396a;
+      --input-bg: #0a0d1c;
+      --btn-primary-bg: #ff5fb0;
+      --btn-primary-text: #0a0d1c;
+      --btn-secondary-bg: #1d2444;
+      --btn-secondary-text: #f2f6ff;
+      --toast-bg: #f2f6ff;
+      --toast-text: #0a0d1c;
+      --ledger-stamp: #ff5fb0;
+    }
+
+    .scene-city {
+      --scene-ground: #d5e2f1;
+      --scene-sky: linear-gradient(#a9d4f5,#dceefb 60%,#ffe9dc);
+      --s-orb: #fff3c4;
+      --s-far: #b9cfe6;
+      --s-near: #7f9cc0;
+      --s-lit: #eef6ff;
+      --s-tower: #6e8bb3;
+      --s-neon1: #d63c93;
+      --s-neon2: #0fa3c4;
+    }
+
+    [data-theme="dark"] .scene-city {
+      --scene-ground: #0a0d1c;
+      --scene-sky: linear-gradient(#0b0f2a,#2a1650 55%,#7a2468);
+      --s-orb: #ffe9d2;
+      --s-far: #2b1f58;
+      --s-near: #10142c;
+      --s-lit: #ffd98a;
+      --s-tower: #4a3a86;
+      --s-neon1: #ff4fa8;
+      --s-neon2: #45e0ff;
+    }
+
+    :root[data-theme-preset="ocean"] {
+      --bg-desk: #dff3f4;
+      --bg-page: #dff3f4;
+      --bg-page-inner: #dff3f4;
+      --bg-card: #ffffff;
+      --bg-card-subtle: #d5eef0;
+      --border-color: #c4e4e7;
+      --border-strong: #a3d2d7;
+      --border-focus: #04707f;
+      --ruled-line: #c4e4e7;
+      --text-primary: #06282f;
+      --text-secondary: #3f636b;
+      --text-muted: #56767d;
+      --accent-gold: #04707f;
+      --accent-spend: #c43a3a;
+      --accent-spend-bg: #fdeae7;
+      --accent-spend-border: #ecb5b3;
+      --accent-income: #0a7848;
+      --accent-income-bg: #dbf4e4;
+      --accent-income-border: #9ccfb5;
+      --accent-goal: #04707f;
+      --accent-goal-bg: #d5eef0;
+      --accent-goal-border: #8cc2c8;
+      --input-bg: #ffffff;
+      --btn-primary-bg: #04707f;
+      --btn-primary-text: #ffffff;
+      --btn-secondary-bg: #d5eef0;
+      --btn-secondary-text: #06282f;
+      --toast-bg: #06282f;
+      --toast-text: #dff3f4;
+      --ledger-stamp: #04707f;
+    }
+
+    :root[data-theme-preset="ocean"][data-theme="dark"] {
+      --bg-desk: #04202e;
+      --bg-page: #04202e;
+      --bg-page-inner: #04202e;
+      --bg-card: #0a2f40;
+      --bg-card-subtle: #123f53;
+      --border-color: #184a60;
+      --border-strong: #286480;
+      --border-focus: #4fd8e0;
+      --ruled-line: #184a60;
+      --text-primary: #effbff;
+      --text-secondary: #9cc6d3;
+      --text-muted: #8ab4c1;
+      --accent-gold: #4fd8e0;
+      --accent-spend: #ff8f7d;
+      --accent-spend-bg: #3c2830;
+      --accent-spend-border: #764747;
+      --accent-income: #7ce8a4;
+      --accent-income-bg: #0f4640;
+      --accent-income-border: #30775e;
+      --accent-goal: #4fd8e0;
+      --accent-goal-bg: #123f53;
+      --accent-goal-border: #277584;
+      --input-bg: #04202e;
+      --btn-primary-bg: #4fd8e0;
+      --btn-primary-text: #04202e;
+      --btn-secondary-bg: #123f53;
+      --btn-secondary-text: #effbff;
+      --toast-bg: #effbff;
+      --toast-text: #04202e;
+      --ledger-stamp: #4fd8e0;
+    }
+
+    .scene-ocean {
+      --scene-ground: linear-gradient(#a9e0e4 min(72vw, 420px),#d5f0f1 65%,#e6f7f6);
+      --scene-sky: linear-gradient(#bfe8f7,#fff1d6);
+      --s-orb: #ffcf6b;
+      --s-foam: #2b8c9b;
+      --s-sea1: #7dd0d8;
+      --s-sea2: #54bcc8;
+      --s-sea3: #a9e0e4;
+      --s-boat: #8a4b2d;
+      --s-sail: #ffffff;
+      --s-sail2: #ff9d7a;
+    }
+
+    [data-theme="dark"] .scene-ocean {
+      --scene-ground: linear-gradient(#0b5468 min(72vw, 420px),#06384c 60%,#04202e);
+      --scene-sky: linear-gradient(#081c36,#123f5e 70%,#2a6a80);
+      --s-orb: #fff0c9;
+      --s-foam: #a6eef2;
+      --s-sea1: #14718a;
+      --s-sea2: #0f6078;
+      --s-sea3: #0b5468;
+      --s-boat: #2a1a1c;
+      --s-sail: #ffe9c9;
+      --s-sail2: #ff9d7a;
+    }
+
+    :root[data-theme-preset="sunset"] {
+      --bg-desk: #fff0e4;
+      --bg-page: #fff0e4;
+      --bg-page-inner: #fff0e4;
+      --bg-card: #fffaf5;
+      --bg-card-subtle: #ffe5d3;
+      --border-color: #f8d8c3;
+      --border-strong: #eabfa4;
+      --border-focus: #b8431a;
+      --ruled-line: #f8d8c3;
+      --text-primary: #32160f;
+      --text-secondary: #74493c;
+      --text-muted: #855e52;
+      --accent-gold: #b8431a;
+      --accent-spend: #b8264a;
+      --accent-spend-bg: #fde3e6;
+      --accent-spend-border: #e8aab7;
+      --accent-income: #2f7040;
+      --accent-income-bg: #e0f1df;
+      --accent-income-border: #abcaaf;
+      --accent-goal: #b8431a;
+      --accent-goal-bg: #ffe5d3;
+      --accent-goal-border: #e6ac92;
+      --input-bg: #ffffff;
+      --btn-primary-bg: #b8431a;
+      --btn-primary-text: #ffffff;
+      --btn-secondary-bg: #ffe5d3;
+      --btn-secondary-text: #32160f;
+      --toast-bg: #32160f;
+      --toast-text: #fff0e4;
+      --ledger-stamp: #b8431a;
+    }
+
+    :root[data-theme-preset="sunset"][data-theme="dark"] {
+      --bg-desk: #20101f;
+      --bg-page: #20101f;
+      --bg-page-inner: #20101f;
+      --bg-card: #321a2c;
+      --bg-card-subtle: #45253b;
+      --border-color: #512c45;
+      --border-strong: #70405e;
+      --border-focus: #ffb05c;
+      --ruled-line: #512c45;
+      --text-primary: #fff3ea;
+      --text-secondary: #d6aeb0;
+      --text-muted: #c29ca0;
+      --accent-gold: #ffb05c;
+      --accent-spend: #ff7f86;
+      --accent-spend-bg: #561f38;
+      --accent-spend-border: #893c4f;
+      --accent-income: #8fdc9a;
+      --accent-income-bg: #2a4038;
+      --accent-income-border: #486f55;
+      --accent-goal: #ffb05c;
+      --accent-goal-bg: #45253b;
+      --accent-goal-border: #865647;
+      --input-bg: #20101f;
+      --btn-primary-bg: #ffb05c;
+      --btn-primary-text: #20101f;
+      --btn-secondary-bg: #45253b;
+      --btn-secondary-text: #fff3ea;
+      --toast-bg: #fff3ea;
+      --toast-text: #20101f;
+      --ledger-stamp: #ffb05c;
+    }
+
+    .scene-sunset {
+      --scene-ground: #ffe7d3;
+      --scene-sky: linear-gradient(#ffd9a8,#ffb58f 55%,#ff9a8b);
+      --s-halo: rgba(255,244,200,.55);
+      --s-sun: #fff1a8;
+      --s-cloud: #ffd2b8;
+      --s-sea: #f08a78;
+      --s-palm: #7a3a2c;
+    }
+
+    [data-theme="dark"] .scene-sunset {
+      --scene-ground: #20101f;
+      --scene-sky: linear-gradient(#35184a,#a23a5e 55%,#ff8a55);
+      --s-halo: rgba(255,190,110,.35);
+      --s-sun: #ffc766;
+      --s-cloud: #c9506a;
+      --s-sea: #5e2450;
+      --s-palm: #20101f;
     }
   </style>
 </head>
@@ -8016,6 +7686,7 @@
   <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Primary Centered Ledger Page Card -->
+  <div class="scene" id="scene" aria-hidden="true" hidden></div>
   <main class="ledger-page">
 
     <div class="ledger-inner-wrap">
@@ -8036,34 +7707,6 @@
 
       <!-- SECTION 1: HOME (Dashboard, Overview & Fast Logging) -->
       <section class="tab-page-section active" id="secHome" data-section="home" aria-labelledby="tabHome">
-        <!-- Nebula Theme Cosmic Illustration Ambient Accent -->
-        <div class="nebula-cosmic-bg-accent" aria-hidden="true">
-          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="nebulaCosmicGrad" x1="10" y1="10" x2="90" y2="90" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#b24bf3" stop-opacity="0.9"/>
-                <stop offset="60%" stop-color="#7928ca" stop-opacity="0.5"/>
-                <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.8"/>
-              </linearGradient>
-              <filter id="nebulaGlow" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="3" result="blur"/>
-                <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-              </filter>
-            </defs>
-            <!-- Orbit rings -->
-            <ellipse cx="50" cy="50" rx="38" ry="16" stroke="#b24bf3" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.65" transform="rotate(-28 50 50)"/>
-            <ellipse cx="50" cy="50" rx="46" ry="10" stroke="#2dd4bf" stroke-width="0.8" opacity="0.45" transform="rotate(38 50 50)"/>
-            <!-- Planet with ring -->
-            <circle cx="50" cy="50" r="18" fill="url(#nebulaCosmicGrad)" filter="url(#nebulaGlow)"/>
-            <!-- Sparkles & Cosmic Stars -->
-            <path d="M50 16L51.8 22L58 24L51.8 26L50 32L48.2 26L42 24L48.2 22Z" fill="#ffffff" opacity="0.85"/>
-            <path d="M78 44L79.2 48L83 49.5L79.2 51L78 55L76.8 51L73 49.5L76.8 48Z" fill="#b24bf3" opacity="0.9"/>
-            <circle cx="22" cy="38" r="1.8" fill="#2dd4bf" opacity="0.8"/>
-            <circle cx="30" cy="74" r="1.5" fill="#e8d4fc" opacity="0.75"/>
-            <circle cx="72" cy="78" r="2.2" fill="#ffffff" opacity="0.85"/>
-            <circle cx="82" cy="22" r="1.2" fill="#ffffff" opacity="0.7"/>
-          </svg>
-        </div>
 
         <!-- Allowance Reminder Banner (Dismissible) -->
         <div id="allowanceBanner" class="allowance-banner hidden" role="region" aria-label="Weekly allowance reminder">
@@ -8894,96 +8537,39 @@
               <!-- Sub-screen 1: Theme Presets -->
               <div class="appearance-sub-panel" id="subPanelThemePresets" style="display: none;">
                 <p class="appearance-sub-desc">
-                  Select a theme preset to transform color accents, card borders, and typography.
+                  Each world has its own scene and colours.
                 </p>
                 <div class="compact-presets-grid" id="themePresetsGrid" role="radiogroup" aria-label="Theme Presets">
-                  <!-- Dedun (Default) -->
-                  <div class="theme-preset-card active" data-preset="dedun" role="radio" aria-checked="true" tabindex="0">
-                    <div class="compact-preset-left">
-                      <div class="compact-preset-swatch dedun-swatch"></div>
-                      <span class="compact-preset-name">Dedun</span>
-                    </div>
+                  <div class="theme-preset-card" data-preset="dedun" role="radio" aria-checked="false" tabindex="0">
+                    <div class="scene-thumb scene-dedun"></div>
+                    <span class="compact-preset-name">Dedun</span>
                     <span class="compact-preset-check">✓</span>
                   </div>
-
-                  <!-- Passbook Gold -->
-                  <div class="theme-preset-card" data-preset="passbook_gold" role="radio" aria-checked="false" tabindex="0">
-                    <div class="compact-preset-left">
-                      <div class="compact-preset-swatch" style="background: #c9a66b;"></div>
-                      <span class="compact-preset-name serif-title">Passbook Gold</span>
-                    </div>
+                  <div class="theme-preset-card" data-preset="cosmic" role="radio" aria-checked="false" tabindex="0">
+                    <div class="scene-thumb scene-cosmic"></div>
+                    <span class="compact-preset-name">Cosmic</span>
                     <span class="compact-preset-check">✓</span>
                   </div>
-
-                  <!-- Neo Ledger -->
-                  <div class="theme-preset-card" data-preset="neo_ledger" role="radio" aria-checked="false" tabindex="0">
-                    <div class="compact-preset-left">
-                      <div class="compact-preset-swatch" style="background: #3d7fff; box-shadow: 0 0 6px rgba(61,127,255,0.6);"></div>
-                      <span class="compact-preset-name">Neo Ledger</span>
-                    </div>
+                  <div class="theme-preset-card" data-preset="city" role="radio" aria-checked="false" tabindex="0">
+                    <div class="scene-thumb scene-city"></div>
+                    <span class="compact-preset-name">Neon City</span>
                     <span class="compact-preset-check">✓</span>
                   </div>
-
-                  <!-- Nebula -->
-                  <div class="theme-preset-card" data-preset="nebula" role="radio" aria-checked="false" tabindex="0">
-                    <div class="compact-preset-left">
-                      <div class="compact-preset-swatch" style="background: #b24bf3; box-shadow: 0 0 6px rgba(178,75,243,0.6);"></div>
-                      <span class="compact-preset-name">Nebula</span>
-                    </div>
+                  <div class="theme-preset-card" data-preset="ocean" role="radio" aria-checked="false" tabindex="0">
+                    <div class="scene-thumb scene-ocean"></div>
+                    <span class="compact-preset-name">Ocean</span>
                     <span class="compact-preset-check">✓</span>
                   </div>
-
-                  <!-- Terracotta Bazaar -->
-                  <div class="theme-preset-card" data-preset="terracotta_bazaar" role="radio" aria-checked="false" tabindex="0">
-                    <div class="compact-preset-left">
-                      <div class="compact-preset-swatch" style="background: #c1622d;"></div>
-                      <span class="compact-preset-name">Terracotta Bazaar</span>
-                    </div>
-                    <span class="compact-preset-check">✓</span>
-                  </div>
-
-                  <!-- Cosmic Ledger -->
-                  <div class="theme-preset-card" data-preset="cosmic_ledger" role="radio" aria-checked="false" tabindex="0">
-                    <div class="compact-preset-left">
-                      <div class="compact-preset-swatch" style="background: #e5c07b; box-shadow: 0 0 6px rgba(229,192,123,0.5);"></div>
-                      <span class="compact-preset-name serif-title">Cosmic Ledger</span>
-                    </div>
-                    <span class="compact-preset-check">✓</span>
-                  </div>
-
-                  <!-- Premium Slate -->
-                  <div class="theme-preset-card" data-preset="premium_slate" role="radio" aria-checked="false" tabindex="0">
-                    <div class="compact-preset-left">
-                      <div class="compact-preset-swatch" style="background: #94a3b8;"></div>
-                      <span class="compact-preset-name">Premium Slate</span>
-                    </div>
-                    <span class="compact-preset-check">✓</span>
-                  </div>
-
-                  <!-- Vivid -->
-                  <div class="theme-preset-card" data-preset="vivid" role="radio" aria-checked="false" tabindex="0">
-                    <div class="compact-preset-left">
-                      <div class="compact-preset-swatch" style="background: #ff5c5c;"></div>
-                      <span class="compact-preset-name">Vivid</span>
-                    </div>
-                    <span class="compact-preset-check">✓</span>
-                  </div>
-
-                  <!-- Cool Mint -->
-                  <div class="theme-preset-card" data-preset="cool_mint" role="radio" aria-checked="false" tabindex="0">
-                    <div class="compact-preset-left">
-                      <div class="compact-preset-swatch" style="background: #2dd4bf;"></div>
-                      <span class="compact-preset-name">Cool Mint</span>
-                    </div>
+                  <div class="theme-preset-card" data-preset="sunset" role="radio" aria-checked="false" tabindex="0">
+                    <div class="scene-thumb scene-sunset"></div>
+                    <span class="compact-preset-name">Sunset</span>
                     <span class="compact-preset-check">✓</span>
                   </div>
 
                   <!-- Custom Theme Card -->
-                  <div class="theme-preset-card" data-preset="custom" role="radio" aria-checked="false" tabindex="0" style="grid-column: 1 / -1;">
-                    <div class="compact-preset-left">
-                      <div class="compact-preset-swatch" id="customCompactSwatch" style="background: #c9a66b;"></div>
-                      <span class="compact-preset-name">Custom Palette & Fonts</span>
-                    </div>
+                  <div class="theme-preset-card" data-preset="custom" role="radio" aria-checked="false" tabindex="0">
+                    <div class="scene-art" id="customCompactSwatch" style="background: #c9a66b;"></div>
+                    <span class="compact-preset-name">My own</span>
                     <span class="compact-preset-check">✓</span>
                   </div>
                 </div>
@@ -10597,219 +10183,13 @@
       }
 
       // --- App Appearance & Theming System ---
+      // Colours live in the CSS blocks for each data-theme-preset. The Android widget needs these three.
       const THEME_PRESETS_DEF = {
-        // Colours live in the CSS block for data-theme-preset="dedun"
-        dedun: {
-          name: 'Dedun',
-          accent: '#b9a3ff',
-          defaultWallpaperDarkness: 60,
-          darkDesk: '#12101c',
-          darkPage: '#12101c',
-          darkCard: '#1d1a2b',
-          darkCardSubtle: '#292540',
-          darkBorder: '#2b2740',
-          darkIncome: '#6fdca0',
-          darkSpend: '#ff8279',
-          lightDesk: '#f4f1fd',
-          lightPage: '#f4f1fd',
-          lightCard: '#ffffff',
-          lightCardSubtle: '#ebe5fb',
-          lightBorder: '#ddd5f3',
-          lightIncome: '#0b7a52',
-          lightSpend: '#c9334a'
-        },
-        passbook_gold: {
-          name: 'Passbook Gold',
-          accent: '#c9a66b',
-          headingFont: "'Newsreader', Georgia, serif",
-          bodyFont: "'Work Sans', system-ui, -apple-system, sans-serif",
-          monoFont: "'Manrope', system-ui, sans-serif",
-          defaultWallpaperDarkness: 60,
-          darkDesk: '#1c1b17',
-          darkPage: '#23211c',
-          darkCard: '#2a2823',
-          darkCardSubtle: '#32302a',
-          darkBorder: '#36342d',
-          darkBorderStrong: '#44423a',
-          darkIncome: '#728c69',
-          darkSpend: '#d95f5f',
-          lightDesk: '#ece6dc',
-          lightPage: '#fbf9f4',
-          lightCard: '#f3ede2',
-          lightCardSubtle: '#eae3d5',
-          lightBorder: '#e0d8cb',
-          lightBorderStrong: '#c9c0b0',
-          lightIncome: '#4b5e45',
-          lightSpend: '#b83b3b'
-        },
-        neo_ledger: {
-          name: 'Neo Ledger',
-          accent: '#3d7fff',
-          headingFont: "'Inter', system-ui, -apple-system, sans-serif",
-          bodyFont: "'Inter', system-ui, -apple-system, sans-serif",
-          monoFont: "'Manrope', system-ui, sans-serif",
-          defaultWallpaperDarkness: 60,
-          darkDesk: '#0a0a0f',
-          darkPage: '#10121d',
-          darkCard: '#151827',
-          darkCardSubtle: '#1b2034',
-          darkBorder: 'rgba(61, 127, 255, 0.28)',
-          darkBorderStrong: 'rgba(61, 127, 255, 0.5)',
-          darkIncome: '#34d399',
-          darkSpend: '#ff5c5c',
-          lightDesk: '#e9f0fc',
-          lightPage: '#f4f7fe',
-          lightCard: '#ffffff',
-          lightCardSubtle: '#edf2fd',
-          lightBorder: '#cadbf5',
-          lightBorderStrong: '#3d7fff',
-          lightIncome: '#059669',
-          lightSpend: '#dc2626'
-        },
-        nebula: {
-          name: 'Nebula',
-          accent: '#b24bf3',
-          headingFont: "'Outfit', 'Plus Jakarta Sans', sans-serif",
-          bodyFont: "'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif",
-          monoFont: "'Manrope', system-ui, sans-serif",
-          defaultWallpaperDarkness: 58,
-          darkDesk: '#0d0317',
-          darkPage: '#160727',
-          darkCard: '#200c37',
-          darkCardSubtle: '#2b1248',
-          darkBorder: 'rgba(178, 75, 243, 0.28)',
-          darkBorderStrong: 'rgba(178, 75, 243, 0.55)',
-          darkIncome: '#2dd4bf',
-          darkSpend: '#ff4365',
-          lightDesk: '#f4eafc',
-          lightPage: '#faf5ff',
-          lightCard: '#ffffff',
-          lightCardSubtle: '#f5ebff',
-          lightBorder: '#e8d4fc',
-          lightBorderStrong: '#b24bf3',
-          lightIncome: '#0d9488',
-          lightSpend: '#e11d48'
-        },
-        terracotta_bazaar: {
-          name: 'Terracotta Bazaar',
-          accent: '#c1622d',
-          headingFont: "'Playfair Display', Georgia, serif",
-          bodyFont: "'Work Sans', system-ui, -apple-system, sans-serif",
-          monoFont: "'Manrope', system-ui, sans-serif",
-          defaultWallpaperDarkness: 35,
-          darkDesk: '#1c1511',
-          darkPage: '#251c17',
-          darkCard: '#2f241e',
-          darkCardSubtle: '#392c25',
-          darkBorder: '#4a3930',
-          darkBorderStrong: '#c1622d',
-          darkIncome: '#72a07c',
-          darkSpend: '#e06060',
-          lightDesk: '#f5ebe0',
-          lightPage: '#fdfbf7',
-          lightCard: '#fdfbf7',
-          lightCardSubtle: '#f7f0e7',
-          lightBorder: 'rgba(193, 98, 45, 0.22)',
-          lightBorderStrong: '#c1622d',
-          lightIncome: '#3b7a57',
-          lightSpend: '#b83b3b'
-        },
-        cosmic_ledger: {
-          name: 'Cosmic Ledger',
-          accent: '#e5c07b',
-          headingFont: "'Newsreader', Georgia, serif",
-          bodyFont: "'Work Sans', system-ui, -apple-system, sans-serif",
-          monoFont: "'Manrope', system-ui, sans-serif",
-          defaultWallpaperDarkness: 60,
-          darkDesk: '#0a0a14',
-          darkPage: '#101020',
-          darkCard: '#15152a',
-          darkCardSubtle: '#1d1d36',
-          darkBorder: 'rgba(229, 192, 123, 0.28)',
-          darkBorderStrong: 'rgba(229, 192, 123, 0.5)',
-          darkIncome: '#34d399',
-          darkSpend: '#f87171',
-          lightDesk: '#ebecf5',
-          lightPage: '#f5f6fc',
-          lightCard: '#ffffff',
-          lightCardSubtle: '#edf0fb',
-          lightBorder: '#d4d8ee',
-          lightBorderStrong: '#e5c07b',
-          lightIncome: '#059669',
-          lightSpend: '#dc2626'
-        },
-        premium_slate: {
-          name: 'Premium Slate',
-          accent: '#94a3b8',
-          headingFont: "'Inter', system-ui, -apple-system, sans-serif",
-          bodyFont: "'Inter', system-ui, -apple-system, sans-serif",
-          monoFont: "'Manrope', system-ui, sans-serif",
-          defaultWallpaperDarkness: 62,
-          darkDesk: '#0a0d14',
-          darkPage: '#10141e',
-          darkCard: '#171c2a',
-          darkCardSubtle: '#202738',
-          darkBorder: '#273145',
-          darkBorderStrong: '#384660',
-          darkIncome: '#34d399',
-          darkSpend: '#f87171',
-          lightDesk: '#eaedf2',
-          lightPage: '#f4f6fa',
-          lightCard: '#ffffff',
-          lightCardSubtle: '#edf0f5',
-          lightBorder: '#cbd5e1',
-          lightBorderStrong: '#94a3b8',
-          lightIncome: '#059669',
-          lightSpend: '#dc2626'
-        },
-        vivid: {
-          name: 'Vivid',
-          accent: '#ff5c5c',
-          headingFont: "'Outfit', 'Plus Jakarta Sans', sans-serif",
-          bodyFont: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
-          monoFont: "'Manrope', system-ui, sans-serif",
-          defaultWallpaperDarkness: 62,
-          darkDesk: '#0d0f1a',
-          darkPage: '#141727',
-          darkCard: '#1d2136',
-          darkCardSubtle: '#252b45',
-          darkBorder: '#2d3558',
-          darkBorderStrong: '#404a78',
-          darkIncome: '#10b981',
-          darkSpend: '#ff4365',
-          lightDesk: '#edeaf8',
-          lightPage: '#f6f4fd',
-          lightCard: '#ffffff',
-          lightCardSubtle: '#f0edfc',
-          lightBorder: '#d7d4ee',
-          lightBorderStrong: '#b2abdd',
-          lightIncome: '#059669',
-          lightSpend: '#e11d48'
-        },
-        cool_mint: {
-          name: 'Cool Mint',
-          accent: '#2dd4bf',
-          headingFont: "'Plus Jakarta Sans', system-ui, sans-serif",
-          bodyFont: "'Work Sans', system-ui, sans-serif",
-          monoFont: "'Manrope', system-ui, sans-serif",
-          defaultWallpaperDarkness: 60,
-          darkDesk: '#051817',
-          darkPage: '#0b2422',
-          darkCard: '#11322f',
-          darkCardSubtle: '#17423e',
-          darkBorder: '#1e524d',
-          darkBorderStrong: '#2a7069',
-          darkIncome: '#34d399',
-          darkSpend: '#fb7185',
-          lightDesk: '#e3f2ef',
-          lightPage: '#f1f8f7',
-          lightCard: '#ffffff',
-          lightCardSubtle: '#e6f3f1',
-          lightBorder: '#b2ded7',
-          lightBorderStrong: '#7cc7bc',
-          lightIncome: '#0d9488',
-          lightSpend: '#e11d48'
-        }
+        dedun: { name: 'Dedun', accent: '#b9a3ff', darkDesk: '#15122a' },
+        cosmic: { name: 'Cosmic', accent: '#ffd27a', darkDesk: '#070716' },
+        city: { name: 'Neon City', accent: '#ff5fb0', darkDesk: '#0a0d1c' },
+        ocean: { name: 'Ocean', accent: '#4fd8e0', darkDesk: '#04202e' },
+        sunset: { name: 'Sunset', accent: '#ffb05c', darkDesk: '#20101f' }
       };
 
       const FONT_PAIRINGS_DEF = {
@@ -10859,21 +10239,162 @@
         };
       }
 
-      function getDefaultWallpaperDarkness(presetKey) {
-        const key = presetKey || themePreset;
-        const pDef = THEME_PRESETS_DEF[key];
-        if (pDef && typeof pDef.defaultWallpaperDarkness === 'number') {
-          return pDef.defaultWallpaperDarkness;
-        }
-        return 60;
-      }
-
       function getEffectiveWallpaperDarkness(presetKey) {
         const key = presetKey || themePreset;
         if (themeWallpaperOverlays && typeof themeWallpaperOverlays[key] === 'number') {
           return Math.min(95, Math.max(15, themeWallpaperOverlays[key]));
         }
-        return getDefaultWallpaperDarkness(key);
+        return 60;
+      }
+
+      // --- Worlds: the drawn scene behind each preset ---
+      // art: 360 x 260 picture at the top of the page (also the picker thumbnail)
+      // air: things spread over the whole screen, placed in percent
+      function sceneScatter(seed, count, draw) {
+        let n = seed;
+        const rnd = () => (n = (n * 16807) % 2147483647) / 2147483647;
+        let out = '';
+        for (let i = 0; i < count; i++) out += draw(rnd, i);
+        return out;
+      }
+
+      const SCENES = {
+        dedun: {
+          art() {
+            const bands = ['#ff8f87', '#ffb066', '#f0d264', '#6fdca0', '#6fbaff', '#b9a3ff']
+              .map((c, i) => `<circle cx="296" cy="252" r="${116 - i * 10}" stroke="${c}"/>`).join('');
+            return `<g fill="none" stroke-width="10.5" opacity="0.92">${bands}</g>
+              <g fill="var(--s-cloud)">
+                <g class="sc-drift"><ellipse cx="60" cy="196" rx="54" ry="13"/><ellipse cx="44" cy="186" rx="24" ry="14"/><ellipse cx="74" cy="182" rx="22" ry="17"/></g>
+                <ellipse cx="186" cy="226" rx="44" ry="13"/><ellipse cx="176" cy="215" rx="21" ry="15"/><ellipse cx="202" cy="219" rx="17" ry="12"/>
+                <ellipse cx="346" cy="222" rx="36" ry="12"/><ellipse cx="350" cy="211" rx="20" ry="14"/>
+              </g>
+              <path fill="var(--s-hill1)" d="M0 226Q70 196 150 226T290 222T360 214V260H0Z"/>
+              <path fill="var(--s-hill2)" d="M0 244Q90 220 190 244T360 236V260H0Z"/>`;
+          },
+          air() {
+            const drops = sceneScatter(71, 34, rnd => {
+              const x = rnd() * 100, y = rnd() * 100;
+              return `<line x1="${x.toFixed(1)}%" y1="${y.toFixed(1)}%" x2="${x.toFixed(1)}%" y2="${(y + 1.8).toFixed(1)}%"/>`;
+            });
+            // Two copies stacked, so the fall loops without a jump
+            return `<svg class="scene-air sc-rain" style="height: 200%;" stroke="var(--s-rain)" stroke-width="1.5" stroke-linecap="round">
+              <svg width="100%" height="50%">${drops}</svg><svg y="50%" width="100%" height="50%">${drops}</svg></svg>`;
+          }
+        },
+
+        cosmic: {
+          art() {
+            return `<g stroke="var(--s-star)" stroke-width="0.8" opacity="0.5" fill="none"><path d="M196 34L222 58L254 50L276 74"/></g>
+              <g fill="var(--s-star)"><circle cx="196" cy="34" r="2"/><circle cx="222" cy="58" r="1.6"/><circle cx="254" cy="50" r="2.2"/><circle cx="276" cy="74" r="1.7"/>
+                <path class="sc-tw1" d="M150 188l2.4 7.6l7.6 2.4l-7.6 2.4l-2.4 7.6l-2.4-7.6l-7.6-2.4l7.6-2.4z"/>
+                <path class="sc-tw2" d="M36 214l1.8 5.2l5.2 1.8l-5.2 1.8l-1.8 5.2l-1.8-5.2l-5.2-1.8l5.2-1.8z"/></g>
+              <g transform="rotate(-18 278 172)">
+                <path d="M212 172a66 17 0 0 1 132 0" fill="none" stroke="var(--s-ring)" stroke-width="7"/>
+                <circle cx="278" cy="172" r="42" fill="var(--s-planet)"/>
+                <path d="M240 154.500a42 42 0 0 1 76 0z" fill="var(--s-planet2)"/>
+                <path d="M237 180h82a42 42 0 0 1-5 12h-72a42 42 0 0 1-5-12z" fill="var(--s-planet2)"/>
+                <path d="M212 172a66 17 0 0 0 132 0" fill="none" stroke="var(--s-ring)" stroke-width="7"/>
+              </g>
+              <circle cx="200" cy="222" r="10" fill="var(--s-moon)"/><circle cx="196.500" cy="219" r="2.500" fill="var(--s-planet2)" opacity="0.5"/><circle cx="203" cy="225" r="1.800" fill="var(--s-planet2)" opacity="0.5"/>
+              <path class="sc-shoot" d="M330 26l34-17" stroke="var(--s-star)" stroke-width="2" stroke-linecap="round"/>`;
+          },
+          air() {
+            const stars = (seed, n) => sceneScatter(seed, n, rnd =>
+              `<circle cx="${(rnd() * 100).toFixed(1)}%" cy="${(rnd() * 100).toFixed(1)}%" r="${(0.5 + rnd() * 1.2).toFixed(1)}"/>`);
+            return `<svg class="scene-air" fill="var(--s-star)">${stars(11, 80)}<g class="sc-tw1">${stars(23, 26)}</g><g class="sc-tw2">${stars(47, 26)}</g></svg>`;
+          }
+        },
+
+        city: {
+          art() {
+            const block = (x, w, top, seed) => {
+              const cols = Math.floor((w - 6) / 7);
+              const rows = Math.floor((246 - top - 8) / 10);
+              let lit = '';
+              sceneScatter(seed, cols * rows, (rnd, i) => {
+                const on = rnd(), pick = rnd();
+                if (on > 0.45) return '';
+                const cls = i % 11 === 0 ? ' class="sc-tw2"' : '';
+                lit += `<rect${cls} x="${x + 5 + (i % cols) * 7}" y="${top + 8 + Math.floor(i / cols) * 10}" width="3.500" height="5" fill="var(${pick > 0.75 ? '--s-neon1' : pick > 0.6 ? '--s-neon2' : '--s-lit'})"/>`;
+                return '';
+              });
+              return `<rect x="${x}" y="${top}" width="${w}" height="${260 - top}" fill="var(--s-near)"/>${lit}`;
+            };
+            const far = [[0, 30, 176], [34, 26, 160], [64, 34, 184], [104, 24, 168], [134, 30, 150], [170, 28, 172], [206, 30, 140], [272, 30, 126], [308, 24, 150], [336, 24, 134]]
+              .map(([x, w, y]) => `<rect x="${x}" y="${y}" width="${w}" height="${260 - y}"/>`).join('');
+            return `<circle cx="214" cy="62" r="17" fill="var(--s-orb)"/>
+              <g fill="var(--s-far)">${far}</g>
+              <g fill="var(--s-tower)"><path d="M251 260L254 128h8l3 132z"/><rect x="257" y="58" width="2" height="34"/></g>
+              <path fill="var(--s-neon1)" d="M258 80c5 8 19 14 19 27c0 11-9 19-19 22c-10-3-19-11-19-22c0-13 14-19 19-27z"/>
+              <path fill="none" stroke="var(--s-neon2)" stroke-width="2" d="M258 84c-7 12-7 32 0 44c7-12 7-32 0-44M241 106c6 4 11 12 17 22c6-10 11-18 17-22"/>
+              ${block(-4, 38, 196, 5)}${block(40, 30, 210, 9)}${block(76, 40, 190, 13)}${block(122, 30, 206, 17)}${block(158, 36, 184, 21)}${block(200, 34, 200, 25)}${block(280, 36, 178, 29)}${block(322, 42, 194, 33)}
+              <rect y="244" width="360" height="16" fill="var(--scene-ground)"/>
+              <g stroke-linecap="round" stroke-width="2.500"><path d="M20 252h26M150 252h18M296 252h22" stroke="var(--s-neon2)"/><path d="M84 252h14M214 252h30" stroke="var(--s-neon1)"/></g>`;
+          },
+          air() {
+            const lights = sceneScatter(61, 26, (rnd, i) =>
+              `<circle class="sc-tw${1 + (i % 2)}" cx="${(rnd() * 100).toFixed(1)}%" cy="${(38 + rnd() * 62).toFixed(1)}%" r="${(4 + rnd() * 12).toFixed(0)}" fill="var(${i % 2 ? '--s-neon1' : '--s-neon2'})"/>`);
+            return `<svg class="scene-air" opacity="0.14">${lights}</svg>`;
+          }
+        },
+
+        ocean: {
+          art() {
+            // One 120-wide swell repeated, so sliding by 120 loops
+            const swell = (y, h) => `M0 ${y}${`q30 ${-h} 60 0t60 0`.repeat(4)}V270H0Z`;
+            return `<circle cx="302" cy="108" r="26" fill="var(--s-orb)"/>
+              <g stroke="var(--s-foam)" stroke-width="1.600" stroke-linecap="round" fill="none" opacity="0.7"><path d="M186 92q5-6 9 0q5-6 9 0M210 108q4-5 7 0q4-5 7 0"/></g>
+              <path class="sc-wave2" fill="var(--s-sea1)" d="${swell(186, 14)}"/>
+              <g class="sc-bob"><path d="M232 196h62q-8 14-22 14h-24q-12 0-16-14z" fill="var(--s-boat)"/><path d="M262 194V136" stroke="var(--s-boat)" stroke-width="2.500"/><path d="M265 140q30 22 24 48h-24z" fill="var(--s-sail)"/><path d="M259 148q-20 18-20 40h20z" fill="var(--s-sail2)"/></g>
+              <path class="sc-wave1" fill="var(--s-sea2)" d="${swell(208, 16)}"/>
+              <path class="sc-wave2" fill="var(--s-sea3)" d="${swell(230, 13)}"/>`;
+          },
+          air() {
+            const bubbles = sceneScatter(37, 16, rnd =>
+              `<circle class="sc-rise" style="animation-duration: ${(12 + rnd() * 14).toFixed(0)}s; animation-delay: -${(rnd() * 20).toFixed(0)}s;" cx="${(rnd() * 100).toFixed(1)}%" cy="${(100 + rnd() * 10).toFixed(0)}%" r="${(2 + rnd() * 6).toFixed(1)}"/>`);
+            const fish = (x, y, k, flip) => `<svg x="${x}%" y="${y}%" overflow="visible"><g transform="scale(${flip ? -k : k} ${k})"><path d="M0 0q14-13 30 0l10-8v16l-10-8q-16 13-30 0z"/></g></svg>`;
+            // Bubbles stay under the water line
+            return `<div class="scene-under"><svg class="scene-air" fill="none" stroke="var(--s-foam)" stroke-width="1.500" opacity="0.45">${bubbles}</svg>
+              <svg class="scene-air sc-drift" fill="var(--s-foam)" opacity="0.28">${fish(80, 30, 0.9)}${fish(12, 54, 0.7, true)}${fish(70, 78, 1.1)}</svg></div>`;
+          }
+        },
+
+        sunset: {
+          art() {
+            const palm = (x, y, k, lean) => `<g transform="translate(${x} ${y}) scale(${k})" stroke="var(--s-palm)" fill="none" stroke-linecap="round">
+              <path stroke-width="6" d="M0 0Q${lean / 2} -46 ${lean} -92"/>
+              <g stroke-width="5" transform="translate(${lean} -92)"><path d="M0 0Q-22 -20 -46 -4M0 0Q-30 -6 -40 20M0 0Q-10 -30 -30 -34M0 0Q20 -24 46 -8M0 0Q28 -8 40 18M0 0Q8 -30 28 -36"/></g></g>`;
+            return `<circle cx="250" cy="196" r="56" fill="var(--s-halo)"/><circle cx="250" cy="196" r="40" fill="var(--s-sun)"/>
+              <g fill="var(--s-cloud)" class="sc-drift"><rect x="24" y="172" width="92" height="7" rx="3.500"/><rect x="60" y="184" width="70" height="6" rx="3"/><rect x="146" y="92" width="58" height="6" rx="3"/></g>
+              <g stroke="var(--s-palm)" stroke-width="1.800" stroke-linecap="round" fill="none"><path d="M246 84q5-6 9 0q5-6 9 0M226 72q4-5 7 0q4-5 7 0"/></g>
+              <rect y="200" width="360" height="60" fill="var(--s-sea)"/>
+              <g stroke="var(--s-sun)" stroke-width="3" stroke-linecap="round"><path class="sc-tw1" d="M214 207h72M236 221h34"/><path class="sc-tw2" d="M226 214h54M244 228h18"/></g>
+              ${palm(316, 252, 1.15, 14)}${palm(346, 256, 0.85, -16)}
+              <path fill="var(--scene-ground)" d="M0 246Q120 236 220 246T360 232V260H0Z"/>`;
+          },
+          air() {
+            const flies = sceneScatter(83, 22, (rnd, i) =>
+              `<circle class="sc-tw${1 + (i % 2)}" cx="${(rnd() * 100).toFixed(1)}%" cy="${(40 + rnd() * 60).toFixed(1)}%" r="${(1.2 + rnd() * 1.4).toFixed(1)}"/>`);
+            return `<svg class="scene-air" fill="var(--s-sun)" opacity="0.7">${flies}</svg>`;
+          }
+        }
+      };
+
+      function sceneArt(key) {
+        return `<div class="scene-art"><svg viewBox="0 0 360 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${SCENES[key].art()}</svg></div>`;
+      }
+
+      function renderScene() {
+        const layer = document.getElementById('scene');
+        // A flat colour or the user's own photo replaces the drawn scene
+        const key = SCENES[themePreset] && bgMode !== 'flat' && !(bgMode === 'wallpaper' && customWallpaper) ? themePreset : '';
+        document.documentElement.toggleAttribute('data-scene-on', !!key);
+        layer.hidden = !key;
+        if (layer.dataset.scene === key) return;
+        layer.dataset.scene = key;
+        layer.className = key ? `scene scene-${key}` : 'scene';
+        layer.innerHTML = key ? sceneArt(key) + SCENES[key].air() : '';
       }
 
       function applyAppearanceSettings() {
@@ -10916,6 +10437,9 @@
           document.head.appendChild(dynamicStyleElem);
         }
 
+        document.documentElement.setAttribute('data-theme-preset', themePreset);
+        document.body.setAttribute('data-theme-preset', themePreset);
+
         let css = '';
         const isDark =
           currentTheme === 'dark' ||
@@ -10940,40 +10464,6 @@
               --border-focus: ${customAccent};
             }
           `;
-        } else if (!['dedun', 'passbook_gold'].includes(themePreset) && THEME_PRESETS_DEF[themePreset]) {
-          const p = THEME_PRESETS_DEF[themePreset];
-          css += `
-            :root {
-              --accent-gold: ${p.accent};
-              --font-serif: ${p.headingFont};
-              --font-sans: ${p.bodyFont};
-              --font-mono: ${p.monoFont};
-              --btn-primary-bg: ${p.accent};
-              --border-focus: ${p.accent};
-              --bg-desk: ${p.lightDesk};
-              --bg-page: ${p.lightPage};
-              --bg-card: ${p.lightCard};
-              --bg-card-subtle: ${p.lightCardSubtle};
-              --border-color: ${p.lightBorder};
-              --border-strong: ${p.lightBorderStrong};
-              --accent-income: ${p.lightIncome};
-              --accent-spend: ${p.lightSpend};
-            }
-            [data-theme="dark"] {
-              --accent-gold: ${p.accent};
-              --btn-primary-bg: ${p.accent};
-              --btn-primary-text: ${p.darkDesk};
-              --border-focus: ${p.accent};
-              --bg-desk: ${p.darkDesk};
-              --bg-page: ${p.darkPage};
-              --bg-card: ${p.darkCard};
-              --bg-card-subtle: ${p.darkCardSubtle};
-              --border-color: ${p.darkBorder};
-              --border-strong: ${p.darkBorderStrong};
-              --accent-income: ${p.darkIncome};
-              --accent-spend: ${p.darkSpend};
-            }
-          `;
         }
 
         // Apply Background mode
@@ -10993,7 +10483,6 @@
           wallpaperDarkness = effectiveDarkness;
           const darkness = Math.min(95, Math.max(15, Number(effectiveDarkness) || 60));
           const dimRatio = darkness / 100;
-          const isTerracotta = themePreset === 'terracotta_bazaar';
 
           // Wallpaper background dimming overlay
           let dimAlpha;
@@ -11010,35 +10499,23 @@
           document.body.style.setProperty('background-color', 'transparent', 'important');
 
           // Active theme colors
-          const pDef = THEME_PRESETS_DEF[themePreset] || THEME_PRESETS_DEF.passbook_gold;
-          const pageHex = isDark ? (pDef.darkPage || '#23211c') : (pDef.lightPage || '#fbf9f4');
-          const cardHex = isDark ? (pDef.darkCard || '#2a2823') : (pDef.lightCard || '#f3ede2');
-          const cardSubtleHex = isDark ? (pDef.darkCardSubtle || '#32302a') : (pDef.lightCardSubtle || '#eae3d5');
-          const borderHex = isDark ? (pDef.darkBorder || '#36342d') : (pDef.lightBorder || '#e0d8cb');
+          const tokens = getComputedStyle(document.documentElement);
+          const token = name => tokens.getPropertyValue(name).trim();
+          const pageHex = token('--bg-page');
+          const cardHex = token('--bg-card');
+          const cardSubtleHex = token('--bg-card-subtle');
+          const borderHex = token('--border-color');
 
           const pageRgb = hexToRgb(pageHex);
           const cardRgb = hexToRgb(cardHex);
           const cardSubtleRgb = hexToRgb(cardSubtleHex);
           const borderRgb = hexToRgb(borderHex);
 
-          // Opacity calculations:
-          // Terracotta Bazaar (light theme): light text-on-card-over-dark-photo risks being unreadable.
-          // Hence higher baseline opacity (less see-through) ensuring crisp readability while showing subtle backdrop.
-          // Dark themes: balanced frosted glass transparency preserving theme visual glow details.
-          let pageAlpha, cardAlpha, cardSubtleAlpha, borderAlpha;
-          if (isTerracotta) {
-            // Terracotta Bazaar calibration: more solid cards and distinct terracotta border
-            pageAlpha = Math.min(0.95, Math.max(0.68, 0.60 + dimRatio * 0.35));
-            cardAlpha = Math.min(0.98, Math.max(0.82, pageAlpha + 0.12));
-            cardSubtleAlpha = Math.min(0.96, Math.max(0.78, pageAlpha + 0.08));
-            borderAlpha = Math.min(0.75, Math.max(0.28, 0.22 + dimRatio * 0.35));
-          } else {
-            // Dark themes calibration (Passbook Gold, Premium Slate, Vivid, Cool Mint, Cosmic Ledger, Neo Ledger, Nebula)
-            pageAlpha = Math.min(0.92, Math.max(0.24, 0.16 + dimRatio * 0.74));
-            cardAlpha = Math.min(0.96, Math.max(0.42, pageAlpha + 0.18));
-            cardSubtleAlpha = Math.min(0.94, Math.max(0.38, pageAlpha + 0.12));
-            borderAlpha = Math.min(0.55, Math.max(0.18, 0.14 + dimRatio * 0.35));
-          }
+          // More dimming also makes the cards more solid
+          const pageAlpha = Math.min(0.92, Math.max(0.24, 0.16 + dimRatio * 0.74));
+          const cardAlpha = Math.min(0.96, Math.max(0.42, pageAlpha + 0.18));
+          const cardSubtleAlpha = Math.min(0.94, Math.max(0.38, pageAlpha + 0.12));
+          const borderAlpha = Math.min(0.55, Math.max(0.18, 0.14 + dimRatio * 0.35));
 
           css += `
             :root {
@@ -11063,9 +10540,7 @@
 
         dynamicStyleElem.textContent = css;
 
-        // Set theme preset attribute on html and body for CSS overrides
-        document.documentElement.setAttribute('data-theme-preset', themePreset || 'dedun');
-        document.body.setAttribute('data-theme-preset', themePreset || 'dedun');
+        renderScene();
 
         // 4. Update appearance UI controls & Category Rows
         updateAppearanceUI();
@@ -11086,7 +10561,7 @@
         // 1. Theme Presets row
         const badgePreset = document.getElementById('categoryBadgePreset');
         const swatchPreset = document.getElementById('categorySwatchPreset');
-        const pDef = THEME_PRESETS_DEF[themePreset] || (themePreset === 'custom' ? { name: 'Custom Accent', accent: customAccent } : THEME_PRESETS_DEF.passbook_gold);
+        const pDef = THEME_PRESETS_DEF[themePreset] || (themePreset === 'custom' ? { name: 'Custom Accent', accent: customAccent } : THEME_PRESETS_DEF.dedun);
         if (badgePreset) badgePreset.textContent = pDef.name;
         if (swatchPreset) {
           const accentColor = themePreset === 'custom' ? customAccent : pDef.accent;
@@ -11308,6 +10783,10 @@
         });
 
         // 1. Theme Presets Grid
+        document.querySelectorAll('#themePresetsGrid .theme-preset-card').forEach(card => {
+          const thumb = card.querySelector('.scene-thumb');
+          if (thumb) thumb.innerHTML = sceneArt(card.dataset.preset);
+        });
         document.querySelectorAll('#themePresetsGrid .theme-preset-card').forEach(card => {
           card.addEventListener('click', () => {
             const presetKey = card.dataset.preset;
@@ -12686,7 +12165,7 @@
         window._lastWidgetSyncData = { balance, safeToSpend, streak, daysToAllowance, dailySpent, dailyLimit, dailyIncome, netCashFlowToday };
         if (window.AndroidBridge && typeof window.AndroidBridge.syncWidgetData === 'function') {
           try {
-            const pDef = (typeof THEME_PRESETS_DEF !== 'undefined' && themePreset && THEME_PRESETS_DEF[themePreset]) ? THEME_PRESETS_DEF[themePreset] : (themePreset === 'custom' ? { name: 'Custom Accent', accent: customAccent } : (typeof THEME_PRESETS_DEF !== 'undefined' ? THEME_PRESETS_DEF.passbook_gold : { name: 'Passbook Gold', accent: '#c9a66b', darkDesk: '#1c1b17' }));
+            const pDef = (typeof THEME_PRESETS_DEF !== 'undefined' && themePreset && THEME_PRESETS_DEF[themePreset]) ? THEME_PRESETS_DEF[themePreset] : (themePreset === 'custom' ? { name: 'Custom Accent', accent: customAccent } : (typeof THEME_PRESETS_DEF !== 'undefined' ? THEME_PRESETS_DEF.dedun : { name: 'Passbook Gold', accent: '#c9a66b', darkDesk: '#1c1b17' }));
             const accent = (themePreset === 'custom' ? customAccent : (pDef ? pDef.accent : '#c9a66b')) || '#c9a66b';
             const bg = (pDef ? (pDef.darkDesk || pDef.darkCard || '#1c1b17') : '#1c1b17') || '#1c1b17';
             const themeTitle = (pDef ? pDef.name : (themePreset || 'Passbook Gold')) || 'Passbook Gold';
