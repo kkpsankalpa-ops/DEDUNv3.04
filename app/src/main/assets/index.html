@@ -3573,6 +3573,10 @@
       gap: 4px;
     }
 
+    #moneyLastsDaysDisplay {
+      white-space: nowrap;
+    }
+
     .money-lasts-compact-right {
       display: inline-flex;
       align-items: baseline;
@@ -4449,7 +4453,6 @@
       margin-bottom: 14px;
       gap: 8px;
     }
-    }
 
     .forecast-header-left {
       display: flex;
@@ -5181,6 +5184,8 @@
     }
 
     .goal-caption {
+      flex-wrap: wrap;
+      column-gap: 8px;
       font-size: 12px;
       color: var(--text-secondary);
       margin-top: 6px;
@@ -7385,15 +7390,75 @@
       align-items: center;
       padding: 6px 0;
       font-size: 13px;
-    /* Cashflow Month Calendar & Day Detail Sheet */
+    }
+
+    /* Cashflow: daily tiles, month calendar and day sheet */
+    .daily-flow-tile {
+      width: 100%;
+      min-height: 60px;
+      flex-wrap: nowrap;
+      gap: 10px;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: border-color 0.15s ease;
+    }
+
+    .daily-flow-tile:active {
+      border-color: var(--accent-gold);
+    }
+
+    .daily-flow-date-group {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .daily-flow-date {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .daily-flow-amounts {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .daily-flow-net {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .daily-flow-net.is-empty {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .daily-flow-inout {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .daily-flow-chevron {
+      flex-shrink: 0;
+      color: var(--text-muted);
+    }
+
     .cashflow-calendar-card {
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
       border-radius: 16px;
-      padding: 14px 12px;
-      margin-top: 18px;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+      padding: 14px;
+      margin-top: 16px;
     }
 
     .calendar-nav-header {
@@ -7401,145 +7466,177 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .calendar-nav-btn {
-      min-width: 44px;
-      min-height: 44px;
       width: 44px;
       height: 44px;
-      background: var(--bg-card-subtle, rgba(255, 255, 255, 0.04));
+      flex-shrink: 0;
+      background: var(--bg-card-subtle);
       border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      color: var(--text-primary);
+      border-radius: 9999px;
+      color: var(--accent-gold);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.15s ease, opacity 0.15s ease;
     }
 
     .calendar-nav-btn:disabled {
       opacity: 0.35;
-      cursor: not-allowed;
+      cursor: default;
     }
 
     .calendar-month-heading {
       font-family: var(--font-serif);
-      font-size: 16px;
+      font-style: italic;
+      font-size: 18px;
       font-weight: 600;
       color: var(--accent-gold);
       text-align: center;
-      letter-spacing: 0.3px;
     }
 
-    .calendar-weekdays-row {
+    .calendar-weekdays-row,
+    .calendar-grid {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 3px;
-      text-align: center;
-      margin-bottom: 6px;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 2px;
     }
 
     .calendar-weekday-cell {
       font-size: 11px;
       font-weight: 600;
       color: var(--text-secondary);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      text-align: center;
       padding: 4px 0;
     }
 
-    .calendar-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 3px;
-    }
-
     .calendar-day-btn {
-      min-width: 40px;
+      min-width: 0;
       min-height: 44px;
-      padding: 4px 2px;
-      background: var(--bg-desk, rgba(255, 255, 255, 0.02));
-      border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
-      border-radius: 8px;
+      padding: 0;
+      background: transparent;
+      border: 1.5px solid transparent;
+      border-radius: 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1px;
+      gap: 4px;
       cursor: pointer;
+      font-family: var(--font-sans);
       color: var(--text-primary);
       touch-action: manipulation;
-      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .calendar-day-btn:active {
-      background: var(--bg-card-subtle, rgba(255, 255, 255, 0.1));
+      background: var(--bg-card-subtle);
     }
 
     .calendar-day-btn.empty-slot {
       visibility: hidden;
-      pointer-events: none;
-      min-height: 44px;
-    }
-
-    .calendar-day-btn.is-today {
-      border: 1.5px solid var(--accent-gold);
-      background: rgba(201, 166, 107, 0.12);
     }
 
     .calendar-day-btn.no-entries {
-      opacity: 0.65;
+      color: var(--text-secondary);
+    }
+
+    .calendar-day-btn.is-future {
+      color: var(--text-muted);
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    .calendar-day-btn.is-selected {
+      border-color: var(--accent-gold);
+      background: var(--bg-card-subtle);
     }
 
     .calendar-day-btn .day-num {
-      font-size: 13px;
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      font-size: 14px;
       font-weight: 600;
       line-height: 1;
     }
 
-    .calendar-day-btn .day-pill {
-      font-family: var(--font-mono);
-      font-size: 9px;
-      font-weight: 600;
-      line-height: 1.1;
-      padding: 1px 3px;
-      border-radius: 4px;
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+    .calendar-day-btn.is-today .day-num,
+    .calendar-legend .legend-today {
+      box-shadow: inset 0 0 0 1.5px var(--accent-gold);
+    }
+
+    .calendar-day-btn.is-today .day-num {
+      color: var(--accent-gold);
+    }
+
+    .day-dots {
       display: flex;
-      align-items: center;
-      gap: 2px;
+      gap: 3px;
+      height: 6px;
     }
 
-    .calendar-day-btn .day-pill.positive {
-      color: var(--accent-income);
-      background: rgba(114, 140, 105, 0.16);
-    }
-
-    .calendar-day-btn .day-pill.negative {
-      color: var(--accent-spend);
-      background: rgba(217, 95, 95, 0.16);
-    }
-
-    .calendar-day-btn .day-pill.neutral {
-      color: var(--text-secondary);
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    .calendar-day-btn .day-catchup-dot {
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--accent-gold);
+    .day-dot {
       display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
     }
 
-    /* Day Detail Bottom Sheet */
+    .day-dot.dot-in { background: var(--accent-income); }
+    .day-dot.dot-out { background: var(--accent-spend); }
+
+    .calendar-legend {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .calendar-legend > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .calendar-legend .legend-today {
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+    }
+
+    .cashflow-list-heading {
+      font-size: 18px;
+      color: var(--accent-gold);
+      margin-top: 24px;
+    }
+
+    .cashflow-list-heading + .daily-cashflow-list {
+      margin-top: 8px;
+    }
+
+    .added-later-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      margin-left: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      border-radius: 8px;
+      background: var(--accent-goal-bg);
+      color: var(--accent-gold);
+      border: 1px solid var(--accent-goal-border);
+      white-space: nowrap;
+    }
+
+    /* Bottom sheets (day details, next allowance date) */
     .day-sheet-backdrop {
       position: fixed;
       top: 0;
@@ -7552,14 +7649,11 @@
       flex-direction: column;
       justify-content: flex-end;
       align-items: center;
-      padding: 0;
-      opacity: 0;
-      transition: opacity 0.2s ease;
     }
 
     .day-sheet-backdrop.open {
       display: flex;
-      opacity: 1;
+      animation: fadeIn 0.2s ease;
     }
 
     .day-sheet-card {
@@ -7567,109 +7661,286 @@
       max-width: 520px;
       max-height: 85vh;
       background: var(--bg-card);
-      border-top: 2px solid var(--accent-gold);
-      border-left: 1px solid var(--border-strong);
-      border-right: 1px solid var(--border-strong);
-      border-radius: 20px 20px 0 0;
-      box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.7);
-      padding: 8px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+      border: 1px solid var(--border-strong);
+      border-bottom: none;
+      border-radius: 16px 16px 0 0;
+      padding: 8px 14px calc(18px + env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      transform: translateY(100%);
-      transition: transform 0.22s cubic-bezier(0.18, 0.9, 0.26, 1);
     }
 
     .day-sheet-backdrop.open .day-sheet-card {
-      transform: translateY(0);
+      animation: daySheetUp 0.22s ease-out;
+    }
+
+    @keyframes daySheetUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .anim-intensity-reduced .day-sheet-backdrop.open {
+      animation-duration: 0.1s !important;
+    }
+
+    .anim-intensity-reduced .day-sheet-backdrop.open .day-sheet-card {
+      animation: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .day-sheet-backdrop.open,
+      .day-sheet-backdrop.open .day-sheet-card {
+        animation: none;
+      }
     }
 
     .day-sheet-handle {
       width: 36px;
       height: 4px;
-      border-radius: 2px;
+      border-radius: 9999px;
       background: var(--border-strong);
-      margin: 4px auto 10px;
-      cursor: pointer;
+      margin: 4px auto 6px;
+      flex-shrink: 0;
     }
 
     .day-sheet-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-strong);
-      margin-bottom: 12px;
     }
 
     .day-sheet-title {
       font-family: var(--font-serif);
+      font-style: italic;
       font-size: 19px;
       font-weight: 600;
       color: var(--accent-gold);
       margin: 0;
     }
 
+    .day-sheet-net {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
     .day-sheet-summary-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-      background: var(--bg-desk);
+      margin-bottom: 12px;
+    }
+
+    .day-sheet-figure {
+      background: var(--bg-card-subtle);
       border: 1px solid var(--border-strong);
       border-radius: 12px;
-      padding: 10px 8px;
-      margin-bottom: 14px;
-      text-align: center;
+      padding: 10px 12px;
     }
 
     .day-sheet-figure-label {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--text-secondary);
-      margin-bottom: 2px;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
     }
 
     .day-sheet-figure-amt {
       font-family: var(--font-mono);
-      font-size: 13.5px;
+      font-size: 16px;
       font-weight: 600;
     }
 
     .day-sheet-tx-list {
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding-right: 2px;
     }
 
     .day-sheet-tx-item {
-      background: var(--bg-desk);
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      padding: 10px 12px;
+      width: 100%;
+      min-height: 56px;
+      padding: 8px 0;
+      background: transparent;
+      border: none;
+      border-top: 1px solid var(--border-strong);
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      text-align: left;
       cursor: pointer;
-      min-height: 48px;
-      transition: background 0.15s ease;
     }
 
     .day-sheet-tx-item:active {
       background: var(--bg-card-subtle);
     }
 
-    .daily-flow-tile {
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
+    .day-sheet-tx-item .tx-main {
+      flex: 1;
+      min-width: 0;
     }
 
-    .daily-flow-tile:active {
+    .day-sheet-tx-item .tx-cat {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .day-sheet-tx-item .tx-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      overflow-wrap: anywhere;
+    }
+
+    .day-sheet-tx-item .tx-amt {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .day-sheet-empty {
+      padding: 24px 0;
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Next allowance date */
+    .btn-set-date-link {
+      min-height: 44px;
+      padding: 0 4px;
+      margin: -4px 0 -10px -4px;
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-gold);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .allowance-sheet-chips {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 10px 0 8px;
+    }
+
+    .allowance-sheet-chips button {
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      min-height: 44px;
+      border-radius: 12px;
+      font-size: 14px;
+    }
+
+    .allowance-sheet-chips button.active {
       border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .allowance-sheet-actions {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .allowance-sheet-actions button {
+      min-height: 48px;
+      margin: 0;
+      border-radius: 12px;
+      font-size: 15px;
+    }
+
+    /* "When" row on the entry forms */
+    .when-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 44px;
+      padding: 0;
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .when-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 9999px;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    .when-row[aria-expanded="true"] .when-pill {
+      border-color: var(--accent-gold);
+    }
+
+    .when-row[aria-expanded="true"] .when-pill svg {
+      transform: rotate(180deg);
+    }
+
+    .when-fields-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .when-fields-row .when-field[type="date"] {
+      grid-column: 1 / -1;
+    }
+
+    .when-field,
+    .allowance-date-field {
+      width: 100%;
+      min-width: 0;
+      height: 44px;
+      padding: 0 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      color: var(--text-primary);
+    }
+
+    .when-field:focus,
+    .allowance-date-field:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+    }
+
+    .when-now-btn {
+      height: 44px;
+      padding: 0 14px;
+      background: var(--btn-secondary-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--btn-secondary-text);
+      cursor: pointer;
+    }
+
+    [data-theme="dark"] input[type="date"],
+    [data-theme="dark"] input[type="time"] {
+      color-scheme: dark;
     }
 
     /* Toasts / Notifications */
@@ -8003,11 +8274,8 @@
                 <span>Allowance arrived</span>
               </button>
             </div>
-            <div id="needsTargetBtnWrap" class="allowance-arrived-wrap" style="display: none;">
-              <button type="button" class="btn-allowance-arrived" id="btnNeedsTargetSettings">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                <span>Open Settings</span>
-              </button>
+            <div id="needsTargetBtnWrap" style="display: none;">
+              <button type="button" class="btn-set-date-link" id="btnNeedsTargetSettings" aria-label="Set next allowance date">Set date</button>
             </div>
           </div>
 
@@ -8326,26 +8594,21 @@
                   <span style="font-size: 11px; color: var(--text-muted); display: block; margin-top: 3px;">Separate with commas or spaces (e.g. #allowance #home)</span>
                 </div>
 
-                <div class="form-group when-row-container" id="incomeWhenContainer" style="margin-top: 10px;">
-                  <button type="button" class="btn-when-toggle" id="btnIncomeWhenToggle" aria-expanded="false" style="display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 10px 14px; background: var(--bg-card, rgba(255,255,255,0.03)); border: 1px solid var(--border-color); border-radius: 10px; font-size: 16px; color: var(--text-primary); cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent;">
-                    <span id="incomeWhenSummaryLabel">When: <strong style="color: var(--text-primary);">Now</strong> &mdash; <span style="color: var(--accent-gold); text-decoration: underline;">Change</span></span>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted);"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                <div class="form-group" id="incomeWhenContainer">
+                  <button type="button" class="when-row" id="btnIncomeWhenToggle" aria-expanded="false" aria-controls="incomeWhenFields">
+                    <span>When</span>
+                    <span class="when-pill">
+                      <span id="incomeWhenSummaryLabel">Now</span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
                   </button>
-                  <div class="when-fields-collapsible" id="incomeWhenFields" style="display: none; margin-top: 10px; padding: 12px; background: rgba(0, 0, 0, 0.04); border: 1px dashed var(--border-color); border-radius: 10px;">
-                    <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end;">
-                      <div style="flex: 1; min-width: 140px;">
-                        <label for="incomeDateInput" class="form-label" style="font-size: 14px; margin-bottom: 4px; display: block;">Date</label>
-                        <input type="date" id="incomeDateInput" class="input-styled" style="min-height: 44px; font-size: 16px; width: 100%;" />
-                      </div>
-                      <div style="flex: 1; min-width: 110px;">
-                        <label for="incomeTimeInput" class="form-label" style="font-size: 14px; margin-bottom: 4px; display: block;">Time</label>
-                        <input type="time" id="incomeTimeInput" class="input-styled" style="min-height: 44px; font-size: 16px; width: 100%;" />
-                      </div>
-                      <div>
-                        <button type="button" id="btnIncomeWhenResetNow" class="btn-safety" style="min-height: 44px; min-width: 60px; font-size: 16px; padding: 0 16px;">Now</button>
-                      </div>
+                  <div id="incomeWhenFields" style="display: none;">
+                    <div class="when-fields-row">
+                      <input type="date" id="incomeDateInput" class="when-field" aria-label="Date">
+                      <input type="time" id="incomeTimeInput" class="when-field" aria-label="Time">
+                      <button type="button" id="btnIncomeWhenResetNow" class="when-now-btn">Now</button>
                     </div>
-                    <div id="incomeWhenError" class="field-error" style="margin-top: 6px; font-size: 13px;">Pick a time that has already passed</div>
+                    <div id="incomeWhenError" class="field-error">Pick a time that has already passed</div>
                   </div>
                 </div>
 
@@ -8491,36 +8754,21 @@
                   <span style="font-size: 11px; color: var(--text-muted); display: block; margin-top: 3px;">Separate with commas or spaces (e.g. #lunch #campus)</span>
                 </div>
 
-                <div class="form-group catch-up-toggle-group" id="spendCatchUpGroup" style="margin-top: 10px;">
-                  <label class="toggle-setting-row" for="spendCatchUpToggle" style="margin-bottom: 2px; min-height: 44px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
-                    <input type="checkbox" id="spendCatchUpToggle" style="width: 22px; height: 22px; min-width: 22px; min-height: 22px; accent-color: var(--accent-gold); cursor: pointer;">
-                    <span style="font-size: 15px; font-weight: 600; color: var(--text-primary);">Catch-up: money I forgot to log</span>
-                  </label>
-                  <div style="font-size: 12px; color: var(--text-muted); line-height: 1.4; padding-left: 32px;">
-                    Counts in your balance and reports, but not in today's limit, streak or forecast.
-                  </div>
-                </div>
-
-                <div class="form-group when-row-container" id="spendWhenContainer" style="margin-top: 10px;">
-                  <button type="button" class="btn-when-toggle" id="btnSpendWhenToggle" aria-expanded="false" style="display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 10px 14px; background: var(--bg-card, rgba(255,255,255,0.03)); border: 1px solid var(--border-color); border-radius: 10px; font-size: 16px; color: var(--text-primary); cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent;">
-                    <span id="spendWhenSummaryLabel">When: <strong style="color: var(--text-primary);">Now</strong> &mdash; <span style="color: var(--accent-gold); text-decoration: underline;">Change</span></span>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted);"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                <div class="form-group" id="spendWhenContainer">
+                  <button type="button" class="when-row" id="btnSpendWhenToggle" aria-expanded="false" aria-controls="spendWhenFields">
+                    <span>When</span>
+                    <span class="when-pill">
+                      <span id="spendWhenSummaryLabel">Now</span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
                   </button>
-                  <div class="when-fields-collapsible" id="spendWhenFields" style="display: none; margin-top: 10px; padding: 12px; background: rgba(0, 0, 0, 0.04); border: 1px dashed var(--border-color); border-radius: 10px;">
-                    <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end;">
-                      <div style="flex: 1; min-width: 140px;">
-                        <label for="spendDateInput" class="form-label" style="font-size: 14px; margin-bottom: 4px; display: block;">Date</label>
-                        <input type="date" id="spendDateInput" class="input-styled" style="min-height: 44px; font-size: 16px; width: 100%;" />
-                      </div>
-                      <div style="flex: 1; min-width: 110px;">
-                        <label for="spendTimeInput" class="form-label" style="font-size: 14px; margin-bottom: 4px; display: block;">Time</label>
-                        <input type="time" id="spendTimeInput" class="input-styled" style="min-height: 44px; font-size: 16px; width: 100%;" />
-                      </div>
-                      <div>
-                        <button type="button" id="btnSpendWhenResetNow" class="btn-safety" style="min-height: 44px; min-width: 60px; font-size: 16px; padding: 0 16px;">Now</button>
-                      </div>
+                  <div id="spendWhenFields" style="display: none;">
+                    <div class="when-fields-row">
+                      <input type="date" id="spendDateInput" class="when-field" aria-label="Date">
+                      <input type="time" id="spendTimeInput" class="when-field" aria-label="Time">
+                      <button type="button" id="btnSpendWhenResetNow" class="when-now-btn">Now</button>
                     </div>
-                    <div id="spendWhenError" class="field-error" style="margin-top: 6px; font-size: 13px;">Pick a time that has already passed</div>
+                    <div id="spendWhenError" class="field-error">Pick a time that has already passed</div>
                   </div>
                 </div>
 
@@ -8624,7 +8872,7 @@
       <section class="tab-page-section" id="secCashflow" data-section="cashflow" aria-labelledby="tabCashflow">
         <div class="section-header">
           <h2 class="section-title serif-title">Cash Flow & Trends</h2>
-          <span class="header-subtext">7-Day Income vs Expense & Daily Balance</span>
+          <span class="header-subtext">Last 7 days</span>
         </div>
 
         <div class="chart-box">
@@ -8648,22 +8896,27 @@
             </button>
           </div>
           <div class="calendar-weekdays-row" aria-hidden="true">
-            <span class="calendar-weekday-cell">Sun</span>
-            <span class="calendar-weekday-cell">Mon</span>
-            <span class="calendar-weekday-cell">Tue</span>
-            <span class="calendar-weekday-cell">Wed</span>
-            <span class="calendar-weekday-cell">Thu</span>
-            <span class="calendar-weekday-cell">Fri</span>
-            <span class="calendar-weekday-cell">Sat</span>
+            <span class="calendar-weekday-cell">S</span>
+            <span class="calendar-weekday-cell">M</span>
+            <span class="calendar-weekday-cell">T</span>
+            <span class="calendar-weekday-cell">W</span>
+            <span class="calendar-weekday-cell">T</span>
+            <span class="calendar-weekday-cell">F</span>
+            <span class="calendar-weekday-cell">S</span>
           </div>
           <div class="calendar-grid" id="cashflowCalendarGrid" role="grid" aria-label="Monthly Cash Flow Calendar">
             <!-- Dynamically populated day cells -->
           </div>
+          <div class="calendar-legend" aria-hidden="true">
+            <span><i class="day-dot dot-in"></i>In</span>
+            <span><i class="day-dot dot-out"></i>Out</span>
+            <span><i class="legend-today"></i>Today</span>
+          </div>
         </div>
 
         <!-- Daily Cash Flow Breakdown List -->
-        <div style="margin-top: 24px;">
-          <h3 class="serif-title" style="font-size: 16px; margin-bottom: 8px; color: var(--accent-gold);">Daily Net Cashflow</h3>
+        <div>
+          <h3 class="serif-title cashflow-list-heading">Daily net cashflow</h3>
           <div id="dailyCashflowSummary" class="daily-cashflow-list">
             <!-- Dynamically populated daily breakdown -->
           </div>
@@ -9910,16 +10163,6 @@
           </div>
           <div id="editTxTimeError" class="field-error" style="margin-top: -6px; margin-bottom: 10px; font-size: 13px;">Pick a time that has already passed</div>
 
-          <div class="form-group catch-up-toggle-group" id="editTxCatchUpGroup" style="display: none; margin-top: 10px;">
-            <label class="toggle-setting-row" for="editTxCatchUpToggle" style="margin-bottom: 2px; min-height: 44px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
-              <input type="checkbox" id="editTxCatchUpToggle" style="width: 22px; height: 22px; min-width: 22px; min-height: 22px; accent-color: var(--accent-gold); cursor: pointer;">
-              <span style="font-size: 15px; font-weight: 600; color: var(--text-primary);">Catch-up: money I forgot to log</span>
-            </label>
-            <div style="font-size: 12px; color: var(--text-muted); line-height: 1.4; padding-left: 32px;">
-              Counts in your balance and reports, but not in today's limit, streak or forecast.
-            </div>
-          </div>
-
           <div style="display: flex; gap: 8px; margin-top: 20px;">
             <button type="button" class="btn-safety btn-safety-danger" id="btnDeleteFromEditModal" style="flex: 1;">
               Delete Entry
@@ -10235,6 +10478,10 @@
             </button>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 15. Cashflow Day Detail Bottom Sheet Modal -->
   <div id="dayDetailModal" class="day-sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="daySheetDateHeading">
     <div class="day-sheet-card">
@@ -10244,23 +10491,40 @@
         <button type="button" class="modal-close-btn" id="btnCloseDayDetailSheet" aria-label="Close day detail sheet" style="min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;">&times;</button>
       </div>
 
-      <div class="day-sheet-summary-row" aria-label="Daily Cash Flow Summary">
-        <div>
-          <div class="day-sheet-figure-label">Money In</div>
-          <div class="day-sheet-figure-amt num-credit" id="daySheetMoneyIn">Rs. 0.00</div>
+      <div class="day-sheet-net" id="daySheetNet">Rs. 0</div>
+
+      <div class="day-sheet-summary-row">
+        <div class="day-sheet-figure">
+          <div class="day-sheet-figure-label">In</div>
+          <div class="day-sheet-figure-amt num-credit" id="daySheetMoneyIn">Rs. 0</div>
         </div>
-        <div>
-          <div class="day-sheet-figure-label">Money Out</div>
-          <div class="day-sheet-figure-amt num-debit" id="daySheetMoneyOut">Rs. 0.00</div>
-        </div>
-        <div>
-          <div class="day-sheet-figure-label">Net</div>
-          <div class="day-sheet-figure-amt" id="daySheetNet">Rs. 0.00</div>
+        <div class="day-sheet-figure">
+          <div class="day-sheet-figure-label">Out</div>
+          <div class="day-sheet-figure-amt num-debit" id="daySheetMoneyOut">Rs. 0</div>
         </div>
       </div>
 
       <div class="day-sheet-tx-list" id="daySheetTxList" role="list">
         <!-- Dynamically populated day entries -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 16. Next allowance date: asked once, then opened from the "Set date" link -->
+  <div id="allowanceDateSheet" class="day-sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="allowanceDateHeading">
+    <div class="day-sheet-card">
+      <div class="day-sheet-handle"></div>
+      <h3 id="allowanceDateHeading" class="day-sheet-title">Next allowance?</h3>
+      <div class="allowance-sheet-chips">
+        <button type="button" class="btn-preset" data-days="7">7 days</button>
+        <button type="button" class="btn-preset" data-days="14">14 days</button>
+        <button type="button" class="btn-preset" data-days="30">30 days</button>
+      </div>
+      <input type="date" id="allowanceDateInput" class="allowance-date-field" aria-label="Next allowance date">
+      <div id="allowanceDateError" class="field-error">Pick a date</div>
+      <div class="allowance-sheet-actions">
+        <button type="button" class="when-now-btn" id="btnSkipAllowanceDate">Skip</button>
+        <button type="button" class="btn-submit-entry btn-income-submit" id="btnSaveAllowanceDate">Save</button>
       </div>
     </div>
   </div>
@@ -10346,11 +10610,13 @@
         STREAK_COUNT_EMPTY: 'dedun_streak_count_empty',
         PLAN_TARGET_MODE: 'dedun_plan_target_mode',
         PLAN_START: 'dedun_plan_start',
-        PLAN_DAYS: 'dedun_plan_days'
+        PLAN_DAYS: 'dedun_plan_days',
+        ALLOWANCE_DATE_ASKED: 'dedun_allowance_date_asked'
       };
 
       // --- Application State ---
       let transactions = [];
+      let lastSyncedTxRaw = null; // the saved transactions text this page last read or wrote
       let useBenchmarkForecast = false;
       let lastAddedTxId = null;
       let pulsingBudgetCategory = null;
@@ -10440,6 +10706,7 @@
       function loadPersistedData() {
         try {
           const storedTx = localStorage.getItem(STORAGE_KEYS.TRANSACTIONS);
+          lastSyncedTxRaw = storedTx;
           if (storedTx) {
             transactions = JSON.parse(storedTx);
           } else {
@@ -10546,7 +10813,37 @@
       function saveTransactions() {
         invalidateRunningBalancesCache();
         invalidateForecastCache();
-        localStorage.setItem(STORAGE_KEYS.TRANSACTIONS, JSON.stringify(transactions));
+        const raw = JSON.stringify(transactions);
+        localStorage.setItem(STORAGE_KEYS.TRANSACTIONS, raw);
+        lastSyncedTxRaw = raw;
+      }
+
+      // The widget's quick entry saves from its own page. Pick up anything it saved,
+      // so the next save here does not overwrite it.
+      function syncTransactionsFromStorage() {
+        const raw = localStorage.getItem(STORAGE_KEYS.TRANSACTIONS);
+        if (raw === null || raw === lastSyncedTxRaw) return false;
+        try {
+          const stored = JSON.parse(raw);
+          if (!Array.isArray(stored)) return false;
+          const storedRecurring = JSON.parse(localStorage.getItem(STORAGE_KEYS.RECURRING) || 'null');
+          transactions = stored;
+          if (Array.isArray(storedRecurring)) recurringTransactions = storedRecurring;
+        } catch (e) {
+          console.warn('Could not read saved transactions:', e);
+          return false;
+        }
+        lastSyncedTxRaw = raw;
+        if (currentEditingTx) {
+          currentEditingTx = transactions.find(t => t.id === currentEditingTx.id) || null;
+        }
+        invalidateRunningBalancesCache();
+        invalidateForecastCache();
+        return true;
+      }
+
+      function syncAndRefresh() {
+        if (syncTransactionsFromStorage()) refreshAllViews();
       }
 
       function addTransaction(type, amount, category, note, tags) {
@@ -11672,6 +11969,12 @@
       }
       window.formatLKRWhole = formatLKRWhole;
 
+      // Whole rupees, but never hides cents that were really entered
+      function formatLKRTidy(num) {
+        const cents = Math.round((Number(num) || 0) * 100) / 100;
+        return Number.isInteger(cents) ? formatLKRWhole(cents) : formatLKR(cents);
+      }
+
       function localDateStr(d = new Date()) {
         const dt = (d instanceof Date && !isNaN(d.getTime())) ? d : new Date(d);
         const year = dt.getFullYear();
@@ -12186,27 +12489,20 @@
             { saved: saved3, blocked: !saved3, errorVisible: errVisible, timestampUnchanged: testTx.timestamp === prevTs, pass: pass3 }
           );
 
-          // ED4: Catch-up toggle ON sets catchUp: true
+          // ED4: Editing an entry without the catchUp flag never adds it
           openEditTransactionModal('tx_edit_test_1');
           document.getElementById('editTxDate').value = '2026-10-08';
           document.getElementById('editTxTime').value = '09:15';
-          document.getElementById('editTxCatchUpToggle').checked = true;
-          const saved4 = (typeof saveEditedTransaction === 'function') ? saveEditedTransaction() : false;
-          const pass4 = saved4 === true && testTx.catchUp === true;
-          logTest('ED4 catch-up toggle ON sets catchUp: true', pass4,
-            { catchUpToggleChecked: true },
-            { saved: saved4, catchUpValue: testTx.catchUp, pass: pass4 }
-          );
+          const saved4 = saveEditedTransaction();
+          const pass4 = saved4 === true && !('catchUp' in testTx);
+          logTest('ED4 editing never adds catchUp', pass4, {}, { saved: saved4, pass: pass4 });
 
-          // ED5: Catch-up toggle OFF deletes catchUp property
+          // ED5: Editing an old flagged entry keeps catchUp: true
+          testTx.catchUp = true;
           openEditTransactionModal('tx_edit_test_1');
-          document.getElementById('editTxCatchUpToggle').checked = false;
-          const saved5 = (typeof saveEditedTransaction === 'function') ? saveEditedTransaction() : false;
-          const pass5 = saved5 === true && !('catchUp' in testTx);
-          logTest('ED5 catch-up toggle OFF deletes catchUp property', pass5,
-            { catchUpToggleChecked: false },
-            { saved: saved5, hasCatchUpProperty: 'catchUp' in testTx, pass: pass5 }
-          );
+          const saved5 = saveEditedTransaction();
+          const pass5 = saved5 === true && testTx.catchUp === true;
+          logTest('ED5 editing keeps an existing catchUp flag', pass5, { catchUp: true }, { saved: saved5, catchUp: testTx.catchUp, pass: pass5 });
 
           // ED6: Switch spend to income deletes catchUp
           testTx.catchUp = true;
@@ -12562,6 +12858,8 @@
 
         const todayStatusPill = document.getElementById('todayStatusPill');
         if (todayStatusPill) {
+          // No allowance date yet: the "Set date" link on the Money lasts card is the only nudge
+          todayStatusPill.style.display = plan.status === 'needs_target' ? 'none' : '';
           if (plan.status === 'late') {
             todayStatusPill.className = 'today-status-pill pill-late';
             todayStatusPill.textContent = `Allowance ${plan.daysLate} ${plan.daysLate === 1 ? 'day' : 'days'} late`;
@@ -12574,9 +12872,6 @@
           } else if (plan.status === 'over') {
             todayStatusPill.className = 'today-status-pill pill-over';
             todayStatusPill.textContent = `Over by Rs. ${formatWhole(Math.abs(plan.leftToday))}`;
-          } else if (plan.status === 'needs_target') {
-            todayStatusPill.className = 'today-status-pill pill-neutral';
-            todayStatusPill.textContent = 'Set allowance date';
           } else {
             todayStatusPill.className = 'today-status-pill pill-on-track';
             todayStatusPill.textContent = 'On track';
@@ -12666,6 +12961,7 @@
 
         if (moneyLastsHint) {
           moneyLastsHint.textContent = plan.hint;
+          moneyLastsHint.style.display = plan.needsTarget ? 'none' : '';
         }
 
         if (allowanceArrivedWrap) {
@@ -13542,7 +13838,7 @@
         let totalWeekIn = addedData.reduce((a, b) => a + b, 0);
         let totalWeekOut = spentData.reduce((a, b) => a + b, 0);
         document.getElementById('chartScreenReaderSummary').textContent =
-          `Last 7 days totals: Added ${formatLKR(totalWeekIn)}, Spent ${formatLKR(totalWeekOut)}. Net: ${formatLKR(totalWeekIn - totalWeekOut)}.`;
+          `In ${formatLKRTidy(totalWeekIn)} · Out ${formatLKRTidy(totalWeekOut)}`;
 
         if (chartInstance) {
           chartInstance.destroy();
@@ -14065,11 +14361,7 @@
             ? `<div class="desc-tags">${t.tags.map(tg => `<span class="tx-tag-badge" data-tag="${escapeHtml(tg)}" title="Filter by #${escapeHtml(tg)}">#${escapeHtml(tg)}</span>`).join('')}</div>`
             : '';
 
-          const catchUpBadgeHtml = t.catchUp ? `
-            <span class="catch-up-badge" style="display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; font-size: 11px; font-weight: 500; border-radius: 4px; background: rgba(212, 175, 55, 0.15); color: var(--accent-gold); border: 1px solid rgba(212, 175, 55, 0.3); margin-left: 6px;">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <span>Catch-up</span>
-            </span>` : '';
+          const addedLaterHtml = t.catchUp ? '<span class="added-later-badge">Added later</span>' : '';
 
           rows += `
             <tr data-id="${t.id}" data-type="${t.type}" class="clickable-tx-row tx-${t.type}${newClass}" title="Click to edit entry">
@@ -14078,7 +14370,7 @@
                 <div class="desc-category" style="display: flex; align-items: center; flex-wrap: wrap;">
                   <span class="icon-badge">${meta.icon}</span>
                   <span>${escapeHtml(t.category)}</span>
-                  ${catchUpBadgeHtml}
+                  ${addedLaterHtml}
                 </div>
                 ${t.note ? `<div class="desc-note">${escapeHtml(t.note)}</div>` : ''}
                 ${tagsHtml}
@@ -14254,10 +14546,41 @@
       }
       window.buildDaySummaries = buildDaySummaries;
 
+      // Console only. Uses its own data: never touches saved entries.
+      function runDedunCalendarTests() {
+        const at = (d, h, m, mo = 9) => new Date(2026, mo, d, h, m).getTime();
+        const tx = (type, amount, timestamp, extra) => ({ type, amount, timestamp, ...extra });
+        const day = (txs, key) => buildDaySummaries(txs, 2026, 9)[key];
+        const cases = {
+          'K1 00:30 stays on its local day': () => {
+            const r = buildDaySummaries([tx('spend', 100, at(11, 0, 30))], 2026, 9);
+            return Object.keys(r).join() === '2026-10-11';
+          },
+          'K2 income and spend on one day': () => {
+            const r = day([tx('income', 1000, at(5, 9, 0)), tx('spend', 300, at(5, 18, 0))], '2026-10-05');
+            return r.income === 1000 && r.spend === 300 && r.net === 700 && r.count === 2;
+          },
+          'K3 added-later spend counts': () => {
+            const r = day([tx('spend', 250, at(6, 9, 0), { catchUp: true })], '2026-10-06');
+            return r.spend === 250 && r.net === -250 && r.hasCatchUp === true;
+          },
+          'K4 other months ignored': () => Object.keys(buildDaySummaries([tx('spend', 1, at(30, 9, 0, 8))], 2026, 9)).length === 0,
+          'K5 empty and null input': () => [[], null].every(v => Object.keys(buildDaySummaries(v, 2026, 9)).length === 0),
+          'K6 compact amounts': () => [0, 450, -450, 1234, -1234, 12500, -2300000, 999.6, 999999].map(formatCompactAmount).join() ===
+            '0,+450,-450,+1.2k,-1.2k,+13k,-2.3M,+1k,+1M'
+        };
+        return Object.entries(cases).map(([name, fn]) => {
+          const pass = fn();
+          console.log(`[${pass ? 'PASS' : 'FAIL'}] ${name}`);
+          return pass;
+        }).every(Boolean);
+      }
+      window.runDedunCalendarTests = runDedunCalendarTests;
+
       function formatCompactAmount(amt) {
         const sign = amt > 0 ? '+' : (amt < 0 ? '-' : '');
-        const absVal = Math.abs(amt);
-        if (absVal >= 1000000) {
+        const absVal = Math.round(Math.abs(amt));
+        if (absVal >= 999500) {
           const m = absVal / 1000000;
           return sign + (m >= 10 ? Math.round(m) : m.toFixed(1).replace(/\.0$/, '')) + 'M';
         }
@@ -14288,6 +14611,8 @@
         const d = new Date(oldestTs);
         return { year: d.getFullYear(), month: d.getMonth() };
       }
+
+      let selectedCashflowDay = '';
 
       function renderCashflowCalendar() {
         const secCashflow = document.getElementById('secCashflow');
@@ -14350,21 +14675,20 @@
           const daySummary = summaries[dateKey];
           const isToday = dateKey === todayStr;
 
-          let pillHtml = '';
+          const isFuture = dateKey > todayStr;
+          let dotsHtml = '';
           let ariaLabel = '';
           let btnClass = 'calendar-day-btn';
           if (isToday) btnClass += ' is-today';
+          if (isFuture) btnClass += ' is-future';
+          if (dateKey === selectedCashflowDay) btnClass += ' is-selected';
 
           const monthLong = dateObj.toLocaleDateString('en-US', { month: 'long' });
 
           if (daySummary && daySummary.count > 0) {
             const net = daySummary.net;
-            const netSign = net > 0 ? '+' : (net < 0 ? '-' : '');
-            const pillClass = net > 0 ? 'positive' : (net < 0 ? 'negative' : 'neutral');
-            const compactText = formatCompactAmount(net);
-            const catchUpDot = daySummary.hasCatchUp ? `<span class="day-catchup-dot" title="Has catch-up spend"></span>` : '';
-
-            pillHtml = `<span class="day-pill ${pillClass}">${catchUpDot}${compactText}</span>`;
+            if (daySummary.income > 0) dotsHtml += '<i class="day-dot dot-in"></i>';
+            if (daySummary.spend > 0) dotsHtml += '<i class="day-dot dot-out"></i>';
 
             const signWord = net > 0 ? 'plus ' : (net < 0 ? 'minus ' : '');
             const entriesWord = daySummary.count === 1 ? '1 entry' : `${daySummary.count} entries`;
@@ -14375,9 +14699,9 @@
           }
 
           gridHtml += `
-            <button type="button" class="${btnClass}" data-date="${dateKey}" aria-label="${escapeHtml(ariaLabel)}">
+            <button type="button" class="${btnClass}" data-date="${dateKey}" aria-label="${escapeHtml(ariaLabel)}"${isFuture ? ' disabled' : ''}>
               <span class="day-num">${dayNum}</span>
-              ${pillHtml}
+              <span class="day-dots">${dotsHtml}</span>
             </button>
           `;
         }
@@ -14405,13 +14729,18 @@
         const listEl = document.getElementById('daySheetTxList');
         if (!modal || !heading || !listEl) return;
 
+        selectedCashflowDay = dateKey;
+        document.querySelectorAll('#cashflowCalendarGrid .calendar-day-btn').forEach(btn => {
+          btn.classList.toggle('is-selected', btn.dataset.date === dateKey);
+        });
+
         // Parse dateKey (YYYY-MM-DD) into display string
         const parts = String(dateKey).split('-');
         let headingText = dateKey;
         if (parts.length === 3) {
           const dObj = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
           if (!isNaN(dObj.getTime())) {
-            headingText = dObj.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
+            headingText = dObj.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
           }
         }
         heading.textContent = headingText;
@@ -14433,19 +14762,15 @@
         });
         const net = totalIn - totalOut;
 
-        if (moneyInEl) moneyInEl.textContent = formatLKR(totalIn);
-        if (moneyOutEl) moneyOutEl.textContent = formatLKR(totalOut);
+        if (moneyInEl) moneyInEl.textContent = formatLKRTidy(totalIn);
+        if (moneyOutEl) moneyOutEl.textContent = formatLKRTidy(totalOut);
         if (netEl) {
-          netEl.textContent = formatLKR(net);
-          netEl.className = 'day-sheet-figure-amt ' + (net > 0 ? 'num-credit' : (net < 0 ? 'num-debit' : ''));
+          netEl.textContent = (net > 0 ? '+' : '') + formatLKRTidy(net);
+          netEl.className = 'day-sheet-net ' + (net > 0 ? 'num-credit' : (net < 0 ? 'num-debit' : ''));
         }
 
         if (dayTxs.length === 0) {
-          listEl.innerHTML = `
-            <div style="padding: 24px 12px; text-align: center; color: var(--text-muted); font-size: 13.5px; font-style: italic;">
-              Nothing logged on this day.
-            </div>
-          `;
+          listEl.innerHTML = '<div class="day-sheet-empty">Nothing logged</div>';
         } else {
           let listHtml = '';
           dayTxs.forEach(t => {
@@ -14457,34 +14782,20 @@
             const dObj = new Date(t.timestamp);
             const timeStr = dObj.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
 
-            const catchUpBadgeHtml = t.catchUp ? `
-              <span class="catch-up-badge" style="display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; font-size: 11px; font-weight: 500; border-radius: 4px; background: rgba(212, 175, 55, 0.15); color: var(--accent-gold); border: 1px solid rgba(212, 175, 55, 0.3); margin-left: 6px;">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                <span>Catch-up</span>
-              </span>` : '';
+            const addedLaterHtml = t.catchUp ? '<span class="added-later-badge">Added later</span>' : '';
 
             const amtClass = isInc ? 'num-credit' : 'num-debit';
             const sign = isInc ? '+' : '-';
 
             listHtml += `
-              <div class="day-sheet-tx-item" data-id="${t.id}" role="button" tabindex="0" title="Click to edit entry">
-                <div style="display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1;">
-                  <span class="icon-badge" style="width: 32px; height: 32px; font-size: 14px;">${meta.icon}</span>
-                  <div style="min-width: 0; flex: 1;">
-                    <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 4px;">
-                      <span style="font-weight: 600; font-size: 13.5px; color: var(--text-primary);">${escapeHtml(t.category)}</span>
-                      ${catchUpBadgeHtml}
-                    </div>
-                    <div style="font-size: 11.5px; color: var(--text-muted); margin-top: 2px;">
-                      <span>${timeStr}</span>
-                      ${t.note ? ` • <span>${escapeHtml(t.note)}</span>` : ''}
-                    </div>
-                  </div>
-                </div>
-                <div class="amount-mono ${amtClass}" style="font-weight: 600; font-size: 13.5px; flex-shrink: 0;">
-                  ${sign} ${formatLKR(t.amount)}
-                </div>
-              </div>
+              <button type="button" class="day-sheet-tx-item" data-id="${t.id}">
+                <span class="icon-badge">${meta.icon}</span>
+                <span class="tx-main">
+                  <span class="tx-cat">${escapeHtml(t.category)}</span>${addedLaterHtml}
+                  <span class="tx-sub" style="display: block;">${timeStr}${t.note ? ` · ${escapeHtml(t.note)}` : ''}</span>
+                </span>
+                <span class="tx-amt ${amtClass}">${sign}${formatLKRTidy(t.amount)}</span>
+              </button>
             `;
           });
           listEl.innerHTML = listHtml;
@@ -14499,12 +14810,6 @@
               }
             };
             item.addEventListener('click', handleItemClick);
-            item.addEventListener('keydown', (e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                handleItemClick();
-              }
-            });
           });
         }
 
@@ -14607,23 +14912,21 @@
         let html = '';
         days.forEach(day => {
           const netSign = day.net > 0 ? '+' : (day.net < 0 ? '-' : '');
+          const isEmpty = day.inAmt === 0 && day.outAmt === 0;
           const netClass = day.net > 0 ? 'num-credit' : (day.net < 0 ? 'num-debit' : '');
 
           html += `
-            <div class="daily-flow-tile" data-date="${day.fullDateKey}" role="button" tabindex="0" title="Click to view ${escapeHtml(day.dayName)} breakdown">
-              <div class="daily-flow-date-group">
+            <button type="button" class="daily-flow-tile" data-date="${day.fullDateKey}">
+              <span class="daily-flow-date-group">
                 <span class="daily-flow-day">${day.dayName}</span>
                 <span class="daily-flow-date">${day.dateStr}</span>
-              </div>
-              <div class="daily-flow-amounts">
-                <div style="font-size: 11px; color: var(--text-muted);">
-                  +${formatLKR(day.inAmt)} | -${formatLKR(day.outAmt)}
-                </div>
-                <div class="amount-mono ${netClass}" style="font-weight: 600; font-size: 13.5px;">
-                  ${netSign}${formatLKR(Math.abs(day.net))}
-                </div>
-              </div>
-            </div>
+              </span>
+              <span class="daily-flow-amounts">
+                <span class="daily-flow-net ${isEmpty ? 'is-empty' : netClass}">${isEmpty ? '—' : netSign + formatLKRTidy(Math.abs(day.net))}</span>
+                ${isEmpty ? '' : `<span class="daily-flow-inout">In ${formatWhole(day.inAmt)} · Out ${formatWhole(day.outAmt)}</span>`}
+              </span>
+              <svg class="daily-flow-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
           `;
         });
 
@@ -14631,19 +14934,7 @@
 
         // Allow tapping the existing 7-day tiles to open day detail sheet
         container.querySelectorAll('.daily-flow-tile').forEach(tile => {
-          const handleTileClick = () => {
-            const dt = tile.dataset.date;
-            if (dt && typeof openDayDetailSheet === 'function') {
-              openDayDetailSheet(dt);
-            }
-          };
-          tile.addEventListener('click', handleTileClick);
-          tile.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              handleTileClick();
-            }
-          });
+          tile.addEventListener('click', () => openDayDetailSheet(tile.dataset.date));
         });
       }
 
@@ -14715,23 +15006,15 @@
         // Type toggle buttons
         const btnSpend = document.getElementById('editTypeSpend');
         const btnIncome = document.getElementById('editTypeIncome');
-        const catchUpGroup = document.getElementById('editTxCatchUpGroup');
-        const catchUpToggle = document.getElementById('editTxCatchUpToggle');
-
-        if (catchUpToggle) {
-          catchUpToggle.checked = !!item.catchUp;
-        }
 
         if (item.type === 'income') {
           btnIncome.classList.add('active');
           btnSpend.classList.remove('active');
           populateEditCategoryOptions('income', item.category);
-          if (catchUpGroup) catchUpGroup.style.display = 'none';
         } else {
           btnSpend.classList.add('active');
           btnIncome.classList.remove('active');
           populateEditCategoryOptions('spend', item.category);
-          if (catchUpGroup) catchUpGroup.style.display = 'block';
         }
 
         document.getElementById('editTxAmountError').classList.remove('visible');
@@ -14748,8 +15031,6 @@
         const amountInput = document.getElementById('editTxAmount');
         const amountError = document.getElementById('editTxAmountError');
         const timeError = document.getElementById('editTxTimeError');
-        const catchUpGroup = document.getElementById('editTxCatchUpGroup');
-        const catchUpToggle = document.getElementById('editTxCatchUpToggle');
 
         btnClose.addEventListener('click', () => modal.classList.remove('open'));
         modal.addEventListener('click', (e) => {
@@ -14760,14 +15041,12 @@
           btnSpend.classList.add('active');
           btnIncome.classList.remove('active');
           populateEditCategoryOptions('spend', 'Food');
-          if (catchUpGroup) catchUpGroup.style.display = 'block';
         });
 
         btnIncome.addEventListener('click', () => {
           btnIncome.classList.add('active');
           btnSpend.classList.remove('active');
           populateEditCategoryOptions('income', 'Weekly allowance');
-          if (catchUpGroup) catchUpGroup.style.display = 'none';
         });
 
         btnDelete.addEventListener('click', () => {
@@ -14777,6 +15056,7 @@
         });
 
         function saveEditedTransaction() {
+          syncTransactionsFromStorage();
           if (!currentEditingTx) return false;
 
           const amt = parseFloat(amountInput.value);
@@ -14821,15 +15101,8 @@
           currentEditingTx.tags = newTags;
           currentEditingTx.timestamp = newTimestamp;
 
-          if (isIncome) {
-            delete currentEditingTx.catchUp;
-          } else {
-            if (catchUpToggle && catchUpToggle.checked) {
-              currentEditingTx.catchUp = true;
-            } else {
-              delete currentEditingTx.catchUp;
-            }
-          }
+          // Older "added later" entries keep their flag; it only applies to spending
+          if (isIncome) delete currentEditingTx.catchUp;
 
           saveTransactions();
           refreshAllViews();
@@ -15097,7 +15370,7 @@
         }
 
         document.getElementById('btnNeedsTargetSettings')?.addEventListener('click', () => {
-          openBudgetsSettings('inputNextAllowanceDate');
+          openAllowanceDateSheet();
         });
 
         document.getElementById('btnNoLimitSettings')?.addEventListener('click', () => {
@@ -16959,6 +17232,7 @@
       }
 
       function deleteTransaction(id) {
+        syncTransactionsFromStorage();
         const item = transactions.find(t => t.id === id);
         if (!item) return;
 
@@ -17608,7 +17882,7 @@
         const btnCloseIncome = document.getElementById('btnCloseIncomePanel');
         const btnCloseSpend = document.getElementById('btnCloseSpendPanel');
 
-        // Date and Time controls + Catch-up toggle
+        // Date and time ("When") controls
         const btnIncomeWhenToggle = document.getElementById('btnIncomeWhenToggle');
         const incomeWhenFields = document.getElementById('incomeWhenFields');
         const incomeDateInput = document.getElementById('incomeDateInput');
@@ -17625,10 +17899,20 @@
         const spendWhenError = document.getElementById('spendWhenError');
         const spendWhenSummaryLabel = document.getElementById('spendWhenSummaryLabel');
 
-        const spendCatchUpToggle = document.getElementById('spendCatchUpToggle');
-
         let incomeWhenTouched = false;
         let spendWhenTouched = false;
+
+        // "11 Oct, 10:00" with Today/Yesterday in place of the date
+        function formatWhenLabel(dateVal, timeVal) {
+          if (!dateVal) return timeVal ? `Today, ${timeVal}` : 'Now';
+          const [y, m, d] = dateVal.split('-').map(Number);
+          const yesterday = new Date();
+          yesterday.setDate(yesterday.getDate() - 1);
+          let day = new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+          if (dateVal === localDateStr()) day = 'Today';
+          else if (dateVal === localDateStr(yesterday)) day = 'Yesterday';
+          return timeVal ? `${day}, ${timeVal}` : day;
+        }
 
         function resetIncomeWhenRow() {
           incomeWhenTouched = false;
@@ -17645,7 +17929,7 @@
           if (btnIncomeWhenToggle) btnIncomeWhenToggle.setAttribute('aria-expanded', 'false');
           if (incomeWhenError) incomeWhenError.classList.remove('visible');
           if (incomeWhenSummaryLabel) {
-            incomeWhenSummaryLabel.innerHTML = 'When: <strong style="color: var(--text-primary);">Now</strong> &mdash; <span style="color: var(--accent-gold); text-decoration: underline;">Change</span>';
+            incomeWhenSummaryLabel.textContent = 'Now';
           }
         }
 
@@ -17664,10 +17948,7 @@
           if (btnSpendWhenToggle) btnSpendWhenToggle.setAttribute('aria-expanded', 'false');
           if (spendWhenError) spendWhenError.classList.remove('visible');
           if (spendWhenSummaryLabel) {
-            spendWhenSummaryLabel.innerHTML = 'When: <strong style="color: var(--text-primary);">Now</strong> &mdash; <span style="color: var(--accent-gold); text-decoration: underline;">Change</span>';
-          }
-          if (spendCatchUpToggle) {
-            spendCatchUpToggle.checked = false;
+            spendWhenSummaryLabel.textContent = 'Now';
           }
         }
 
@@ -17785,7 +18066,7 @@
             incomeWhenTouched = true;
             if (incomeWhenError) incomeWhenError.classList.remove('visible');
             if (incomeWhenSummaryLabel) {
-              incomeWhenSummaryLabel.innerHTML = `When: <strong style="color: var(--text-primary);">${incomeDateInput.value} ${incomeTimeInput.value}</strong> &mdash; <span style="color: var(--accent-gold); text-decoration: underline;">Change</span>`;
+              incomeWhenSummaryLabel.textContent = formatWhenLabel(incomeDateInput.value, incomeTimeInput.value);
             }
           });
         }
@@ -17794,7 +18075,7 @@
             incomeWhenTouched = true;
             if (incomeWhenError) incomeWhenError.classList.remove('visible');
             if (incomeWhenSummaryLabel) {
-              incomeWhenSummaryLabel.innerHTML = `When: <strong style="color: var(--text-primary);">${incomeDateInput.value} ${incomeTimeInput.value}</strong> &mdash; <span style="color: var(--accent-gold); text-decoration: underline;">Change</span>`;
+              incomeWhenSummaryLabel.textContent = formatWhenLabel(incomeDateInput.value, incomeTimeInput.value);
             }
           });
         }
@@ -17804,7 +18085,7 @@
             spendWhenTouched = true;
             if (spendWhenError) spendWhenError.classList.remove('visible');
             if (spendWhenSummaryLabel) {
-              spendWhenSummaryLabel.innerHTML = `When: <strong style="color: var(--text-primary);">${spendDateInput.value} ${spendTimeInput.value}</strong> &mdash; <span style="color: var(--accent-gold); text-decoration: underline;">Change</span>`;
+              spendWhenSummaryLabel.textContent = formatWhenLabel(spendDateInput.value, spendTimeInput.value);
             }
           });
         }
@@ -17813,7 +18094,7 @@
             spendWhenTouched = true;
             if (spendWhenError) spendWhenError.classList.remove('visible');
             if (spendWhenSummaryLabel) {
-              spendWhenSummaryLabel.innerHTML = `When: <strong style="color: var(--text-primary);">${spendDateInput.value} ${spendTimeInput.value}</strong> &mdash; <span style="color: var(--accent-gold); text-decoration: underline;">Change</span>`;
+              spendWhenSummaryLabel.textContent = formatWhenLabel(spendDateInput.value, spendTimeInput.value);
             }
           });
         }
@@ -17839,20 +18120,10 @@
             }
             if (spendWhenError) spendWhenError.classList.remove('visible');
             if (spendWhenSummaryLabel) {
-              spendWhenSummaryLabel.innerHTML = 'When: <strong style="color: var(--text-primary);">Now</strong> &mdash; <span style="color: var(--accent-gold); text-decoration: underline;">Change</span>';
+              spendWhenSummaryLabel.textContent = 'Now';
             }
             if (spendWhenFields) spendWhenFields.style.display = 'none';
             if (btnSpendWhenToggle) btnSpendWhenToggle.setAttribute('aria-expanded', 'false');
-          });
-        }
-
-        if (spendCatchUpToggle) {
-          spendCatchUpToggle.addEventListener('change', () => {
-            if (spendCatchUpToggle.checked) {
-              if (spendWhenFields) spendWhenFields.style.display = 'block';
-              if (btnSpendWhenToggle) btnSpendWhenToggle.setAttribute('aria-expanded', 'true');
-              spendWhenTouched = true;
-            }
           });
         }
 
@@ -18136,6 +18407,7 @@
         // 6. Evaluates category budget overruns and notifies user
         function processTransactionEntry(type, amount, category, note, tags, options) {
           options = options || {};
+          syncTransactionsFromStorage();
 
           // 1. Trigger recurring-expense evaluation so any pending scheduled bills are processed
           if (typeof checkAndProcessRecurringTransactions === 'function') {
@@ -18312,12 +18584,8 @@
           const tagsInput = document.getElementById('spendTags');
           const tags = tagsInput ? parseTags(tagsInput.value) : [];
 
-          const isCatchUp = spendCatchUpToggle ? spendCatchUpToggle.checked : false;
           const options = {};
-          if (isCatchUp) {
-            options.catchUp = true;
-          }
-          if (spendWhenTouched || isCatchUp) {
+          if (spendWhenTouched) {
             const dateVal = (spendDateInput && spendDateInput.value.trim()) ? spendDateInput.value.trim() : localDateStr();
             const timeVal = (spendTimeInput && spendTimeInput.value.trim()) ? spendTimeInput.value.trim() : nowLocalTimeStr();
             const chosenTs = localTimestampFrom(dateVal, timeVal);
@@ -18327,9 +18595,7 @@
               if (btnSpendWhenToggle) btnSpendWhenToggle.setAttribute('aria-expanded', 'true');
               return;
             }
-            if (spendWhenTouched) {
-              options.timestamp = chosenTs;
-            }
+            options.timestamp = chosenTs;
           }
 
           const result = processTransactionEntry('spend', amt, cat, note, tags, options);
@@ -18355,6 +18621,10 @@
         });
 
         window.handleAndroidBack = function() {
+          if (document.getElementById('allowanceDateSheet').classList.contains('open')) {
+            closeAllowanceDateSheet();
+            return true;
+          }
           const daySheet = document.getElementById('dayDetailModal');
           if (daySheet && daySheet.classList.contains('open')) {
             closeDayDetailSheet();
@@ -18387,6 +18657,7 @@
       // --- Banner Actions ---
       function setupBanner() {
         document.getElementById('btnBannerAddAllowance')?.addEventListener('click', () => {
+          syncTransactionsFromStorage();
           const amt = allowanceReminder.amount || 5000;
           const newTx = {
             id: 'tx_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
@@ -18648,6 +18919,73 @@
           modal.classList.remove('open');
           showToast(`Weekly spending goal set to ${formatLKR(weeklyGoal)}`);
         });
+      }
+
+      // --- Next Allowance Date Sheet ---
+      function openAllowanceDateSheet() {
+        const input = document.getElementById('allowanceDateInput');
+        input.min = localDateStr();
+        input.value = '';
+        document.getElementById('allowanceDateError').classList.remove('visible');
+        document.querySelectorAll('.allowance-sheet-chips button').forEach(b => b.classList.remove('active'));
+        document.getElementById('allowanceDateSheet').classList.add('open');
+      }
+
+      function closeAllowanceDateSheet() {
+        document.getElementById('allowanceDateSheet').classList.remove('open');
+        localStorage.setItem(STORAGE_KEYS.ALLOWANCE_DATE_ASKED, '1');
+      }
+
+      function setupAllowanceDateSheet() {
+        const sheet = document.getElementById('allowanceDateSheet');
+        const input = document.getElementById('allowanceDateInput');
+        const error = document.getElementById('allowanceDateError');
+        const chips = sheet.querySelectorAll('.allowance-sheet-chips button');
+
+        chips.forEach(chip => {
+          chip.addEventListener('click', () => {
+            const d = new Date();
+            d.setDate(d.getDate() + Number(chip.dataset.days));
+            input.value = localDateStr(d);
+            error.classList.remove('visible');
+            chips.forEach(b => b.classList.toggle('active', b === chip));
+          });
+        });
+        input.addEventListener('change', () => {
+          error.classList.remove('visible');
+          chips.forEach(b => b.classList.remove('active'));
+        });
+
+        document.getElementById('btnSkipAllowanceDate').addEventListener('click', closeAllowanceDateSheet);
+        sheet.addEventListener('click', (e) => {
+          if (e.target === sheet) closeAllowanceDateSheet();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && sheet.classList.contains('open')) closeAllowanceDateSheet();
+        });
+
+        document.getElementById('btnSaveAllowanceDate').addEventListener('click', () => {
+          if (!input.value || input.value < localDateStr()) {
+            error.classList.add('visible');
+            return;
+          }
+          allowanceReminder.nextAllowanceDate = input.value;
+          saveAllowanceReminder();
+          closeAllowanceDateSheet();
+          checkAllowanceReminder();
+          updateHeroOverview();
+          const settingInput = document.getElementById('inputNextAllowanceDate');
+          if (settingInput) settingInput.value = input.value;
+          showToast('Allowance date saved');
+        });
+      }
+
+      // Asked one time only. If something else is already open, it waits for the next start.
+      function askAllowanceDateOnce() {
+        if (localStorage.getItem(STORAGE_KEYS.ALLOWANCE_DATE_ASKED) || getAllowanceTargetDate()) return;
+        if (getActiveSectionKey() !== 'home') return;
+        if (document.querySelector('.modal-backdrop.open, .day-sheet-backdrop.open, .entry-expandable-panel.open')) return;
+        openAllowanceDateSheet();
       }
 
       // --- Allowance Reminder Modal ---
@@ -19151,6 +19489,7 @@
       }
 
       function checkAndProcessRecurringTransactions() {
+        syncTransactionsFromStorage();
         const now = new Date();
         const currentYear = now.getFullYear();
         const currentMonth = now.getMonth();
@@ -19721,6 +20060,7 @@
         setupMonthSummary();
         setupWeeklyGoalModal();
         setupReminderModal();
+        setupAllowanceDateSheet();
         setupCategoryBudgetModal();
         setupHomeBudgetAlert();
         setupBudgetsAndGoalsAutoSave();
@@ -19733,11 +20073,16 @@
         // Day rollover listeners
         document.addEventListener('visibilitychange', () => {
           if (document.visibilityState === 'visible') {
+            syncAndRefresh();
             checkDayRollover();
           }
         });
         window.addEventListener('focus', () => {
+          syncAndRefresh();
           checkDayRollover();
+        });
+        window.addEventListener('storage', (e) => {
+          if (e.key === STORAGE_KEYS.TRANSACTIONS) syncAndRefresh();
         });
 
         // Process any recurring scheduled bills for current month
@@ -19748,6 +20093,8 @@
 
         // Branded entry/splash animation
         runAppSplashScreen();
+
+        setTimeout(askAllowanceDateOnce, 900);
       }
 
       function runAppSplashScreen() {
