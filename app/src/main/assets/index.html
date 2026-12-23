@@ -41,6 +41,14 @@
         document.documentElement.setAttribute('data-theme-preset', preset);
         var theme = localStorage.getItem('ledger_theme') || 'dark';
         var isDark = theme === 'dark' || (theme === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        // "Day and night" takes its scene, and light or dark, from the phone's clock
+        window.dedunDayPart = function (date) {
+          var h = (date || new Date()).getHours();
+          return h < 5 || h >= 19 ? 'night' : h < 9 ? 'morning' : h < 17 ? 'day' : 'evening';
+        };
+        var part = window.dedunDayPart();
+        document.documentElement.setAttribute('data-daypart', part);
+        if (preset === 'sky') isDark = part === 'evening' || part === 'night';
         document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
       } catch (e) {}
     })();
@@ -4710,135 +4718,6 @@
     }
 
     /* Calculator Panel (Full Overlay Backdrop, Centered & High z-index) */
-    .calc-modal-wrapper {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background-color: rgba(0, 0, 0, 0.78);
-      z-index: 2000;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      animation: fadeIn 0.2s ease;
-    }
-
-    .calc-modal-wrapper.open {
-      display: flex;
-    }
-
-    .calc-box {
-      width: 100%;
-      max-width: 290px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
-      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .calc-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .calc-title {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--accent-gold);
-    }
-
-    .calc-close-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-secondary);
-      cursor: pointer;
-      font-size: 18px;
-      line-height: 1;
-    }
-
-    .calc-screen {
-      background-color: var(--input-bg);
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 10px 12px;
-      text-align: right;
-      margin-bottom: 10px;
-    }
-
-    .calc-history {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-secondary);
-      min-height: 15px;
-    }
-
-    .calc-display {
-      font-family: var(--font-mono);
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--text-primary);
-      overflow-x: auto;
-      white-space: nowrap;
-    }
-
-    .calc-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .calc-btn {
-      background: var(--bg-card-subtle);
-      border: 1px solid var(--border-strong);
-      color: var(--text-primary);
-      font-family: var(--font-mono);
-      font-size: 15px;
-      font-weight: 600;
-      padding: 9px 0;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .calc-btn:active {
-      background-color: var(--border-strong);
-    }
-
-    .calc-btn-op {
-      background-color: var(--btn-primary-bg);
-      color: var(--btn-primary-text);
-      border-color: var(--btn-primary-bg);
-      font-weight: 700;
-    }
-
-    .calc-use-btn {
-      width: 100%;
-      background: var(--accent-income);
-      color: #1c1b17;
-      border: none;
-      padding: 8px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: opacity 0.15s ease;
-    }
-
-    .calc-use-btn:hover {
-      opacity: 0.92;
-    }
-
-    /* =========================================================
-       INTEGRATED CALCULATOR NUMBER PAD & INLINE MATH TOOLS
-       ========================================================= */
     .calc-input-wrapper {
       position: relative;
       display: flex;
@@ -7947,6 +7826,1193 @@
       --s-sea: #5e2450;
       --s-palm: #20101f;
     }
+
+    /* Day and night: one place, four times of day */
+    :root[data-theme-preset="sky"][data-daypart="morning"] {
+      --bg-desk: #fff3ea;
+      --bg-page: #fff3ea;
+      --bg-page-inner: #fff3ea;
+      --bg-card: #ffffff;
+      --bg-card-subtle: #ffe7d8;
+      --border-color: #f7d9c6;
+      --border-strong: #ecc0a6;
+      --border-focus: #b2411d;
+      --ruled-line: #f7d9c6;
+      --text-primary: #2b1a1c;
+      --text-secondary: #6a4e50;
+      --text-muted: #765a5b;
+      --accent-gold: #b2411d;
+      --accent-spend: #bf2c43;
+      --accent-spend-bg: #fde8eb;
+      --accent-spend-border: #edb2bb;
+      --accent-income: #0b7350;
+      --accent-income-bg: #dcf6ea;
+      --accent-income-border: #9dd1bc;
+      --accent-goal: #b2411d;
+      --accent-goal-bg: #ffe7d8;
+      --accent-goal-border: #ecc0a6;
+      --input-bg: #ffffff;
+      --btn-primary-bg: #b2411d;
+      --btn-primary-text: #ffffff;
+      --btn-secondary-bg: #ffe7d8;
+      --btn-secondary-text: #2b1a1c;
+      --toast-bg: #2b1a1c;
+      --toast-text: #fff3ea;
+      --ledger-stamp: #b2411d;
+    }
+
+    [data-daypart="morning"] .scene-sky {
+      --scene-ground: #fff3ea;
+      --scene-sky: linear-gradient(#bcdcf5,#ffe0c4 62%,#ffc3a0);
+      --s-orb: #ffb347;
+      --s-halo: rgba(255,214,140,.55);
+      --s-cloud: #fff6ee;
+      --s-hill1: #a9cfae;
+      --s-hill2: #7fb58d;
+      --s-tree: #4e8a63;
+      --s-wall: #fff8f0;
+      --s-roof: #d9694c;
+      --s-window: #8ab8d8;
+      --s-line: #6a4e50;
+    }
+
+    :root[data-theme-preset="sky"][data-daypart="day"] {
+      --bg-desk: #e8f4fc;
+      --bg-page: #e8f4fc;
+      --bg-page-inner: #e8f4fc;
+      --bg-card: #ffffff;
+      --bg-card-subtle: #dbedf9;
+      --border-color: #cbe2f2;
+      --border-strong: #aed0e8;
+      --border-focus: #0b62aa;
+      --ruled-line: #cbe2f2;
+      --text-primary: #0f2233;
+      --text-secondary: #3f576b;
+      --text-muted: #52697c;
+      --accent-gold: #0b62aa;
+      --accent-spend: #bf2c43;
+      --accent-spend-bg: #fde8eb;
+      --accent-spend-border: #edb2bb;
+      --accent-income: #0b7350;
+      --accent-income-bg: #dcf6ea;
+      --accent-income-border: #9dd1bc;
+      --accent-goal: #0b62aa;
+      --accent-goal-bg: #dbedf9;
+      --accent-goal-border: #aed0e8;
+      --input-bg: #ffffff;
+      --btn-primary-bg: #0b62aa;
+      --btn-primary-text: #ffffff;
+      --btn-secondary-bg: #dbedf9;
+      --btn-secondary-text: #0f2233;
+      --toast-bg: #0f2233;
+      --toast-text: #e8f4fc;
+      --ledger-stamp: #0b62aa;
+    }
+
+    [data-daypart="day"] .scene-sky {
+      --scene-ground: #e8f4fc;
+      --scene-sky: linear-gradient(#8fcbf6,#d3ecfc 72%,#eef8ff);
+      --s-orb: #ffd84a;
+      --s-halo: rgba(255,240,170,.6);
+      --s-cloud: #ffffff;
+      --s-hill1: #a5d99a;
+      --s-hill2: #74c07c;
+      --s-tree: #3f9560;
+      --s-wall: #ffffff;
+      --s-roof: #e2603f;
+      --s-window: #7db7e0;
+      --s-line: #3f576b;
+    }
+
+    :root[data-theme-preset="sky"][data-daypart="evening"] {
+      --bg-desk: #23142f;
+      --bg-page: #23142f;
+      --bg-page-inner: #23142f;
+      --bg-card: #2f1d3f;
+      --bg-card-subtle: #422b55;
+      --border-color: #4c3362;
+      --border-strong: #6a4c85;
+      --border-focus: #ffb067;
+      --ruled-line: #4c3362;
+      --text-primary: #fff4ec;
+      --text-secondary: #dcc2d5;
+      --text-muted: #c6abc2;
+      --accent-gold: #ffb067;
+      --accent-spend: #ff8a80;
+      --accent-spend-bg: #46243c;
+      --accent-spend-border: #82435a;
+      --accent-income: #78e0a6;
+      --accent-income-bg: #1c4043;
+      --accent-income-border: #357565;
+      --accent-goal: #ffb067;
+      --accent-goal-bg: #422b55;
+      --accent-goal-border: #6a4c85;
+      --input-bg: #23142f;
+      --btn-primary-bg: #ffb067;
+      --btn-primary-text: #2a1420;
+      --btn-secondary-bg: #422b55;
+      --btn-secondary-text: #fff4ec;
+      --toast-bg: #fff4ec;
+      --toast-text: #23142f;
+      --ledger-stamp: #ffb067;
+    }
+
+    [data-daypart="evening"] .scene-sky {
+      --scene-ground: #23142f;
+      --scene-sky: linear-gradient(#3b1f56,#a5416b 52%,#ff9a56);
+      --s-orb: #ffd06b;
+      --s-halo: rgba(255,196,110,.35);
+      --s-cloud: #c45a78;
+      --s-hill1: #63305f;
+      --s-hill2: #43234c;
+      --s-tree: #2d1839;
+      --s-wall: #54305e;
+      --s-roof: #2d1839;
+      --s-window: #ffd98a;
+      --s-line: #2d1839;
+    }
+
+    :root[data-theme-preset="sky"][data-daypart="night"] {
+      --bg-desk: #0a1130;
+      --bg-page: #0a1130;
+      --bg-page-inner: #0a1130;
+      --bg-card: #141c42;
+      --bg-card-subtle: #202a5a;
+      --border-color: #283468;
+      --border-strong: #3a4783;
+      --border-focus: #ffd98a;
+      --ruled-line: #283468;
+      --text-primary: #f3f5ff;
+      --text-secondary: #b6bfe3;
+      --text-muted: #a2acd5;
+      --accent-gold: #ffd98a;
+      --accent-spend: #ff8a80;
+      --accent-spend-bg: #46243c;
+      --accent-spend-border: #82435a;
+      --accent-income: #78e0a6;
+      --accent-income-bg: #1c4043;
+      --accent-income-border: #357565;
+      --accent-goal: #ffd98a;
+      --accent-goal-bg: #202a5a;
+      --accent-goal-border: #3a4783;
+      --input-bg: #0a1130;
+      --btn-primary-bg: #ffd98a;
+      --btn-primary-text: #1a1430;
+      --btn-secondary-bg: #202a5a;
+      --btn-secondary-text: #f3f5ff;
+      --toast-bg: #f3f5ff;
+      --toast-text: #0a1130;
+      --ledger-stamp: #ffd98a;
+    }
+
+    [data-daypart="night"] .scene-sky {
+      --scene-ground: #0a1130;
+      --scene-sky: linear-gradient(#070b24,#14205a 65%,#2c3f86);
+      --s-orb: #fdf3d0;
+      --s-halo: rgba(253,243,208,.14);
+      --s-cloud: #2b3978;
+      --s-hill1: #1c2860;
+      --s-hill2: #141d4a;
+      --s-tree: #0d1538;
+      --s-wall: #26326e;
+      --s-roof: #0d1538;
+      --s-window: #ffd98a;
+      --s-line: #fdf3d0;
+    }
+
+    .theme-preset-card.is-wide {
+      grid-column: 1 / -1;
+    }
+
+    .theme-preset-card.is-wide .scene-art {
+      aspect-ratio: 360 / 196;
+    }
+
+    .compact-preset-name small {
+      margin-left: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .brand-time {
+      color: var(--text-primary);
+    }
+
+    .brand-time::before {
+      content: '· ';
+      color: var(--text-secondary);
+    }
+
+    .dot-calc { background: var(--accent-gold); }
+
+    /* Category: a coloured tile, one for each entry */
+    :root {
+      --cat-ink: 48%;
+    }
+
+    [data-theme="dark"] {
+      --cat-ink: 100%;
+    }
+
+    .icon-badge,
+    .cat-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--bg-card-subtle);
+      background: color-mix(in srgb, var(--c, var(--accent-gold)) 22%, transparent);
+      color: var(--text-primary);
+      color: color-mix(in srgb, var(--c, var(--accent-gold)) var(--cat-ink), #000);
+    }
+
+    .icon-badge svg,
+    .cat-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .cat-tiles {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .category-chip.cat-tile {
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 6px;
+      min-height: 76px;
+      padding: 9px 2px 7px;
+      border: 2px solid transparent;
+      border-radius: 18px;
+      background: var(--bg-card-subtle);
+      color: var(--text-primary);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .category-chip.cat-tile .category-chip-label {
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    @media (max-width: 350px) {
+      .cat-tiles {
+        gap: 5px;
+      }
+
+      .category-chip.cat-tile {
+        padding-left: 0;
+        padding-right: 0;
+        font-size: 11px;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-left {
+        gap: 7px;
+      }
+
+      .brand-date {
+        font-size: 12px;
+      }
+    }
+
+    .category-chip.cat-tile.selected {
+      border-color: var(--c) !important;
+      background: var(--bg-card-subtle) !important;
+      background: color-mix(in srgb, var(--c) 20%, var(--bg-card)) !important;
+      color: var(--text-primary) !important;
+      box-shadow: none;
+    }
+
+    .category-chip.cat-tile.selected .cat-icon {
+      background: var(--c);
+      color: #17121f;
+    }
+
+    /* Tag: an outlined # label, as many as you like */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-picks {
+      display: contents;
+    }
+
+    .tag-chip,
+    .btn-tags-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9999px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .btn-tags-toggle {
+      border-style: dashed;
+      color: var(--accent-gold);
+    }
+
+    .filter-scroll .tag-chip:not([aria-pressed="true"]) {
+      background: var(--bg-card);
+    }
+
+    .btn-tags-toggle {
+      text-decoration: none;
+    }
+
+    .presets-row .btn-preset {
+      flex: 1;
+      min-height: 44px;
+      padding: 0 6px;
+      border: 0;
+      border-radius: 9999px;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .tag-chip small {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    .tag-chip[aria-pressed="true"] {
+      border-color: var(--text-primary);
+      background: var(--text-primary);
+      color: var(--bg-card);
+    }
+
+    #editTxTags {
+      margin-top: 8px;
+    }
+
+    .tag-row + #editTxTags:not(:placeholder-shown) {
+      font-weight: 600;
+    }
+
+    .tx-tag-badge {
+      padding: 2px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9999px;
+      background: none;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .passbook-filters {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .filter-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 52px;
+    }
+
+    .filter-line[hidden] {
+      display: none;
+    }
+
+    .filter-name {
+      flex: 0 0 62px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .filter-scroll {
+      display: flex;
+      flex: 1;
+      gap: 8px;
+      min-width: 0;
+      margin-right: -16px;
+      padding-right: 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .filter-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-scroll > * {
+      flex-shrink: 0;
+    }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 14px 0 5px;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cat-pill .cat-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+    }
+
+    .cat-pill.is-all {
+      padding: 0 16px;
+    }
+
+    .cat-pill[aria-pressed="true"] {
+      border-color: var(--c, var(--accent-gold));
+      background: var(--bg-card-subtle);
+      background: color-mix(in srgb, var(--c, var(--accent-gold)) 20%, var(--bg-card));
+    }
+
+    /* Spent, got or saved: the same three words and arrows everywhere */
+    .kind {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .kind svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .kind-spend { color: var(--text-secondary); }
+    .kind-income { color: var(--accent-income); }
+    .kind-saved { color: var(--accent-gold); }
+
+    .pb-day-head {
+      display: block;
+    }
+
+    .pb-day-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pb-day-totals {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 8px 0 4px;
+    }
+
+    .pb-day-totals .kind {
+      min-height: 30px;
+      padding: 0 12px 0 9px;
+      border-radius: 9999px;
+      background: var(--bg-card-subtle);
+      font-size: 13px;
+    }
+
+    .pb-day-totals .kind b {
+      font-weight: 800;
+    }
+
+    .pb-day-totals .kind-spend { color: var(--text-primary); }
+
+    .pb-day-totals .kind-income {
+      background: var(--accent-income-bg);
+    }
+
+    .pb-day-totals .kind-saved {
+      background: var(--accent-goal-bg);
+    }
+
+    .pb-entry-side .kind {
+      margin-top: 4px;
+      padding-right: 8px;
+    }
+
+    .pb-entry-side .pb-entry-amt {
+      margin-top: 1px;
+    }
+
+    .pb-entry.is-saved {
+      min-height: 64px;
+    }
+
+    .recent-tx-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+
+    .day-saved {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+    }
+
+    .day-saved,
+    .calendar-legend i.legend-saved {
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      background: var(--accent-gold);
+      box-shadow: 0 0 0 1.5px var(--bg-card);
+    }
+
+    /* Calculator sheet */
+    .calc-modal-wrapper {
+      position: fixed;
+      inset: 0;
+      z-index: 10040;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      background: rgba(8, 6, 16, 0);
+      visibility: hidden;
+      transition: background 0.25s ease, visibility 0.25s;
+    }
+
+    .calc-modal-wrapper.open {
+      background: rgba(8, 6, 16, 0.6);
+      visibility: visible;
+    }
+
+    .calc-box {
+      width: 100%;
+      max-width: 480px;
+      max-height: 100%;
+      overflow-y: auto;
+      padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+      border-radius: 32px 32px 0 0;
+      background: var(--bg-card);
+      transform: translateY(100%);
+      transition: transform 0.3s cubic-bezier(0.18, 0.9, 0.26, 1);
+    }
+
+    .calc-modal-wrapper.open .calc-box {
+      transform: none;
+    }
+
+    .calc-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .calc-modes {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .calc-modes .theme-btn {
+      flex: 1 1 auto;
+      padding: 0 8px;
+    }
+
+    .calc-close-btn {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border: 0;
+      border-radius: 9999px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .calc-screen {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: min(196px, 28vh);
+      padding: 8px 6px 12px;
+      text-align: right;
+    }
+
+    .calc-screen [hidden] {
+      display: none;
+    }
+
+    .calc-tape {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .calc-tape button {
+      min-height: 28px;
+      max-width: 100%;
+      padding: 0 6px;
+      overflow: hidden;
+      border: 0;
+      background: none;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .calc-tape b {
+      color: var(--text-secondary);
+    }
+
+    .calc-history {
+      min-height: 24px;
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--accent-gold);
+      direction: rtl;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      unicode-bidi: plaintext;
+      text-align: right;
+    }
+
+    .calc-display {
+      font-family: var(--font-mono);
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .calc-display.is-long { font-size: 32px; }
+    .calc-display.is-longer { font-size: 24px; }
+
+    .calc-display.glow {
+      animation: calcGlow 0.6s ease;
+    }
+
+    @keyframes calcGlow {
+      30% { color: var(--accent-gold); text-shadow: 0 0 26px var(--accent-gold); }
+    }
+
+    .calc-extra {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+      padding: 8px 14px 8px 8px;
+      border-radius: 20px;
+      background: var(--bg-card-subtle);
+      font-size: 14px;
+      text-align: left;
+    }
+
+    .calc-stepper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .calc-stepper button {
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 9999px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .calc-share {
+      display: flex;
+      margin-left: auto;
+      flex-direction: column;
+      align-items: flex-end;
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+
+    .calc-share strong {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      color: var(--accent-gold);
+      white-space: nowrap;
+    }
+
+    .calc-extra.calc-buy {
+      display: block;
+      padding: 10px 14px;
+      background: var(--bg-card);
+      box-shadow: inset 0 0 0 1.5px var(--border-strong);
+    }
+
+    .calc-screen .calc-buy[hidden] {
+      display: none;
+    }
+
+    .calc-buy strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 15px;
+      color: var(--accent-income);
+    }
+
+    .calc-buy.is-tight strong { color: var(--accent-gold); }
+    .calc-buy.is-no strong { color: var(--accent-spend); }
+
+    .calc-buy div {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .calc-buy b {
+      font-family: var(--font-mono);
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .calc-grid,
+    .calc-numpad-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .calc-btn,
+    .cp-key,
+    .cp-key.cp-back {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: clamp(48px, 7.4vh, 62px);
+      padding: 0;
+      border: 0;
+      border-radius: 9999px;
+      background: var(--bg-card-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 23px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.1s ease, filter 0.1s ease;
+    }
+
+    .calc-btn:active,
+    .cp-key:active,
+    .cp-key.cp-op:active {
+      background: var(--bg-card-subtle);
+      filter: brightness(1.15);
+      transform: scale(0.93);
+    }
+
+    .calc-btn.calc-fn,
+    .cp-key.cp-clear,
+    .cp-key.cp-back {
+      background: transparent;
+      box-shadow: inset 0 0 0 1.5px var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 19px;
+    }
+
+    .calc-btn.calc-op,
+    .cp-key.cp-op,
+    .cp-key.cp-op:active {
+      background: var(--accent-goal-bg);
+      background: color-mix(in srgb, var(--accent-gold) 15%, var(--bg-card-subtle));
+      color: var(--accent-gold);
+      font-size: 26px;
+    }
+
+    .calc-btn.calc-eq,
+    .calc-btn.calc-eq:active,
+    .cp-key.cp-eval,
+    .cp-key.cp-eval:active {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      font-size: 26px;
+    }
+
+    .cp-key.cp-done,
+    .cp-key.cp-done:active {
+      background: var(--accent-income);
+      color: #ffffff;
+      font-size: 15px;
+    }
+
+    [data-theme="dark"] .cp-key.cp-done {
+      color: #0c1c14;
+    }
+
+    .calc-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .calc-use-btn {
+      min-height: 54px;
+      border: 0;
+      border-radius: 9999px;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .calc-use-btn.is-income {
+      background: var(--accent-income-bg);
+      color: var(--accent-income);
+    }
+
+    .calc-use-btn:disabled {
+      opacity: 0.45;
+    }
+
+    .calc-numpad-container {
+      padding: 10px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+      border: 0;
+      border-radius: 32px 32px 0 0;
+      box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .calc-numpad-header {
+      border: 0;
+      margin-bottom: 4px;
+    }
+
+    .calc-target-label {
+      font-size: 13px;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .calc-numpad-result {
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .calc-numpad-formula {
+      color: var(--text-secondary);
+    }
+
+    .btn-numpad-close {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+    }
+
+    .just-filled {
+      animation: justFilled 1.1s ease;
+    }
+
+    @keyframes justFilled {
+      20% { border-color: var(--accent-gold); box-shadow: 0 0 0 4px var(--accent-gold); }
+    }
+
+    .calc-flying {
+      position: fixed;
+      z-index: 10060;
+      font-family: var(--font-mono);
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--accent-gold);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* Budgets and limits */
+    .limit-card {
+      margin-bottom: 12px;
+      padding: 16px;
+      border-radius: 22px;
+      background: var(--bg-card-subtle);
+    }
+
+    .limit-card .input-styled {
+      width: 100%;
+      min-height: 52px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .limit-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 28px;
+      margin-bottom: 6px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .limit-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .limit-chip {
+      flex: 1 1 auto;
+      min-width: 56px;
+      min-height: 44px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 9999px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #weekendLimitRow {
+      margin-top: 14px;
+    }
+
+    .limit-note {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .limit-week {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      align-items: end;
+      gap: 6px;
+      margin: 18px 0 6px;
+    }
+
+    .limit-week span {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .limit-week i {
+      position: relative;
+      width: 100%;
+      max-width: 34px;
+      overflow: hidden;
+      border-radius: 10px;
+      background: var(--bg-card);
+      background: color-mix(in srgb, var(--border-strong) 70%, var(--bg-card));
+    }
+
+    .limit-week i::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      height: var(--fill);
+      background: var(--accent-gold);
+    }
+
+    .limit-week .is-over i::after {
+      background: var(--accent-spend);
+    }
+
+    .limit-week .is-today {
+      color: var(--accent-gold);
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 52px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .switch-row small {
+      display: block;
+      margin-top: 2px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .switch {
+      appearance: none;
+      -webkit-appearance: none;
+      position: relative;
+      flex-shrink: 0;
+      width: 52px;
+      height: 32px;
+      margin: 0;
+      border-radius: 9999px;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .switch::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #ffffff;
+      transition: transform 0.2s ease;
+    }
+
+    .switch:checked {
+      background: var(--accent-gold);
+    }
+
+    .switch:checked::after {
+      transform: translateX(20px);
+    }
+
+    .switch:focus-visible {
+      outline: 2px solid var(--text-primary);
+      outline-offset: 2px;
+    }
+
+    .budget-tile.btn-edit-budget {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 72px;
+      padding: 12px 14px;
+      border: 0;
+      border-radius: 20px;
+      background: var(--bg-card-subtle);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 500;
+      text-align: left;
+    }
+
+    .budget-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .budget-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .budget-line strong {
+      font-size: 15px;
+    }
+
+    .budget-line b {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .budget-tile .progress-track {
+      display: block;
+      height: 8px;
+      margin: 7px 0 6px;
+      background: var(--bg-card);
+    }
+
+    .budget-tile .progress-bar-fill {
+      display: block;
+      background: var(--c);
+    }
+
+    .budget-tile.is-over .progress-bar-fill { background: var(--accent-spend); }
+    .budget-tile.is-over .budget-line b { color: var(--accent-spend); }
+
+    .budget-tile small {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .budget-add {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      grid-column: 1 / -1;
+    }
+
+    .budget-add .cat-pill {
+      background: var(--bg-card-subtle);
+      border: 1.5px dashed var(--border-strong);
+    }
+
+    .budget-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .budget-slider {
+      width: 100%;
+      height: 44px;
+      margin-top: 8px;
+      accent-color: var(--accent-gold);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .calc-box, .calc-display.glow, .just-filled { animation: none; transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -7964,11 +9030,11 @@
       <header class="app-header">
         <div class="brand-left">
           <h1 class="brand-name">Dedun</h1>
-          <p id="todayDateLabel" class="brand-date"></p>
+          <p class="brand-date"><span id="todayDateLabel"></span> <time id="nowTimeLabel" class="brand-time"></time></p>
         </div>
 
         <div class="header-right-actions">
-          <button type="button" class="btn-header-calc" id="btnHeaderCalc" aria-label="Open Built-in Calculator">
+          <button type="button" class="btn-header-calc" id="btnHeaderCalc" aria-label="Calculator">
             <span id="headerCalcIcon"></span>
           </button>
         </div>
@@ -8064,7 +9130,7 @@
           <div class="budget-alert-header">
             <div class="budget-alert-title-wrap">
               <div>
-                <h4 class="budget-alert-title">Budget Alert</h4>
+                <h4 class="budget-alert-title">Past the budget</h4>
                 <span class="budget-alert-subtitle" id="homeBudgetAlertSubtitle">1 category over budget</span>
               </div>
             </div>
@@ -8185,47 +9251,24 @@
                     <option value="Other">Other</option>
                   </select>
                   <div class="category-chips-container" id="incomeSourceChipsContainer" role="radiogroup" aria-labelledby="labelIncomeSource">
-                    <div class="category-chips-row">
-                      <button type="button" class="category-chip selected" data-source="Weekly allowance" role="radio" aria-checked="true">
-                        <span class="category-chip-icon">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="ledger-svg-icon"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                        </span>
-                        <span class="category-chip-label">Weekly allowance</span>
-                      </button>
-                      <button type="button" class="category-chip" data-source="Personal income" role="radio" aria-checked="false">
-                        <span class="category-chip-icon">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="ledger-svg-icon"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-                        </span>
-                        <span class="category-chip-label">Personal income</span>
-                      </button>
-                      <button type="button" class="category-chip" data-source="Gift" role="radio" aria-checked="false">
-                        <span class="category-chip-icon">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="ledger-svg-icon"><polyline points="20 12 20 22 4 22 4 12"/><rect width="20" height="5" x="2" y="7"/><line x1="12" y1="20" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
-                        </span>
-                        <span class="category-chip-label">Gift</span>
-                      </button>
-                      <button type="button" class="category-chip" data-source="Other" role="radio" aria-checked="false">
-                        <span class="category-chip-icon">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="ledger-svg-icon"><circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-2a2 2 0 0 1-1.8-1"/><path d="M12 6v2"/><path d="M12 16v2"/></svg>
-                        </span>
-                        <span class="category-chip-label">Other</span>
-                      </button>
-                    </div>
                   </div>
                 </div>
 
                 <div class="form-group">
                   <label for="incomeNote" class="form-label">Note (optional)</label>
                   <input type="text" id="incomeNote" placeholder="e.g. Allowance from mother, tutoring fee" class="input-styled">
-                  <div class="tags-toggle-wrap">
-                    <button type="button" class="btn-tags-toggle" id="btnToggleIncomeTags" aria-expanded="false">+ Add tags</button>
+                </div>
+
+                <div class="form-group">
+                  <span class="form-label">Tags (optional)</span>
+                  <div class="tag-row">
+                    <span class="tag-picks" data-tags-for="incomeTags"></span>
+                    <button type="button" class="btn-tags-toggle" id="btnToggleIncomeTags" aria-expanded="false">+ New tag</button>
                   </div>
                 </div>
 
                 <div class="form-group tags-collapsible-group" id="incomeTagsGroup" style="display: none;">
-                  <label for="incomeTags" class="form-label">Custom Tags (optional)</label>
-                  <input type="text" id="incomeTags" placeholder="e.g. #allowance, #freelance, #savings" class="input-styled" autocomplete="off">
-                  <span style="font-size: 11px; color: var(--text-muted); display: block; margin-top: 3px;">Separate with commas or spaces (e.g. #allowance #home)</span>
+                  <input type="text" id="incomeTags" placeholder="#canteen #friends" aria-label="Tags" class="input-styled" autocomplete="off">
                 </div>
 
                 <div class="form-group" id="incomeWhenContainer">
@@ -8312,80 +9355,24 @@
                     <option value="Other">Other</option>
                   </select>
                   <div class="category-chips-container" id="spendCategoryChipsContainer" role="radiogroup" aria-labelledby="labelSpendCategory">
-                    <div class="category-chips-row" id="spendCategoryChipsRow">
-                      <button type="button" class="category-chip selected" data-category="Food" role="radio" aria-checked="true">
-                        <span class="category-chip-icon">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="ledger-svg-icon"><path d="M18 2v8a3 3 0 0 1-3 3h-1m-4-11v8a3 3 0 0 0 3 3h1"/><path d="M14 13v9"/><path d="M6 2v6a2 2 0 0 0 4 0V2"/><path d="M8 8v14"/></svg>
-                        </span>
-                        <span class="category-chip-label">Food</span>
-                      </button>
-                      <button type="button" class="category-chip" data-category="Transport" role="radio" aria-checked="false">
-                        <span class="category-chip-icon">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="ledger-svg-icon"><rect width="16" height="16" x="4" y="3" rx="2"/><path d="M4 11h16"/><path d="M8 15h.01"/><path d="M16 15h.01"/><path d="M6 19v2"/><path d="M18 19v2"/></svg>
-                        </span>
-                        <span class="category-chip-label">Transport</span>
-                      </button>
-                      <button type="button" class="category-chip" data-category="Education" role="radio" aria-checked="false">
-                        <span class="category-chip-icon">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="ledger-svg-icon"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/><path d="M6 14h6"/></svg>
-                        </span>
-                        <span class="category-chip-label">Education</span>
-                      </button>
-                      <button type="button" class="category-chip" data-category="Entertainment" role="radio" aria-checked="false">
-                        <span class="category-chip-icon">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="ledger-svg-icon"><rect width="20" height="15" x="2" y="5" rx="2"/><path d="m9 9 6 3.5L9 16V9Z"/></svg>
-                        </span>
-                        <span class="category-chip-label">Entertainment</span>
-                      </button>
-                      <button type="button" class="category-chip" data-category="Clothing" role="radio" aria-checked="false">
-                        <span class="category-chip-icon">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="ledger-svg-icon"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
-                        </span>
-                        <span class="category-chip-label">Clothing</span>
-                      </button>
-                      <button type="button" class="category-chip category-chip-more" id="btnSpendCategoryMore" aria-expanded="false" title="Show more categories">
-                        <span class="category-chip-icon">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="ledger-svg-icon"><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="5" cy="12" r="1.5"/></svg>
-                        </span>
-                        <span class="category-chip-label" id="spendCategoryMoreLabel">More</span>
-                      </button>
-                    </div>
-
-                    <div class="category-chips-more-row" id="spendCategoryMoreRow" style="display: none;">
-                      <button type="button" class="category-chip" data-category="Subscriptions" role="radio" aria-checked="false">
-                        <span class="category-chip-icon">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="ledger-svg-icon"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 15a3 3 0 0 1 6 0"/><path d="M15 15l-1.5-1.5"/></svg>
-                        </span>
-                        <span class="category-chip-label">Subscriptions</span>
-                      </button>
-                      <button type="button" class="category-chip" data-category="Health" role="radio" aria-checked="false">
-                        <span class="category-chip-icon">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="ledger-svg-icon"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
-                        </span>
-                        <span class="category-chip-label">Health</span>
-                      </button>
-                      <button type="button" class="category-chip" data-category="Other" role="radio" aria-checked="false">
-                        <span class="category-chip-icon">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="ledger-svg-icon"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
-                        </span>
-                        <span class="category-chip-label">Other</span>
-                      </button>
-                    </div>
                   </div>
                 </div>
 
                 <div class="form-group">
                   <label for="spendNote" class="form-label">Note (optional)</label>
                   <input type="text" id="spendNote" placeholder="e.g. Canteen rice & curry, bus pass" class="input-styled">
-                  <div class="tags-toggle-wrap">
-                    <button type="button" class="btn-tags-toggle" id="btnToggleSpendTags" aria-expanded="false">+ Add tags</button>
+                </div>
+
+                <div class="form-group">
+                  <span class="form-label">Tags (optional)</span>
+                  <div class="tag-row">
+                    <span class="tag-picks" data-tags-for="spendTags"></span>
+                    <button type="button" class="btn-tags-toggle" id="btnToggleSpendTags" aria-expanded="false">+ New tag</button>
                   </div>
                 </div>
 
                 <div class="form-group tags-collapsible-group" id="spendTagsGroup" style="display: none;">
-                  <label for="spendTags" class="form-label">Custom Tags (optional)</label>
-                  <input type="text" id="spendTags" placeholder="e.g. #canteen, #groceries, #project" class="input-styled" autocomplete="off">
-                  <span style="font-size: 11px; color: var(--text-muted); display: block; margin-top: 3px;">Separate with commas or spaces (e.g. #lunch #campus)</span>
+                  <input type="text" id="spendTags" placeholder="#canteen #friends" aria-label="Tags" class="input-styled" autocomplete="off">
                 </div>
 
                 <div class="form-group" id="spendWhenContainer">
@@ -8531,9 +9518,9 @@
             <button type="button" class="calendar-nav-btn" id="btnCalNextMonth" aria-label="Next Month"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
           </div>
           <div class="calendar-month-totals">
-            <div><span>In</span><strong class="num-credit" id="calMonthIn">Rs. 0</strong></div>
-            <div><span>Out</span><strong class="num-debit" id="calMonthOut">Rs. 0</strong></div>
-            <div><span>Net</span><strong id="calMonthNet">Rs. 0</strong></div>
+            <div><span>Got</span><strong class="num-credit" id="calMonthIn">Rs. 0</strong></div>
+            <div><span>Spent</span><strong class="num-debit" id="calMonthOut">Rs. 0</strong></div>
+            <div><span>Left over</span><strong id="calMonthNet">Rs. 0</strong></div>
           </div>
           <div class="calendar-weekdays-row" id="calWeekdaysRow" aria-hidden="true">
             <span class="calendar-weekday-cell">S</span><span class="calendar-weekday-cell">M</span><span class="calendar-weekday-cell">T</span><span class="calendar-weekday-cell">W</span><span class="calendar-weekday-cell">T</span><span class="calendar-weekday-cell">F</span><span class="calendar-weekday-cell">S</span>
@@ -8564,32 +9551,19 @@
             <!-- Quick Search Suggestion Dropdown -->
             <div id="quickSearchSuggestions" class="quick-search-dropdown" style="display: none;" role="listbox" aria-label="Suggested notes and categories"></div>
           </div>
-          <select id="categoryFilter" class="select-styled filter-select" aria-label="Filter by category">
-            <option value="ALL">All Categories</option>
-            <optgroup label="Spend Categories">
-              <option value="Food">Food</option>
-              <option value="Clothing">Clothing</option>
-              <option value="Education">Education</option>
-              <option value="Transport">Transport</option>
-              <option value="Entertainment">Entertainment</option>
-              <option value="Subscriptions">Subscriptions</option>
-              <option value="Health">Health</option>
-              <option value="Other">Other</option>
-            </optgroup>
-            <optgroup label="Income Sources">
-              <option value="Weekly allowance">Weekly allowance</option>
-              <option value="Personal income">Personal income</option>
-              <option value="Gift">Gift</option>
-              <option value="Other Income">Other</option>
-            </optgroup>
-          </select>
-          <select id="tagFilter" class="select-styled filter-select" aria-label="Filter by custom tag">
-            <option value="ALL">All Tags</option>
-          </select>
         </div>
 
-        <!-- Dynamic Tag Quick-Filter Pills -->
-        <div class="passbook-tag-pills" id="passbookTagPills" aria-label="Quick tag filters"></div>
+        <!-- Category: what it was, one each, with a colour. Tags: your own labels, any number. -->
+        <div class="filter-line">
+          <span class="filter-name" id="filterCategoryName">Category</span>
+          <div class="filter-scroll" id="passbookCategoryPills" role="group" aria-labelledby="filterCategoryName"></div>
+          <input type="hidden" id="categoryFilter" value="ALL">
+        </div>
+        <div class="filter-line" id="passbookTagLine">
+          <span class="filter-name" id="filterTagName">Tags</span>
+          <div class="filter-scroll" id="passbookTagPills" role="group" aria-labelledby="filterTagName"></div>
+          <input type="hidden" id="tagFilter" value="ALL">
+        </div>
 
         <div class="passbook-filter-note" id="passbookFilterNote" hidden>
           <span id="passbookFilterText"></span>
@@ -8818,6 +9792,11 @@
                   Each world has its own scene and colours.
                 </p>
                 <div class="compact-presets-grid" id="themePresetsGrid" role="radiogroup" aria-label="Theme Presets">
+                  <div class="theme-preset-card is-wide" data-preset="sky" role="radio" aria-checked="false" tabindex="0">
+                    <div class="scene-thumb scene-sky"></div>
+                    <span class="compact-preset-name">Day and night <small>follows the clock</small></span>
+                    <span class="compact-preset-check">✓</span>
+                  </div>
                   <div class="theme-preset-card" data-preset="dedun" role="radio" aria-checked="false" tabindex="0">
                     <div class="scene-thumb scene-dedun"></div>
                     <span class="compact-preset-name">Dedun</span>
@@ -9117,105 +10096,79 @@
               <div class="settings-card-title-wrap">
                 
                 <div>
-                  <h3 class="settings-group-title serif-title">Budget Tools</h3>
-                  <p class="settings-group-sub">Daily Limits, Weekly Targets & Category Caps</p>
+                  <h3 class="settings-group-title serif-title">Budgets and limits</h3>
                 </div>
               </div>
               <span class="auto-save-feedback">Auto-saved</span>
             </div>
 
-            <!-- Daily & Weekly Spending Limits with Auto-Save -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 20px;">
-              <!-- Daily Spending Limit -->
-              <div style="background: var(--bg-card-subtle); padding: 14px; border-radius: 12px; border: 1px solid var(--border-strong);">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                  <label for="inputDailyLimitTools" class="form-label" style="font-weight: 600; margin: 0;">Daily Spending Limit</label>
-                  <span id="dailyAutoSavedTag" class="status-pill-posted" style="display: none;">Saved</span>
-                </div>
-                <div class="input-row" style="margin-bottom: 8px;">
+            <!-- Daily limit: one number, or one for weekdays and one for weekends -->
+            <div class="limit-card">
+              <div class="limit-head"><label for="inputDailyLimitTools" id="dailyLimitName">Every day</label><span id="dailyAutoSavedTag" class="status-pill-posted" style="display: none;">Saved</span></div>
+              <div class="input-row">
+                <span class="currency-tag">Rs.</span>
+                <input type="text" id="inputDailyLimitTools" inputmode="none" placeholder="1500" class="input-styled input-amount" autocomplete="off">
+              </div>
+              <div class="limit-chips">
+                <button type="button" class="limit-chip btn-preset-daily" data-amt="500">500</button>
+                <button type="button" class="limit-chip btn-preset-daily" data-amt="1000">1,000</button>
+                <button type="button" class="limit-chip btn-preset-daily" data-amt="1500">1,500</button>
+                <button type="button" class="limit-chip btn-preset-daily" data-amt="2500">2,500</button>
+              </div>
+              <div id="weekendLimitRow" hidden>
+                <div class="limit-head"><label for="inputWeekendLimit">Saturday and Sunday</label></div>
+                <div class="input-row">
                   <span class="currency-tag">Rs.</span>
-                  <input type="text" id="inputDailyLimitTools" inputmode="none" placeholder="1500.00" class="input-styled input-amount" autocomplete="off">
-                </div>
-                <div style="display: flex; gap: 5px; flex-wrap: wrap;">
-                  <button type="button" class="btn-safety btn-preset-daily" data-amt="500" style="padding: 2px 7px; font-size: 10px;">Rs. 500</button>
-                  <button type="button" class="btn-safety btn-preset-daily" data-amt="1000" style="padding: 2px 7px; font-size: 10px;">Rs. 1,000</button>
-                  <button type="button" class="btn-safety btn-preset-daily" data-amt="1500" style="padding: 2px 7px; font-size: 10px;">Rs. 1,500</button>
-                  <button type="button" class="btn-safety btn-preset-daily" data-amt="2500" style="padding: 2px 7px; font-size: 10px;">Rs. 2,500</button>
-                  <button type="button" class="btn-safety btn-preset-daily" data-amt="5000" style="padding: 2px 7px; font-size: 10px;">Rs. 5,000</button>
+                  <input type="text" id="inputWeekendLimit" data-pad-label="Weekend limit" inputmode="none" placeholder="2000" class="input-styled input-amount" autocomplete="off">
                 </div>
               </div>
+              <div class="limit-week" id="limitWeek" role="img"></div>
+              <label class="switch-row"><span>Different at weekends</span><input type="checkbox" class="switch" id="switchWeekend"></label>
+              <label class="switch-row"><span>Carry what's left to tomorrow<small>Starts fresh every Monday</small></span><input type="checkbox" class="switch" id="switchCarry"></label>
+            </div>
 
-              <!-- Weekly Spending Goal -->
-              <div style="background: var(--bg-card-subtle); padding: 14px; border-radius: 12px; border: 1px solid var(--border-strong);">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                  <label for="inputWeeklyGoalTools" class="form-label" style="font-weight: 600; margin: 0;">Weekly Spending Target</label>
-                  <span id="weeklyAutoSavedTag" class="status-pill-posted" style="display: none;">Saved</span>
-                </div>
-                <div class="input-row" style="margin-bottom: 8px;">
-                  <span class="currency-tag">Rs.</span>
-                  <input type="text" id="inputWeeklyGoalTools" inputmode="none" placeholder="5000.00" class="input-styled input-amount" autocomplete="off">
-                </div>
-                <div style="display: flex; gap: 5px; flex-wrap: wrap;">
-                  <button type="button" class="btn-safety btn-preset-weekly" data-amt="3000" style="padding: 2px 7px; font-size: 10px;">Rs. 3,000</button>
-                  <button type="button" class="btn-safety btn-preset-weekly" data-amt="5000" style="padding: 2px 7px; font-size: 10px;">Rs. 5,000</button>
-                  <button type="button" class="btn-safety btn-preset-weekly" data-amt="8000" style="padding: 2px 7px; font-size: 10px;">Rs. 8,000</button>
-                  <button type="button" class="btn-safety btn-preset-weekly" data-amt="12000" style="padding: 2px 7px; font-size: 10px;">Rs. 12,000</button>
-                </div>
+            <div class="limit-card">
+              <div class="limit-head"><label for="inputWeeklyGoalTools">Any 7 days</label><span id="weeklyAutoSavedTag" class="status-pill-posted" style="display: none;">Saved</span></div>
+              <div class="input-row">
+                <span class="currency-tag">Rs.</span>
+                <input type="text" id="inputWeeklyGoalTools" inputmode="none" placeholder="5000" class="input-styled input-amount" autocomplete="off">
               </div>
-
-              <!-- Next Allowance Date & Burn Rate Schedule -->
-              <div style="background: var(--bg-card-subtle); padding: 14px; border-radius: 12px; border: 1px solid var(--border-strong);">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                  <label for="inputNextAllowanceDate" class="form-label" style="font-weight: 600; margin: 0;">Next allowance on:</label>
-                  <span id="allowanceDateSavedTag" class="status-pill-posted" style="display: none;">Saved</span>
-                </div>
-                <div style="margin-bottom: 8px;">
-                  <input type="date" id="inputNextAllowanceDate" class="input-styled" style="padding: 7px 10px; font-size: 13px;">
-                </div>
-                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text-secondary);">
-                  <span id="allowanceDateDaysLeftHint">No date set</span>
-                  <div style="display: flex; gap: 4px;">
-                    <button type="button" class="btn-safety" id="btnClearAllowanceDate" style="padding: 2px 8px; font-size: 10px;">Clear</button>
-                    <button type="button" class="btn-safety" id="btnResetAllowanceDate" style="padding: 2px 8px; font-size: 10px;">Set (+7d)</button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Emergency Buffer Setting -->
-              <div style="background: var(--bg-card-subtle); padding: 14px; border-radius: 12px; border: 1px solid var(--border-strong);">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                  <label for="inputEmergencyBufferTools" class="form-label" style="font-weight: 600; margin: 0;">Emergency Buffer</label>
-                  <span id="bufferAutoSavedTag" class="status-pill-posted" style="display: none;">Saved</span>
-                </div>
-                <div class="input-row" style="margin-bottom: 8px;">
-                  <span class="currency-tag">Rs.</span>
-                  <input type="text" id="inputEmergencyBufferTools" inputmode="none" placeholder="0.00" class="input-styled input-amount" autocomplete="off">
-                </div>
-                <div style="display: flex; gap: 5px; flex-wrap: wrap;">
-                  <button type="button" class="btn-safety btn-preset-buffer" data-amt="0" style="padding: 2px 7px; font-size: 10px;">Rs. 0</button>
-                  <button type="button" class="btn-safety btn-preset-buffer" data-amt="500" style="padding: 2px 7px; font-size: 10px;">Rs. 500</button>
-                  <button type="button" class="btn-safety btn-preset-buffer" data-amt="1000" style="padding: 2px 7px; font-size: 10px;">Rs. 1,000</button>
-                  <button type="button" class="btn-safety btn-preset-buffer" data-amt="2500" style="padding: 2px 7px; font-size: 10px;">Rs. 2,500</button>
-                </div>
-              </div>
-
-              <!-- Streak Empty Days Setting -->
-              <div style="background: var(--bg-card-subtle); padding: 14px; border-radius: 12px; border: 1px solid var(--border-strong);">
-                <div style="font-weight: 600; font-size: 13px; color: var(--text-primary); margin-bottom: 6px;">Streak Rule</div>
-                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 12px; color: var(--text-primary); min-height: 44px;">
-                  <input type="checkbox" id="checkboxCountEmptyStreak" style="accent-color: var(--accent-gold); width: 18px; height: 18px;">
-                  <span>Count empty days in streak</span>
-                </label>
-                <div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">If checked, days with no logged spending won't break your streak.</div>
+              <div class="limit-chips">
+                <button type="button" class="limit-chip btn-preset-weekly" data-amt="3000">3,000</button>
+                <button type="button" class="limit-chip btn-preset-weekly" data-amt="5000">5,000</button>
+                <button type="button" class="limit-chip btn-preset-weekly" data-amt="8000">8,000</button>
+                <button type="button" class="limit-chip btn-preset-weekly" data-amt="12000">12,000</button>
               </div>
             </div>
 
-            <div style="margin-bottom: 10px;">
-              <h4 class="serif-title" style="font-size: 15px; color: var(--accent-gold); margin-bottom: 2px;">Monthly Category Budgets</h4>
-              <span class="header-subtext">Set maximum monthly caps for each spending category</span>
+            <h4 class="plan-heading">Categories</h4>
+            <div class="budgets-grid" id="budgetsGrid"></div>
+
+            <h4 class="plan-heading">Allowance and safety</h4>
+            <div class="limit-card">
+              <div class="limit-head"><label for="inputNextAllowanceDate">Next allowance</label><span id="allowanceDateSavedTag" class="status-pill-posted" style="display: none;">Saved</span></div>
+              <input type="date" id="inputNextAllowanceDate" class="input-styled">
+              <div class="limit-note" id="allowanceDateDaysLeftHint">No date set</div>
+              <div class="limit-chips">
+                <button type="button" class="limit-chip" id="btnResetAllowanceDate">In 7 days</button>
+                <button type="button" class="limit-chip" id="btnClearAllowanceDate">Clear</button>
+              </div>
             </div>
-            <div class="budgets-grid" id="budgetsGrid">
-              <!-- Dynamically rendered 8 category budget cards -->
+            <div class="limit-card">
+              <div class="limit-head"><label for="inputEmergencyBufferTools">Keep aside, never spend</label><span id="bufferAutoSavedTag" class="status-pill-posted" style="display: none;">Saved</span></div>
+              <div class="input-row">
+                <span class="currency-tag">Rs.</span>
+                <input type="text" id="inputEmergencyBufferTools" inputmode="none" placeholder="0" class="input-styled input-amount" autocomplete="off">
+              </div>
+              <div class="limit-chips">
+                <button type="button" class="limit-chip btn-preset-buffer" data-amt="0">0</button>
+                <button type="button" class="limit-chip btn-preset-buffer" data-amt="500">500</button>
+                <button type="button" class="limit-chip btn-preset-buffer" data-amt="1000">1,000</button>
+                <button type="button" class="limit-chip btn-preset-buffer" data-amt="2500">2,500</button>
+              </div>
+            </div>
+            <div class="limit-card">
+              <label class="switch-row"><span>Days with no spending keep the streak</span><input type="checkbox" class="switch" id="checkboxCountEmptyStreak"></label>
             </div>
           </div>
 
@@ -9334,6 +10287,7 @@
     <div class="dock-add-menu" id="dockAddMenu" hidden>
       <button type="button" data-add="spend"><i class="dot-spend"></i>Spend Money</button>
       <button type="button" data-add="income"><i class="dot-income"></i>Add Money</button>
+      <button type="button" data-add="calc"><i class="dot-calc"></i>Calculator</button>
     </div>
     <div class="bottom-dock-inner dock-with-add" role="tablist">
       <!-- 1. Menu -->
@@ -9439,42 +10393,57 @@
     </div>
   </div>
 
-  <!-- 11. Built-in Ledger Calculator Panel (Floating/Docked) -->
-  <div id="calculatorPanel" class="calc-modal-wrapper" role="dialog" aria-label="Quick Calculator">
+  <!-- 11. Calculator sheet: work a sum out, split a bill, or see what a price does to today -->
+  <div id="calculatorPanel" class="calc-modal-wrapper" role="dialog" aria-modal="true" aria-label="Calculator">
     <div class="calc-box">
-      <div class="calc-header">
-        <span class="calc-title">Calculator</span>
+      <div class="calc-top">
+        <div class="theme-segmented calc-modes" id="calcModes" role="group" aria-label="What to work out">
+          <button type="button" class="theme-btn" data-calc-mode="sum" aria-pressed="true">Sum</button>
+          <button type="button" class="theme-btn" data-calc-mode="split" aria-pressed="false">Split</button>
+          <button type="button" class="theme-btn" data-calc-mode="buy" aria-pressed="false">Can I buy it?</button>
+        </div>
         <button type="button" class="calc-close-btn" id="btnCloseCalc" aria-label="Close calculator">&times;</button>
       </div>
       <div class="calc-screen">
+        <div id="calcTape" class="calc-tape" aria-label="Earlier sums"></div>
         <div id="calcHistory" class="calc-history"></div>
-        <div id="calcDisplay" class="calc-display">0</div>
+        <div id="calcDisplay" class="calc-display" aria-live="polite">0</div>
+        <div id="calcSplit" class="calc-extra" hidden>
+          <div class="calc-stepper">
+            <button type="button" data-split="-1" aria-label="One person less">−</button>
+            <span><strong id="calcPeople">2</strong> people</span>
+            <button type="button" data-split="1" aria-label="One person more">+</button>
+          </div>
+          <div class="calc-share"><span>My share</span><strong id="calcShare">Rs. 0</strong></div>
+        </div>
+        <div id="calcBuy" class="calc-extra calc-buy" hidden></div>
       </div>
       <div class="calc-grid">
-        <button type="button" class="calc-btn" data-key="C">C</button>
-        <button type="button" class="calc-btn" data-key="back">⌫</button>
-        <button type="button" class="calc-btn calc-btn-op" data-key="/">÷</button>
-        <button type="button" class="calc-btn calc-btn-op" data-key="*">×</button>
-
+        <button type="button" class="calc-btn calc-fn" data-key="C" aria-label="Clear">C</button>
+        <button type="button" class="calc-btn calc-fn" data-key="back" aria-label="Backspace">⌫</button>
+        <button type="button" class="calc-btn calc-fn" data-key="%" aria-label="Percent">%</button>
+        <button type="button" class="calc-btn calc-op" data-key="/" aria-label="Divide">÷</button>
         <button type="button" class="calc-btn" data-key="7">7</button>
         <button type="button" class="calc-btn" data-key="8">8</button>
         <button type="button" class="calc-btn" data-key="9">9</button>
-        <button type="button" class="calc-btn calc-btn-op" data-key="-">-</button>
-
+        <button type="button" class="calc-btn calc-op" data-key="*" aria-label="Multiply">×</button>
         <button type="button" class="calc-btn" data-key="4">4</button>
         <button type="button" class="calc-btn" data-key="5">5</button>
         <button type="button" class="calc-btn" data-key="6">6</button>
-        <button type="button" class="calc-btn calc-btn-op" data-key="+">+</button>
-
+        <button type="button" class="calc-btn calc-op" data-key="-" aria-label="Minus">−</button>
         <button type="button" class="calc-btn" data-key="1">1</button>
         <button type="button" class="calc-btn" data-key="2">2</button>
         <button type="button" class="calc-btn" data-key="3">3</button>
-        <button type="button" class="calc-btn calc-btn-op" data-key="=">=</button>
-
-        <button type="button" class="calc-btn" data-key="0" style="grid-column: span 2;">0</button>
+        <button type="button" class="calc-btn calc-op" data-key="+" aria-label="Plus">+</button>
+        <button type="button" class="calc-btn" data-key="00">00</button>
+        <button type="button" class="calc-btn" data-key="0">0</button>
         <button type="button" class="calc-btn" data-key=".">.</button>
+        <button type="button" class="calc-btn calc-eq" data-key="=" aria-label="Equals">=</button>
       </div>
-      <button type="button" class="calc-use-btn" id="btnUseCalcAmount">Use amount in active form</button>
+      <div class="calc-actions">
+        <button type="button" class="calc-use-btn" id="btnUseCalcAmount" data-calc-use="spend">Spend it</button>
+        <button type="button" class="calc-use-btn is-income" id="btnUseCalcIncome" data-calc-use="income">Add it</button>
+      </div>
     </div>
   </div>
 
@@ -9601,28 +10570,33 @@
     </div>
   </div>
 
-  <!-- Category Budget Edit Modal -->
-  <div id="categoryBudgetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="catBudgetTitle">
+  <!-- Category budget -->
+  <div id="categoryBudgetModal" class="modal-backdrop plan-modal" role="dialog" aria-modal="true" aria-labelledby="catBudgetTitle">
     <div class="modal-card">
       <div class="modal-inner">
         <div class="modal-header">
-          <h3 id="catBudgetTitle" class="modal-title serif-title">Category Budget Limit</h3>
-          <button type="button" class="modal-close-btn" id="btnCloseCatBudgetModal">&times;</button>
+          <h3 id="catBudgetTitle" class="modal-title serif-title budget-title"></h3>
+          <button type="button" class="modal-close-btn" id="btnCloseCatBudgetModal" aria-label="Close">&times;</button>
         </div>
-        <p id="catBudgetSubtitle" style="font-size: 13px; color: var(--text-secondary); margin-bottom: 14px; line-height: 1.4;">
-          Set monthly limit for category
-        </p>
         <div class="form-group">
-          <label for="inputCatBudget" class="form-label">Monthly Limit (LKR)</label>
+          <div class="theme-segmented" id="budgetPeriod" role="group" aria-label="How often">
+            <button type="button" class="theme-btn" data-value="week" aria-pressed="false">Every week</button>
+            <button type="button" class="theme-btn" data-value="month" aria-pressed="true">Every month</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="inputCatBudget" class="form-label">Up to</label>
           <div class="input-row">
             <span class="currency-tag">Rs.</span>
-            <input type="text" id="inputCatBudget" inputmode="none" placeholder="e.g. 5000" class="input-styled input-amount" autocomplete="off">
+            <input type="text" id="inputCatBudget" data-pad-label="Budget" inputmode="none" placeholder="5000" class="input-styled input-amount" autocomplete="off">
           </div>
-          <div id="catBudgetError" class="field-error">Please enter a valid positive limit or 0 to clear</div>
+          <input type="range" id="catBudgetSlider" class="budget-slider" min="0" step="50" aria-label="Budget">
+          <div class="limit-note" id="catBudgetSubtitle"></div>
+          <div id="catBudgetError" class="field-error">Set an amount above 0</div>
         </div>
-        <button type="button" class="btn-submit-entry btn-income-submit" id="btnSaveCatBudget">
-          Save Budget Limit
-        </button>
+        <label class="switch-row"><span>Carry over what's left<small id="budgetCarryHint"></small></span><input type="checkbox" class="switch" id="budgetCarry"></label>
+        <button type="button" class="btn-submit-entry plan-new" id="btnSaveCatBudget">Save</button>
+        <button type="button" class="plan-delete" id="btnClearCatBudget">No budget</button>
       </div>
     </div>
   </div>
@@ -9791,10 +10765,10 @@
           <input type="hidden" id="editTxId">
           
           <div class="form-group">
-            <label class="form-label">Transaction Type</label>
+            <span class="form-label">Type</span>
             <div class="theme-segmented" style="width: 100%; margin-bottom: 6px;">
               <button type="button" id="editTypeSpend" class="theme-btn active" style="flex: 1; justify-content: center;">Spent</button>
-              <button type="button" id="editTypeIncome" class="theme-btn" style="flex: 1; justify-content: center;">Added</button>
+              <button type="button" id="editTypeIncome" class="theme-btn" style="flex: 1; justify-content: center;">Got</button>
             </div>
           </div>
 
@@ -9808,8 +10782,9 @@
           </div>
 
           <div class="form-group">
-            <label for="editTxCategory" class="form-label" id="editCategoryLabel">Category</label>
-            <select id="editTxCategory" class="select-styled"></select>
+            <span class="form-label" id="editCategoryLabel">Category</span>
+            <select id="editTxCategory" hidden></select>
+            <div class="category-chips-container" id="editCategoryTiles" role="radiogroup" aria-labelledby="editCategoryLabel"></div>
           </div>
 
           <div class="form-group">
@@ -9824,9 +10799,9 @@
           </div>
 
           <div class="form-group">
-            <label for="editTxTags" class="form-label">Custom Tags (optional)</label>
-            <input type="text" id="editTxTags" class="input-styled" placeholder="e.g. #groceries, #canteen, #allowance">
-            <span style="font-size: 11px; color: var(--text-muted); display: block; margin-top: 3px;">Separate with commas or spaces</span>
+            <label for="editTxTags" class="form-label">Tags (optional)</label>
+            <div class="tag-row"><span class="tag-picks" data-tags-for="editTxTags"></span></div>
+            <input type="text" id="editTxTags" class="input-styled" placeholder="#canteen #friends">
           </div>
 
           <div class="form-group" style="display: flex; gap: 10px; flex-wrap: wrap;">
@@ -10267,7 +11242,9 @@
         PLAN_DAYS: 'dedun_plan_days',
         ALLOWANCE_DATE_ASKED: 'dedun_allowance_date_asked',
         REMINDERS: 'dedun_reminders',
-        GOALS: 'dedun_goals'
+        GOALS: 'dedun_goals',
+        LIMIT_PLAN: 'dedun_limit_plan',
+        BUDGET_RULES: 'dedun_budget_rules'
       };
 
       // --- Application State ---
@@ -10281,6 +11258,8 @@
       let quickNoteMode = 'append'; // 'append' or 'replace'
       let weeklyGoal = 5000;
       let dailySpendingLimit = 1000;
+      let limitPlan = { weekend: 0, carry: false, since: '' }; // both off unless switched on in Settings
+      let budgetRules = {}; // { category: { period: 'week' | 'month', amount, carry } }; the monthly amount stays in categoryBudgets
       let emergencyBuffer = 0;
       let countEmptyDaysStreak = false;
       let planTargetMode = 'date'; // 'date' or 'plan'
@@ -10316,14 +11295,6 @@
       let editingBudgetCategory = null;
       let selectedMonthOffset = 0; // 0 = current month, -1 = prev, +1 = next
       let chartInstance = null;
-
-      // Calculator State
-      let calcState = {
-        display: '0',
-        prev: null,
-        op: null,
-        resetOnNextDigit: false
-      };
 
       // --- Currency Formatting Utility ---
       // LKR: displayed as "Rs. 1,234.56"
@@ -10396,6 +11367,8 @@
 
           const storedBudgets = localStorage.getItem(STORAGE_KEYS.CATEGORY_BUDGETS);
           if (storedBudgets) categoryBudgets = JSON.parse(storedBudgets);
+          limitPlan = readLimitPlan(JSON.parse(localStorage.getItem(STORAGE_KEYS.LIMIT_PLAN) || 'null'));
+          budgetRules = readBudgetRules(JSON.parse(localStorage.getItem(STORAGE_KEYS.BUDGET_RULES) || 'null'));
 
           const storedReminder = localStorage.getItem(STORAGE_KEYS.ALLOWANCE_REMINDER);
           if (storedReminder) allowanceReminder = JSON.parse(storedReminder);
@@ -10524,6 +11497,7 @@
       }
       function saveCategoryBudgets() {
         localStorage.setItem(STORAGE_KEYS.CATEGORY_BUDGETS, JSON.stringify(categoryBudgets));
+        localStorage.setItem(STORAGE_KEYS.BUDGET_RULES, JSON.stringify(budgetRules));
       }
       function saveAllowanceReminder() {
         localStorage.setItem(STORAGE_KEYS.ALLOWANCE_REMINDER, JSON.stringify(allowanceReminder));
@@ -10562,14 +11536,41 @@
         }
       }
 
+      // Anything unexpected in storage or an old backup falls back to "off"
+      function readLimitPlan(raw) {
+        const plan = raw && typeof raw === 'object' ? raw : {};
+        return { weekend: plan.weekend > 0 ? Number(plan.weekend) : 0, carry: plan.carry === true, since: typeof plan.since === 'string' ? plan.since : '' };
+      }
+
+      function readBudgetRules(raw) {
+        const rules = {};
+        Object.keys(raw && typeof raw === 'object' ? raw : {}).forEach(name => {
+          const rule = raw[name] || {};
+          const week = rule.period === 'week' && rule.amount > 0;
+          rules[name] = { period: week ? 'week' : 'month', amount: week ? Number(rule.amount) : 0, carry: rule.carry === true };
+        });
+        return rules;
+      }
+
+      function saveLimitPlan() {
+        localStorage.setItem(STORAGE_KEYS.LIMIT_PLAN, JSON.stringify(limitPlan));
+      }
+
       // --- Theme Management ---
+      const followsClock = () => themePreset === 'sky';
+
+      function isDarkNow() {
+        if (followsClock()) return ['evening', 'night'].includes(window.dedunDayPart());
+        return currentTheme === 'dark' ||
+          (currentTheme === 'auto' && !!window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      }
+
       function applyTheme(theme) {
         currentTheme = theme;
         localStorage.setItem(STORAGE_KEYS.THEME, theme);
 
-        const isDark =
-          theme === 'dark' ||
-          (theme === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-daypart', window.dedunDayPart());
+        const isDark = isDarkNow();
 
         if (isDark) {
           document.documentElement.setAttribute('data-theme', 'dark');
@@ -10606,6 +11607,7 @@
       // --- App Appearance & Theming System ---
       // Colours live in the CSS blocks for each data-theme-preset. The Android widget needs these three.
       const THEME_PRESETS_DEF = {
+        sky: { name: 'Day and night', accent: '#ffd98a', darkDesk: '#0a1130' },
         dedun: { name: 'Dedun', accent: '#b9a3ff', darkDesk: '#15122a' },
         cosmic: { name: 'Cosmic', accent: '#ffd27a', darkDesk: '#070716' },
         city: { name: 'Neon City', accent: '#ff5fb0', darkDesk: '#0a0d1c' },
@@ -10680,6 +11682,41 @@
       }
 
       const SCENES = {
+        sky: {
+          art(part = window.dedunDayPart()) {
+            const night = part === 'night';
+            const [x, y, size] = { morning: [286, 178, 30], day: [284, 112, 25], evening: [252, 188, 38], night: [284, 108, 22] }[part];
+            const rays = part === 'day' ? sceneScatter(3, 8, (rnd, i) => `<path d="M0 -34V-42" transform="rotate(${i * 45})"/>`) : '';
+            const stars = night || part === 'evening' ? sceneScatter(29, night ? 80 : 26, (rnd, i) => {
+              const [sx, sy, r] = [rnd() * 360, rnd() * (night ? 170 : 84), 0.6 + rnd()];
+              const onText = sx < 250 && ((sy > 20 && sy < 58) || (sy > 84 && sy < 152)); // the name, date and balance
+              return onText ? '' : `<circle class="sc-tw${1 + (i % 2)}" cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="${r.toFixed(1)}"/>`;
+            }) : '';
+            const cloud = (cx, cy, k, o) => `<g transform="translate(${cx} ${cy}) scale(${k})" opacity="${o}"><rect x="-34" y="-7" width="68" height="14" rx="7"/><circle cx="-12" cy="-8" r="11"/><circle cx="8" cy="-12" r="15"/></g>`;
+            const tree = (tx, ty, k) => `<g transform="translate(${tx} ${ty}) scale(${k})"><rect x="-2" y="-12" width="4" height="14" fill="var(--s-roof)"/><circle cy="-22" r="13" fill="var(--s-tree)"/><circle cx="8" cy="-14" r="9" fill="var(--s-tree)"/></g>`;
+            const orb = night
+              ? `<circle r="38" fill="var(--s-halo)"/><path fill="var(--s-orb)" d="M4 -${size}A${size} ${size} 0 1 0 ${size} 5A17 17 0 0 1 4 -${size}Z"/>`
+              : `<circle r="${size + 16}" fill="var(--s-halo)"/><circle r="${size}" fill="var(--s-orb)"/><g stroke="var(--s-orb)" stroke-width="3" stroke-linecap="round">${rays}</g>`;
+            const birds = part === 'morning' || part === 'evening' ? '<path fill="none" stroke="var(--s-line)" stroke-width="1.8" stroke-linecap="round" d="M276 100q5-6 9 0q5-6 9 0M306 88q4-5 7 0q4-5 7 0M300 114q3-4 6 0q3-4 6 0"/>' : '';
+            return `<g fill="var(--s-orb)">${stars}</g><g transform="translate(${x} ${y})">${orb}</g>
+              <g class="sc-drift" fill="var(--s-cloud)">${cloud(330, 152, 0.8, night ? 0.7 : 0.95)}${cloud(212, 168, 0.55, 0.85)}${part === 'day' ? cloud(236, 74, 0.6, 0.9) : ''}</g>${birds}
+              <path fill="var(--s-hill1)" d="M0 214Q70 178 150 206T300 190T360 200V260H0Z"/>
+              ${tree(322, 200, 0.8)}${tree(344, 206, 1)}
+              <path fill="var(--s-hill2)" d="M0 230Q90 204 180 228T360 214V260H0Z"/>
+              ${tree(38, 226, 1.05)}
+              <g transform="translate(92 219)"><rect x="-17" y="-17" width="34" height="20" fill="var(--s-wall)"/><path d="M-22 -16L0 -34L22 -16Z" fill="var(--s-roof)"/><rect x="-11" y="-12" width="9" height="8" rx="1" fill="var(--s-window)"/><rect x="4" y="-12" width="8" height="15" rx="1" fill="var(--s-roof)"/></g>
+              ${tree(126, 224, 0.75)}
+              <path fill="var(--scene-ground)" d="M0 246Q120 236 220 246T360 238V260H0Z"/>`;
+          },
+          air() {
+            const part = window.dedunDayPart();
+            if (part !== 'evening' && part !== 'night') return '';
+            const lights = sceneScatter(61, 20, (rnd, i) =>
+              `<circle class="sc-tw${1 + (i % 2)}" cx="${(rnd() * 100).toFixed(1)}%" cy="${(38 + rnd() * 62).toFixed(1)}%" r="${(1 + rnd() * 1.4).toFixed(1)}"/>`);
+            return `<svg class="scene-air" fill="var(--s-window)" opacity="0.55">${lights}</svg>`;
+          }
+        },
+
         dedun: {
           art() {
             const bands = ['#ff8f87', '#ffb066', '#f0d264', '#6fdca0', '#6fbaff', '#b9a3ff']
@@ -10744,7 +11781,7 @@
             };
             const far = [[0, 30, 176], [34, 26, 160], [64, 34, 184], [104, 24, 168], [134, 30, 150], [170, 28, 172], [206, 30, 140], [272, 30, 126], [308, 24, 150], [336, 24, 134]]
               .map(([x, w, y]) => `<rect x="${x}" y="${y}" width="${w}" height="${260 - y}"/>`).join('');
-            return `<circle cx="214" cy="62" r="17" fill="var(--s-orb)"/>
+            return `<circle cx="322" cy="112" r="15" fill="var(--s-orb)"/>
               <g fill="var(--s-far)">${far}</g>
               <g fill="var(--s-tower)"><path d="M251 260L254 128h8l3 132z"/><rect x="257" y="58" width="2" height="34"/></g>
               <path fill="var(--s-neon1)" d="M258 80c5 8 19 14 19 27c0 11-9 19-19 22c-10-3-19-11-19-22c0-13 14-19 19-27z"/>
@@ -10812,8 +11849,9 @@
         const key = SCENES[themePreset] && bgMode !== 'flat' && !(bgMode === 'wallpaper' && customWallpaper) ? themePreset : '';
         document.documentElement.toggleAttribute('data-scene-on', !!key);
         layer.hidden = !key;
-        if (layer.dataset.scene === key) return;
-        layer.dataset.scene = key;
+        const shown = key === 'sky' ? `sky-${window.dedunDayPart()}` : key;
+        if (layer.dataset.scene === shown) return;
+        layer.dataset.scene = shown;
         layer.className = key ? `scene scene-${key}` : 'scene';
         layer.innerHTML = key ? sceneArt(key) + SCENES[key].air() : '';
       }
@@ -10862,9 +11900,7 @@
         document.body.setAttribute('data-theme-preset', themePreset);
 
         let css = '';
-        const isDark =
-          currentTheme === 'dark' ||
-          (currentTheme === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        const isDark = isDarkNow();
 
         // Apply Theme Preset
         if (themePreset === 'custom') {
@@ -10975,9 +12011,7 @@
       }
 
       function updateAppearanceCategoryRows() {
-        const isDark =
-          currentTheme === 'dark' ||
-          (currentTheme === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        const isDark = isDarkNow();
 
         // 1. Theme Presets row
         const badgePreset = document.getElementById('categoryBadgePreset');
@@ -11214,9 +12248,9 @@
             if (presetKey) {
               themePreset = presetKey;
               saveAppearanceSettings();
-              applyAppearanceSettings();
-              const presetName = card.querySelector('.compact-preset-name')?.textContent || card.querySelector('.theme-preset-name')?.textContent || presetKey;
-              showToast(`Theme preset: ${presetName}`);
+              applyTheme(currentTheme); // "Day and night" also decides light or dark
+              const presetName = THEME_PRESETS_DEF[presetKey]?.name || card.querySelector('.theme-preset-name')?.textContent || presetKey;
+              showToast(presetName);
             }
           });
           card.addEventListener('keydown', (e) => {
@@ -11590,6 +12624,61 @@
       }
       window.isLimitCountedSpend = isLimitCountedSpend;
 
+      // The limit set for a date, before anything is carried over
+      function baseLimit(date) {
+        const weekend = date.getDay() === 0 || date.getDay() === 6;
+        return dailySpendingLimit > 0 && limitPlan.weekend > 0 && weekend ? limitPlan.weekend : dailySpendingLimit;
+      }
+
+      const mondayOf = date => new Date(date.getFullYear(), date.getMonth(), date.getDate() - ((date.getDay() + 6) % 7));
+
+      // Gives a function that says how much may be spent on a date. With carry-over on, what was
+      // left on the earlier days of that week is added; going over never makes a later day smaller.
+      function makeDailyLimiter() {
+        if (!limitPlan.carry || !(dailySpendingLimit > 0)) return baseLimit;
+        const spent = {};
+        transactions.forEach(t => {
+          if (!isLimitCountedSpend(t)) return;
+          const key = localDateStr(new Date(t.timestamp));
+          spent[key] = (spent[key] || 0) + t.amount;
+        });
+        return date => {
+          let carried = 0;
+          const last = localDateStr(date);
+          for (let day = mondayOf(date); localDateStr(day) < last; day.setDate(day.getDate() + 1)) {
+            const key = localDateStr(day);
+            if (key >= limitPlan.since) carried = Math.max(0, carried + baseLimit(day) - (spent[key] || 0));
+          }
+          return baseLimit(date) + carried;
+        };
+      }
+
+      // The plan as it stands now, or as it would be after spending `extra` more today
+      function currentPlan(extra = 0) {
+        const now = new Date();
+        const today = localDateStr(now);
+        let balance = -extra;
+        let todaySpent = extra;
+        let todayIncome = 0;
+        transactions.forEach(t => {
+          const isToday = localDateStr(new Date(t.timestamp)) === today;
+          balance += t.type === 'income' ? t.amount : -t.amount;
+          if (isToday && t.type === 'income') todayIncome += t.amount;
+          if (isToday && isLimitCountedSpend(t)) todaySpent += t.amount;
+        });
+        const target = getAllowanceTargetDate();
+        return calculateDedunDailyPlan({
+          balance,
+          todaySpent,
+          todayIncome,
+          dailyLimit: makeDailyLimiter()(now),
+          limitAhead: limitPlan.weekend > 0 || limitPlan.carry ? offset => baseLimit(new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset)) : null,
+          emergencyBuffer,
+          allowanceTarget: target || (planTargetMode === 'plan' ? { type: 'plan', planStart, planDays } : null),
+          todayDate: now
+        });
+      }
+
       function calculateDedunDailyPlan({
         balance = 0,
         todaySpent = 0,
@@ -11597,7 +12686,8 @@
         dailyLimit = 0,
         emergencyBuffer = 0,
         allowanceTarget = null,
-        todayDate = null
+        todayDate = null,
+        limitAhead = null // limit for a day this many days from today, when days differ
       }) {
         const rawL = Number(dailyLimit) || 0;
         const L = rawL > 0 ? rawL : 0;
@@ -11680,9 +12770,22 @@
           needsTarget = true;
         }
 
-        const lasts = L > 0 ? Math.floor((usable / L) * 10) / 10 : null;
-        const spare = (!needsTarget && L > 0 && (usable - afterToday * L >= 0)) ? (usable - afterToday * L) : null;
-        const perDayNeeded = (!needsTarget && L > 0 && afterToday > 0 && usable > 0 && usable < afterToday * L)
+        // What the days up to the allowance need, and how long the money lasts, day by day if limits differ
+        let need = afterToday * L;
+        let lasts = L > 0 ? Math.floor((usable / L) * 10) / 10 : null;
+        if (limitAhead && L > 0) {
+          need = 0;
+          for (let i = 1; i <= afterToday; i++) need += limitAhead(i);
+          let week = 0;
+          for (let i = 0; i < 7; i++) week += limitAhead(i);
+          const weeks = Math.floor(usable / week);
+          let rest = usable - weeks * week;
+          let days = 0;
+          while (days < 7 && rest >= limitAhead(days)) rest -= limitAhead(days++);
+          lasts = Math.floor((weeks * 7 + days + rest / limitAhead(days)) * 10) / 10;
+        }
+        const spare = (!needsTarget && L > 0 && (usable - need >= 0)) ? (usable - need) : null;
+        const perDayNeeded = (!needsTarget && L > 0 && afterToday > 0 && usable > 0 && usable < need)
           ? Math.floor((usable / afterToday) / 10) * 10
           : null;
 
@@ -11697,12 +12800,12 @@
           hint = 'Set your next allowance date or plan length in Settings.';
         } else if (afterToday === 0) {
           hint = 'Last spending day before your allowance.';
-        } else if (usable < afterToday * L && perDayNeeded !== null) {
+        } else if (usable < need && perDayNeeded !== null) {
           const floorLasts = Math.floor(lasts || 0);
-          hint = `Spend about Rs. ${formatWhole(perDayNeeded)} a day to make it, or Rs. ${formatWhole(L)} a day for ${floorLasts} days.`;
+          hint = limitAhead ? `Spend about Rs. ${formatWhole(perDayNeeded)} a day to make it.` : `Spend about Rs. ${formatWhole(perDayNeeded)} a day to make it, or Rs. ${formatWhole(L)} a day for ${floorLasts} days.`;
         } else {
           const sp = spare !== null ? spare : 0;
-          hint = `You are on plan with Rs. ${formatWhole(sp)} to spare if you hold Rs. ${formatWhole(L)} a day.`;
+          hint = limitAhead ? `On plan, with Rs. ${formatWhole(sp)} to spare if you keep to your limits.` : `You are on plan with Rs. ${formatWhole(sp)} to spare if you hold Rs. ${formatWhole(L)} a day.`;
         }
 
         let status = 'on_track';
@@ -11731,8 +12834,9 @@
       window.calculateDedunDailyPlan = calculateDedunDailyPlan;
 
       function calculateDedunStreak(txs, dailyLimit, countEmptyDays = false, nowDate = null) {
-        const L = Number(dailyLimit) || 0;
-        if (L <= 0 || !Array.isArray(txs) || txs.length === 0) return 0;
+        // dailyLimit is a number, or a function when days have different limits
+        const limitOn = typeof dailyLimit === 'function' ? dailyLimit : () => Number(dailyLimit) || 0;
+        if (limitOn(nowDate ? new Date(nowDate) : new Date()) <= 0 || !Array.isArray(txs) || txs.length === 0) return 0;
         const now = nowDate ? new Date(nowDate) : new Date();
         const dayStats = {};
         let earliestDate = null;
@@ -11755,7 +12859,7 @@
           const dayKey = `${checkDate.getFullYear()}-${String(checkDate.getMonth() + 1).padStart(2, '0')}-${String(checkDate.getDate()).padStart(2, '0')}`;
           const stat = dayStats[dayKey];
           if (stat) {
-            if (stat.spent <= L && stat.count > 0) {
+            if (stat.spent <= limitOn(checkDate) && stat.count > 0) {
               streak++;
             } else {
               break;
@@ -12356,7 +13460,7 @@
         document.getElementById('goalProgressTrack').setAttribute('aria-valuenow', percent);
 
         // Daily spending limit indicator on hero progress bar
-        const dLimit = (typeof dailySpendingLimit === 'number' && dailySpendingLimit > 0) ? dailySpendingLimit : 1000;
+        const dLimit = dailySpendingLimit > 0 ? makeDailyLimiter()(now) : 1000;
         const dailyBadge = document.getElementById('dailyIndBadge');
         const dailyStatus = document.getElementById('dailyIndStatus');
         const dailyMarker = document.getElementById('dailyProgressMarker');
@@ -12391,24 +13495,7 @@
           planStart = localDateStr(now);
           savePlanSettings();
         }
-        const targetAllowanceDate = getAllowanceTargetDate();
-        let allowanceTargetParam = null;
-        if (targetAllowanceDate) {
-          allowanceTargetParam = targetAllowanceDate;
-        } else if (planTargetMode === 'plan') {
-          allowanceTargetParam = { type: 'plan', planStart, planDays };
-        }
-
-        const dLimitNum = (typeof dailySpendingLimit === 'number' && !isNaN(dailySpendingLimit)) ? dailySpendingLimit : 1000;
-        const plan = calculateDedunDailyPlan({
-          balance: currentNet,
-          todaySpent,
-          todayIncome,
-          dailyLimit: dLimitNum,
-          emergencyBuffer,
-          allowanceTarget: allowanceTargetParam,
-          todayDate: now
-        });
+        const plan = currentPlan();
 
         // 1. Small Balance label with current balance
         const heroBalanceDisplay = document.getElementById('heroBalanceDisplay');
@@ -12486,7 +13573,8 @@
           if (plan.status === 'no_limit') {
             todayProgressCaption.textContent = 'Set a daily limit';
           } else {
-            todayProgressCaption.textContent = `Spent Rs. ${formatWhole(todaySpent)} of your Rs. ${formatWhole(plan.L)} limit`;
+            const carried = plan.L - baseLimit(now);
+            todayProgressCaption.textContent = `Spent Rs. ${formatWhole(todaySpent)} of ${carried > 0 ? '' : 'your '}Rs. ${formatWhole(plan.L)}${carried > 0 ? `, Rs. ${formatWhole(carried)} carried over` : ' limit'}`;
           }
         }
 
@@ -12546,7 +13634,7 @@
         }
 
         // 4. Streak
-        const currentStreak = calculateDedunStreak(transactions, plan.L, countEmptyDaysStreak, now);
+        const currentStreak = calculateDedunStreak(transactions, makeDailyLimiter(), countEmptyDaysStreak, now);
         const streakCountElem = document.getElementById('streakCountNumber');
         if (streakCountElem) {
           streakCountElem.textContent = currentStreak;
@@ -12613,8 +13701,7 @@
 
       // --- Savings Streak Counter ---
       function updateSavingsStreak(currentNet, goal, weekSpent) {
-        const L = (typeof dailySpendingLimit === 'number') ? dailySpendingLimit : 1000;
-        const streak = calculateDedunStreak(transactions, L, countEmptyDaysStreak, new Date());
+        const streak = calculateDedunStreak(transactions, makeDailyLimiter(), countEmptyDaysStreak, new Date());
         const streakNumberElems = document.querySelectorAll('.streak-number');
         streakNumberElems.forEach(el => {
           el.textContent = streak;
@@ -13133,72 +14220,71 @@
       }
 
       // --- Category Budgets Section ---
-      function renderCategoryBudgets() {
-        const grid = document.getElementById('budgetsGrid');
-        const now = new Date();
-        const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
-
-        // Calculate this month's spend per category
-        const spendMap = {};
+      // Where a category budget stands: this week (from Monday) or this month, with last time's leftover if carried
+      function budgetStatus(name, now = new Date()) {
+        const rule = budgetRules[name] || {};
+        const week = rule.period === 'week';
+        const base = week ? rule.amount : Number(categoryBudgets[name]);
+        if (!(categoryBudgets[name] > 0) || !(base > 0)) return null;
+        const start = week ? mondayOf(now) : new Date(now.getFullYear(), now.getMonth(), 1);
+        const before = week ? new Date(start.getFullYear(), start.getMonth(), start.getDate() - 7) : new Date(start.getFullYear(), start.getMonth() - 1, 1);
+        let spent = 0;
+        let spentBefore = 0;
+        let hadBefore = false; // no leftover from a time before the app was used
         transactions.forEach(t => {
-          if (t.type === 'spend' && t.timestamp >= startOfMonth) {
-            spendMap[t.category] = (spendMap[t.category] || 0) + t.amount;
-          }
+          if (t.timestamp < +start) hadBefore = true;
+          if (t.type !== 'spend' || t.category !== name) return;
+          if (t.timestamp >= +start) spent += t.amount;
+          else if (t.timestamp >= +before) spentBefore += t.amount;
         });
+        const carried = rule.carry && hadBefore ? Math.max(0, base - spentBefore) : 0;
+        const limit = base + carried;
+        return { spent, limit, carried, left: limit - spent, over: spent > limit, period: week ? 'this week' : 'this month', lastPeriod: week ? 'last week' : 'last month' };
+      }
 
-        let html = '';
-        Object.keys(CATEGORIES).forEach(cat => {
-          const meta = CATEGORIES[cat];
-          const spent = spendMap[cat] || 0;
-          const limit = categoryBudgets[cat];
+      function renderCategoryBudgets() {
+        const names = Object.keys(CATEGORIES);
+        const set = names.map(name => [name, budgetStatus(name)]).filter(([, b]) => b);
+        const unset = names.filter(name => !set.some(([n]) => n === name));
+        document.getElementById('budgetsGrid').innerHTML = set.map(([name, b]) => `
+          <button type="button" class="budget-tile btn-edit-budget${b.over ? ' is-over' : ''}" data-cat="${name}" style="--c: ${categoryColor(name)};">
+            <span class="cat-icon">${CATEGORIES[name].icon}</span>
+            <span class="budget-main">
+              <span class="budget-line"><strong>${name}</strong><b>${formatLKRWhole(Math.abs(b.left))} ${b.over ? 'over' : 'left'}</b></span>
+              <span class="progress-track"><span class="progress-bar-fill" style="width: ${Math.min((b.spent / b.limit) * 100, 100).toFixed(0)}%;"></span></span>
+              <small>${formatLKRWhole(b.spent)} of ${formatLKRWhole(b.limit)} ${b.period}${b.carried > 0 ? `, ${formatLKRWhole(b.carried)} from ${b.lastPeriod}` : ''}</small>
+            </span>
+          </button>`).join('')
+          + (unset.length ? `<div class="budget-add">${unset.map(name => `
+            <button type="button" class="cat-pill btn-edit-budget" data-cat="${name}" style="--c: ${categoryColor(name)};" aria-label="Set a budget for ${name}"><span class="cat-icon">${CATEGORIES[name].icon}</span>+ ${name}</button>`).join('')}</div>` : '');
+        renderLimitWeek();
+      }
 
-          if (limit && limit > 0) {
-            const pct = Math.min((spent / limit) * 100, 100);
-            const isOver = spent > limit;
-            const barClass = isOver ? 'danger' : (pct >= 85 ? 'warning' : '');
-
-            html += `
-              <div class="budget-tile">
-                <div class="budget-tile-header">
-                  <span>${meta.icon} <strong>${cat}</strong></span>
-                  <button type="button" class="btn-edit-budget" data-cat="${cat}">Edit</button>
-                </div>
-                <div class="progress-track">
-                  <div class="progress-bar-fill ${barClass}" style="width: ${pct}%;"></div>
-                </div>
-                <div class="budget-status-text">
-                  <span>${formatLKR(spent)} of ${formatLKR(limit)}</span>
-                  <span style="${isOver ? 'color: var(--accent-spend); font-weight: 700;' : ''}">
-                    ${isOver ? 'Over budget!' : `${pct.toFixed(0)}%`}
-                  </span>
-                </div>
-              </div>
-            `;
-          } else {
-            // No budget set yet
-            html += `
-              <div class="budget-tile">
-                <div class="budget-tile-header">
-                  <span>${meta.icon} ${cat}</span>
-                  <button type="button" class="btn-edit-budget" data-cat="${cat}">Set Limit</button>
-                </div>
-                <div style="font-size: 11.5px; color: var(--text-muted); font-family: var(--font-mono);">
-                  This month: ${formatLKR(spent)} (No limit set)
-                </div>
-              </div>
-            `;
-          }
+      // Monday to Sunday: height is the limit, the fill is what was spent
+      function renderLimitWeek() {
+        const box = document.getElementById('limitWeek');
+        const now = new Date();
+        const today = localDateStr(now);
+        const limitOn = makeDailyLimiter();
+        const monday = mondayOf(now);
+        const spent = {};
+        transactions.forEach(t => {
+          if (!isLimitCountedSpend(t) || t.timestamp < +monday) return;
+          const key = localDateStr(new Date(t.timestamp));
+          spent[key] = (spent[key] || 0) + t.amount;
         });
-
-        grid.innerHTML = html;
-
-        // Attach event listeners for budget edits
-        grid.querySelectorAll('.btn-edit-budget').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const cat = btn.dataset.cat;
-            openCategoryBudgetModal(cat);
-          });
+        const days = [0, 1, 2, 3, 4, 5, 6].map(i => {
+          const date = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
+          const key = localDateStr(date);
+          // Carried money only shows up to today: later days depend on what is still to come
+          return { key, name: date.toLocaleDateString('en-GB', { weekday: 'short' }), limit: key > today ? baseLimit(date) : limitOn(date), spent: spent[key] || 0 };
         });
+        const top = Math.max(...days.map(d => d.limit), 1);
+        box.innerHTML = days.map(d => {
+          const over = d.limit > 0 && d.spent > d.limit;
+          return `<span class="${d.key === today ? 'is-today' : ''}${over ? ' is-over' : ''}">${formatCompactAmount(d.limit).replace('+', '')}<i style="height: ${(18 + (d.limit / top) * 54).toFixed(0)}px; --fill: ${d.limit > 0 ? Math.min(100, (d.spent / d.limit) * 100).toFixed(0) : 0}%;"></i>${d.name}</span>`;
+        }).join('');
+        box.setAttribute('aria-label', 'Limits this week: ' + days.map(d => `${d.name} ${formatLKRWhole(d.limit)}`).join(', '));
       }
 
       // --- Home Screen Category Budget Alerts (Visual Alert for Budget Overrun) ---
@@ -13215,32 +14301,9 @@
           return;
         }
 
-        const now = new Date();
-        const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
-
-        // Calculate this month's spend per category
-        const spendMap = {};
-        transactions.forEach(t => {
-          if (t.type === 'spend' && t.timestamp >= startOfMonth) {
-            spendMap[t.category] = (spendMap[t.category] || 0) + t.amount;
-          }
-        });
-
-        const overBudgetCategories = [];
-        Object.keys(CATEGORIES).forEach(cat => {
-          const limit = categoryBudgets[cat];
-          const spent = spendMap[cat] || 0;
-          if (limit && limit > 0 && spent > limit) {
-            overBudgetCategories.push({
-              category: cat,
-              spent: spent,
-              limit: limit,
-              overAmount: spent - limit,
-              pct: Math.min((spent / limit) * 100, 100),
-              meta: CATEGORIES[cat] || { icon: '' }
-            });
-          }
-        });
+        const overBudgetCategories = Object.keys(CATEGORIES)
+          .map(category => ({ category, status: budgetStatus(category), meta: CATEGORIES[category] }))
+          .filter(item => item.status && item.status.over);
 
         if (overBudgetCategories.length === 0) {
           alertSection.style.display = 'none';
@@ -13250,35 +14313,19 @@
         alertSection.style.display = 'block';
         if (alertSubtitle) {
           const count = overBudgetCategories.length;
-          alertSubtitle.textContent = `${count} ${count === 1 ? 'category' : 'categories'} over monthly limit`;
+          alertSubtitle.textContent = `${count} ${count === 1 ? 'category' : 'categories'}`;
         }
 
-        let html = '';
-        overBudgetCategories.forEach(item => {
-          html += `
-            <div class="budget-alert-item">
-              <div class="budget-alert-item-header">
-                <span class="budget-alert-item-name">${item.meta.icon} <strong>${escapeHtml(item.category)}</strong></span>
-                <span class="budget-alert-item-badge">Over by ${formatLKR(item.overAmount)}</span>
-              </div>
-              <div class="progress-track" style="height: 6px; margin: 6px 0;">
-                <div class="progress-bar-fill danger" style="width: 100%; background-color: var(--accent-spend);"></div>
-              </div>
-              <div class="budget-alert-item-footer">
-                <span class="budget-alert-numbers amount-mono">Rs. ${formatNum(item.spent)} / ${formatNum(item.limit)}</span>
-                <button type="button" class="btn-safety btn-edit-budget" data-cat="${escapeHtml(item.category)}" style="padding: 2px 8px; font-size: 10.5px;">Edit Limit</button>
-              </div>
-            </div>
-          `;
-        });
+        const html = overBudgetCategories.map(({ category, status, meta }) => `
+          <button type="button" class="budget-tile btn-edit-budget is-over" data-cat="${category}" style="--c: ${categoryColor(category)};">
+            <span class="cat-icon">${meta.icon}</span>
+            <span class="budget-main">
+              <span class="budget-line"><strong>${category}</strong><b>${formatLKRWhole(-status.left)} over</b></span>
+              <small>${formatLKRWhole(status.spent)} of ${formatLKRWhole(status.limit)} ${status.period}</small>
+            </span>
+          </button>`).join('');
         alertList.innerHTML = html;
 
-        // Wire click handlers for adjusting limit
-        alertList.querySelectorAll('.btn-edit-budget').forEach(btn => {
-          btn.addEventListener('click', () => {
-            openCategoryBudgetModal(btn.dataset.cat);
-          });
-        });
       }
 
       function setupHomeBudgetAlert() {
@@ -13293,111 +14340,98 @@
         }
       }
 
-      function openCategoryBudgetModal(category) {
-        editingBudgetCategory = category;
-        const modal = document.getElementById('categoryBudgetModal');
-        const titleElem = document.getElementById('catBudgetSubtitle');
-        const inputElem = document.getElementById('inputCatBudget');
-        const errorElem = document.getElementById('catBudgetError');
-
-        const meta = CATEGORIES[category] || { icon: '' };
-        titleElem.innerHTML = `Set monthly limit for <strong style="color: var(--text-primary); font-weight: 600;">${escapeHtml(category)}</strong> <span style="display: inline-flex; vertical-align: middle; margin-left: 6px; color: var(--accent);">${meta.icon || ''}</span>`;
-        inputElem.value = categoryBudgets[category] || '';
-        errorElem.classList.remove('visible');
-        modal.classList.add('open');
-        inputElem.focus();
-      }
-
       // --- Passbook Tag Filter Management ---
+      // Every tag in use, most used first, spelled as it was first written
+      function tagCounts(type = '') {
+        const found = {};
+        transactions.forEach(t => (type && t.type !== type ? [] : t.tags || []).forEach(tag => {
+          const key = tag.toLowerCase();
+          if (!found[key]) found[key] = { key, name: tag, count: 0 };
+          found[key].count++;
+        }));
+        return Object.values(found).sort((a, b) => b.count - a.count || a.key.localeCompare(b.key));
+      }
+
       function updatePassbookTagFilterOptions() {
-        const tagSelect = document.getElementById('tagFilter');
-        const pillsContainer = document.getElementById('passbookTagPills');
-        if (!tagSelect) return;
+        const category = document.getElementById('categoryFilter');
+        const tag = document.getElementById('tagFilter');
 
-        const tagCounts = {};
-        let untaggedCount = 0;
+        // Only categories that have entries, most used first. "Other" can be spending or income.
+        const used = {};
         transactions.forEach(t => {
-          if (t.tags && t.tags.length > 0) {
-            t.tags.forEach(tg => {
-              const clean = tg.toLowerCase();
-              tagCounts[clean] = (tagCounts[clean] || 0) + 1;
-            });
-          } else {
-            untaggedCount++;
-          }
+          const key = `${t.type === 'income' ? 'income' : 'spend'}:${t.category}`;
+          if (!used[key]) used[key] = { key, t, count: 0 };
+          used[key].count++;
         });
+        const cats = Object.values(used).sort((a, b) => b.count - a.count);
+        if (!used[category.value]) category.value = 'ALL';
+        document.getElementById('passbookCategoryPills').innerHTML =
+          `<button type="button" class="cat-pill is-all" data-category-filter="ALL" aria-pressed="${category.value === 'ALL'}">All</button>`
+          + cats.map(({ key, t }) => `<button type="button" class="cat-pill" data-category-filter="${escapeHtml(key)}" aria-pressed="${category.value === key}" style="--c: ${entryColor(t)};"><span class="cat-icon">${entryIcon(t)}</span>${escapeHtml(t.category)}</button>`).join('');
 
-        const currentVal = tagSelect.value || 'ALL';
-        const sortedTags = Object.keys(tagCounts).sort();
-
-        let selectHtml = '<option value="ALL">All Tags</option>';
-        sortedTags.forEach(tg => {
-          selectHtml += `<option value="${escapeHtml(tg)}">#${escapeHtml(tg)} (${tagCounts[tg]})</option>`;
-        });
-        if (untaggedCount > 0) {
-          selectHtml += `<option value="__untagged__">Untagged (${untaggedCount})</option>`;
-        }
-        tagSelect.innerHTML = selectHtml;
-
-        if (sortedTags.includes(currentVal) || currentVal === '__untagged__' || currentVal === 'ALL') {
-          tagSelect.value = currentVal;
-        } else {
-          tagSelect.value = 'ALL';
-        }
-
-        // Render Tag Pills
-        if (pillsContainer) {
-          if (sortedTags.length === 0 && untaggedCount === 0) {
-            pillsContainer.style.display = 'none';
-            pillsContainer.innerHTML = '';
-          } else {
-            pillsContainer.style.display = 'flex';
-            let pillsHtml = `<button type="button" class="passbook-tag-pill ${tagSelect.value === 'ALL' ? 'active' : ''}" data-tag="ALL">All Tags</button>`;
-            sortedTags.forEach(tg => {
-              const isActive = tagSelect.value === tg ? 'active' : '';
-              pillsHtml += `<button type="button" class="passbook-tag-pill ${isActive}" data-tag="${escapeHtml(tg)}">#${escapeHtml(tg)} <span style="opacity: 0.75; font-size: 10px;">(${tagCounts[tg]})</span></button>`;
-            });
-            if (untaggedCount > 0) {
-              const isActive = tagSelect.value === '__untagged__' ? 'active' : '';
-              pillsHtml += `<button type="button" class="passbook-tag-pill ${isActive}" data-tag="__untagged__">Untagged (${untaggedCount})</button>`;
-            }
-            pillsContainer.innerHTML = pillsHtml;
-
-            pillsContainer.querySelectorAll('.passbook-tag-pill').forEach(btn => {
-              btn.addEventListener('click', () => {
-                const tg = btn.dataset.tag;
-                setPassbookTagFilter(tg);
-              });
-            });
-          }
-        }
+        const tags = tagCounts();
+        const untagged = transactions.filter(t => !(t.tags && t.tags.length)).length;
+        if (tag.value !== 'ALL' && tag.value !== '__untagged__' && !tags.some(x => x.key === tag.value.toLowerCase())) tag.value = 'ALL';
+        const chip = (value, label, count) => `<button type="button" class="tag-chip" data-tag="${escapeHtml(value)}" aria-pressed="${tag.value.toLowerCase() === value.toLowerCase()}">${label}${count ? ` <small>${count}</small>` : ''}</button>`;
+        document.getElementById('passbookTagLine').hidden = !tags.length;
+        document.getElementById('passbookTagPills').innerHTML = chip('ALL', 'All')
+          + tags.map(x => chip(x.key, '#' + escapeHtml(x.name), x.count)).join('')
+          + (untagged ? chip('__untagged__', 'No tag', untagged) : '');
       }
 
-      function syncTagPillsState(activeTag) {
-        const pillsContainer = document.getElementById('passbookTagPills');
-        if (!pillsContainer) return;
-        pillsContainer.querySelectorAll('.passbook-tag-pill').forEach(btn => {
-          if (btn.dataset.tag === activeTag) {
-            btn.classList.add('active');
-          } else {
-            btn.classList.remove('active');
-          }
-        });
-      }
-
-      function setPassbookTagFilter(tag) {
-        const tagSelect = document.getElementById('tagFilter');
-        if (tagSelect) {
-          tagSelect.value = tag;
-          syncTagPillsState(tag);
-        }
-        // If not currently on passbook, navigate to passbook
-        const passbookSection = document.getElementById('secPassbook');
-        if (passbookSection && passbookSection.style.display === 'none') {
-          const navBtn = document.querySelector('.nav-btn[data-target="secPassbook"]');
-          if (navBtn) navBtn.click();
-        }
+      function setPassbookFilter(kind, value) {
+        document.getElementById(kind === 'tag' ? 'tagFilter' : 'categoryFilter').value = value;
+        updatePassbookTagFilterOptions();
         renderPassbook();
+      }
+
+      const setPassbookTagFilter = tag => setPassbookFilter('tag', tag.toLowerCase() === 'all' || tag === '__untagged__' ? tag : tag.toLowerCase());
+
+      // --- Pickers in the entry forms ---
+      const CATEGORY_BREAKS = { Entertainment: 'Entertain&shy;ment', Subscriptions: 'Subscrip&shy;tions' };
+
+      function categoryTiles(type, selected, extra = '') {
+        const names = Object.keys(type === 'income' ? INCOME_SOURCES : CATEGORIES);
+        if (extra && !names.includes(extra)) names.push(extra);
+        return `<div class="cat-tiles">${names.map(name => {
+          const t = { type, category: name };
+          return `<button type="button" class="category-chip cat-tile${name === selected ? ' selected' : ''}" data-${type === 'income' ? 'source' : 'category'}="${escapeHtml(name)}" role="radio" aria-checked="${name === selected}" aria-label="${escapeHtml(name)}" style="--c: ${entryColor(t)};"><span class="cat-icon">${entryIcon(t)}</span><span class="category-chip-label">${CATEGORY_BREAKS[name] || escapeHtml(name)}</span></button>`;
+        }).join('')}</div>`;
+      }
+
+      // Tags already in use, one tap to put on or take off. The text box keeps the real list.
+      function renderTagPicks() {
+        const types = { spendTags: 'spend', incomeTags: 'income', editTxTags: '' };
+        document.querySelectorAll('.tag-picks').forEach(box => {
+          const known = tagCounts(types[box.dataset.tagsFor]);
+          const chosen = parseTags(document.getElementById(box.dataset.tagsFor).value);
+          const isOn = name => chosen.some(tag => tag.toLowerCase() === name.toLowerCase());
+          const names = known.slice(0, 6).map(tag => tag.name);
+          chosen.forEach(tag => { if (!names.some(name => name.toLowerCase() === tag.toLowerCase())) names.push(tag); });
+          box.innerHTML = names.map(name => `<button type="button" class="tag-chip" data-pick-tag="${escapeHtml(name)}" aria-pressed="${isOn(name)}">#${escapeHtml(name)}</button>`).join('');
+        });
+      }
+
+      function setupTagPicks() {
+        document.querySelectorAll('.tag-picks').forEach(box => {
+          const input = document.getElementById(box.dataset.tagsFor);
+          box.addEventListener('click', e => {
+            const chip = e.target.closest('[data-pick-tag]');
+            if (!chip) return;
+            const tag = chip.dataset.pickTag;
+            const chosen = parseTags(input.value);
+            const without = chosen.filter(t => t.toLowerCase() !== tag.toLowerCase());
+            input.value = (without.length < chosen.length ? without : [...chosen, tag]).map(t => '#' + t).join(' ');
+            chip.setAttribute('aria-pressed', String(without.length === chosen.length));
+          });
+          // Only the marks change here: a new chip would push the Save button away under the finger
+          input.addEventListener('change', () => {
+            const chosen = parseTags(input.value).map(t => t.toLowerCase());
+            box.querySelectorAll('[data-pick-tag]').forEach(chip => chip.setAttribute('aria-pressed', String(chosen.includes(chip.dataset.pickTag.toLowerCase()))));
+          });
+          if (input.form) input.form.addEventListener('reset', () => setTimeout(renderTagPicks));
+        });
+        renderTagPicks();
       }
 
       // --- Passbook History Table & Row Editing ---
@@ -13408,7 +14442,7 @@
         const selectedTag = document.getElementById('tagFilter').value || 'ALL';
         const matches = t => {
           // Category filter
-          if (selectedCat !== 'ALL' && t.category !== selectedCat) {
+          if (selectedCat !== 'ALL' && `${t.type === 'income' ? 'income' : 'spend'}:${t.category}` !== selectedCat) {
             return false;
           }
   
@@ -13434,8 +14468,8 @@
         };
         const names = [];
         if (searchTerm) names.push(`"${searchTerm}"`);
-        if (selectedCat !== 'ALL') names.push(selectedCat);
-        if (selectedTag !== 'ALL') names.push(selectedTag === '__untagged__' ? 'Untagged' : '#' + selectedTag);
+        if (selectedCat !== 'ALL') names.push(selectedCat.slice(selectedCat.indexOf(':') + 1));
+        if (selectedTag !== 'ALL') names.push(selectedTag === '__untagged__' ? 'No tag' : '#' + selectedTag);
         return { matches, names };
       }
 
@@ -13452,7 +14486,9 @@
           document.getElementById('passbookFilterText').textContent = 'Totals show only ' + names.join(', ');
         }
 
-        if (filtered.length === 0) {
+        // Goals have no category or tag, so they only show when nothing is filtered
+        const savedDays = isFiltered ? {} : savedByDay();
+        if (filtered.length === 0 && !Object.keys(savedDays).length) {
           tbody.innerHTML = `<div class="empty-ledger-state">${isFiltered ? 'No matching entries' : 'No entries yet'}</div>`;
           return;
         }
@@ -13464,31 +14500,41 @@
           if (!(key in endBalances)) endBalances[key] = t.runningBalance;
         });
 
+        const balanceAfter = key => endBalances[key] ?? (allWithBalance.find(t => localDateStr(new Date(t.timestamp)) < key) || { runningBalance: 0 }).runningBalance;
+
+        const none = { total: 0, items: [] };
         const days = [];
         filtered.forEach(t => {
           const key = localDateStr(new Date(t.timestamp));
           let day = days[days.length - 1];
           if (!day || day.key !== key) {
-            day = { key, income: 0, spend: 0, items: [] };
+            day = { key, income: 0, spend: 0, items: [], saved: savedDays[key] || none };
             days.push(day);
           }
           day[t.type === 'income' ? 'income' : 'spend'] += t.amount;
           day.items.push(t);
         });
 
+        Object.keys(savedDays).forEach(key => {
+          if (!days.some(day => day.key === key)) days.push({ key, income: 0, spend: 0, items: [], saved: savedDays[key] });
+        });
+        days.sort((a, b) => b.key.localeCompare(a.key));
+
         tbody.innerHTML = days.map(day => `
           <section class="pb-day${day.key === selectedCashflowDay ? ' is-selected' : ''}" data-date="${day.key}">
             <div class="pb-day-head">
-              <div>
+              <div class="pb-day-line">
                 <h3 class="pb-day-title">${formatPassbookDay(day.key)}</h3>
-                <div class="pb-day-balance">Balance <span class="amount-mono">${formatLKRTidy(endBalances[day.key])}</span></div>
+                <div class="pb-day-balance">Balance <span class="amount-mono">${formatLKRTidy(balanceAfter(day.key))}</span></div>
               </div>
               <div class="pb-day-totals">
-                ${day.spend > 0 ? `<span class="num-debit">-${formatLKRTidy(day.spend)}</span>` : ''}
-                ${day.income > 0 ? `<span class="num-credit">+${formatLKRTidy(day.income)}</span>` : ''}
+                ${day.spend > 0 ? kindTag('spend', formatLKRTidy(day.spend)) : ''}
+                ${day.income > 0 ? kindTag('income', formatLKRTidy(day.income)) : ''}
+                ${day.saved.total > 0 ? kindTag('saved', formatLKRTidy(day.saved.total)) : ''}
               </div>
             </div>
             ${day.items.map(renderPassbookEntry).join('')}
+            ${day.saved.items.map(renderSavedEntry).join('')}
           </section>
         `).join('');
 
@@ -13516,22 +14562,37 @@
         return date.toLocaleDateString('en-GB', { weekday: 'short' }) + ', ' + short;
       }
 
+      // Money moved into or out of a saving goal. Tapping it opens that goal.
+      function renderSavedEntry({ goal, amount, at }) {
+        const time = new Date(at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+        return `
+          <div class="pb-entry is-saved" data-goal-money="${escapeHtml(goal.id)}">
+            <span class="icon-badge">${KINDS.saved.icon}</span>
+            <div>
+              <div class="pb-entry-name">${escapeHtml(goal.name)}</div>
+              <div class="pb-entry-note">${time} · Goal</div>
+            </div>
+            <div class="pb-entry-side">
+              ${kindTag('saved', '', amount > 0 ? 'Saved' : 'Took out')}
+              <span class="pb-entry-amt">${formatLKRTidy(Math.abs(amount))}</span>
+            </div>
+          </div>`;
+      }
+
       function renderPassbookEntry(t) {
         const isIncome = t.type === 'income';
-        const meta = isIncome
-          ? (INCOME_SOURCES[t.category] || { icon: ICONS.otherIncome })
-          : (CATEGORIES[t.category] || { icon: ICONS.other });
         const time = new Date(t.timestamp).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
         const tags = (t.tags || []).map(tg => `<span class="tx-tag-badge" data-tag="${escapeHtml(tg)}">#${escapeHtml(tg)}</span>`).join('');
         return `
           <div class="pb-entry${lastAddedTxId && t.id === lastAddedTxId ? ' tx-row-new-entry' : ''}" data-id="${escapeHtml(t.id)}">
-            <span class="icon-badge">${meta.icon}</span>
+            <span class="icon-badge" style="--c: ${entryColor(t)};">${entryIcon(t)}</span>
             <div>
               <div class="pb-entry-name">${escapeHtml(t.category)}${t.catchUp ? ' <span class="added-later-badge">Added later</span>' : ''}</div>
               <div class="pb-entry-note">${time}${t.note ? ' · ' + escapeHtml(t.note) : ''}</div>
               ${tags ? `<div class="desc-tags">${tags}</div>` : ''}
             </div>
             <div class="pb-entry-side">
+              ${kindTag(isIncome ? 'income' : 'spend')}
               <span class="pb-entry-amt ${isIncome ? 'num-credit' : 'num-debit'}">${isIncome ? '+' : '-'}${formatLKRTidy(t.amount)}</span>
               <div class="pb-entry-actions">
                 <button type="button" data-action="edit" aria-label="Edit ${escapeHtml(t.category)}">${ICONS.edit}</button>
@@ -13539,6 +14600,35 @@
               </div>
             </div>
           </div>`;
+      }
+
+      // --- Spent, got, saved: said the same way everywhere ---
+      const arrow = path => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
+      const KINDS = {
+        spend: { word: 'Spent', icon: arrow('<path d="M7 17L17 7M9 7h8v8"/>') },
+        income: { word: 'Got', icon: arrow('<path d="M17 7L7 17M15 17H7V9"/>') },
+        saved: { word: 'Saved', icon: arrow('<path d="M12 3v10M8 9l4 4 4-4M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/>') }
+      };
+      const kindTag = (kind, amount = '', word = KINDS[kind].word) => `<span class="kind kind-${kind}">${KINDS[kind].icon}${word}${amount ? ` <b>${amount}</b>` : ''}</span>`;
+
+      const entryIcon = t => (t.type === 'income' ? (INCOME_SOURCES[t.category] || INCOME_SOURCES.Other) : (CATEGORIES[t.category] || CATEGORIES.Other)).icon;
+      const entryColor = t => (t.type === 'income' ? 'var(--accent-income)' : categoryColor(t.category));
+
+      // Money put into saving goals, by day. It stays inside the goal, so the balance does not change.
+      function savedByDay() {
+        const days = {};
+        goals.forEach(goal => {
+          if (goal.kind !== 'save') return;
+          const born = Number(String(goal.id).split('_')[1]);
+          goal.entries.forEach((e, i) => {
+            if (i === 0 && Math.abs(e.at - born) < 1000) return; // what was already there when the goal was made
+            const key = localDateStr(new Date(e.at));
+            if (!days[key]) days[key] = { total: 0, items: [] };
+            days[key].total += e.amount;
+            days[key].items.push({ goal, amount: e.amount, at: e.at });
+          });
+        });
+        return days;
       }
 
       // --- Recent Activity on Home Tab ---
@@ -13550,7 +14640,7 @@
         if (recent.length === 0) {
           container.innerHTML = `
             <div style="font-size: 12.5px; color: var(--text-muted); font-style: italic; padding: 12px 4px; text-align: center;">
-              No entries recorded yet. Use the deposit and spend forms above to start tracking.
+              Nothing yet
             </div>
           `;
           return;
@@ -13559,9 +14649,6 @@
         let html = '';
         recent.forEach(t => {
           const d = new Date(t.timestamp).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
-          const meta = t.type === 'income'
-            ? (INCOME_SOURCES[t.category] || { icon: ICONS.otherIncome })
-            : (CATEGORIES[t.category] || { icon: ICONS.other });
           const isIncome = t.type === 'income';
           const sign = isIncome ? '+' : '-';
           const amountClass = isIncome ? 'num-credit' : 'num-debit';
@@ -13570,14 +14657,15 @@
           html += `
             <div class="recent-tx-item" data-id="${t.id}" title="Click to edit entry">
               <div class="recent-tx-left">
-                <span class="icon-badge">${meta.icon}</span>
+                <span class="icon-badge" style="--c: ${entryColor(t)};">${entryIcon(t)}</span>
                 <div class="recent-tx-meta">
                   <span class="recent-tx-title">${escapeHtml(t.category)}</span>
                   <span class="recent-tx-sub">${d} ${t.note ? '• ' + escapeHtml(t.note) : ''}${tagsStr}</span>
                 </div>
               </div>
-              <div class="amount-mono ${amountClass}" style="font-weight: 600; font-size: 13.5px;">
-                ${sign} ${formatLKR(t.amount)}
+              <div class="recent-tx-side">
+                ${kindTag(t.type === 'income' ? 'income' : 'spend')}
+                <span class="amount-mono ${amountClass}" style="font-weight: 700; font-size: 14px;">${sign}${formatLKRTidy(t.amount)}</span>
               </div>
             </div>
           `;
@@ -13790,6 +14878,9 @@
           btn.setAttribute('aria-pressed', String(btn.dataset.calView === calendarView));
         });
 
+        const limitOn = makeDailyLimiter();
+        const savedDays = savedByDay();
+        let showsSaved = false;
         const allowanceDate = getAllowanceTargetDate();
         const allowanceKey = allowanceDate ? localDateStr(allowanceDate) : '';
         let totalIn = 0;
@@ -13803,7 +14894,9 @@
           const day = summaries[key];
           const isFuture = key > todayKey;
           const isAllowance = key === allowanceKey && key >= todayKey;
-          const rate = rateSpendingDay(day, dailySpendingLimit, key < todayKey);
+          const rate = rateSpendingDay(day, limitOn(date), key < todayKey);
+          const saved = savedDays[key] ? savedDays[key].total : 0;
+          if (saved > 0) showsSaved = true;
           if (day) {
             totalIn += day.income;
             totalOut += day.spend;
@@ -13814,7 +14907,7 @@
           const cls = ['calendar-day-btn'];
           if (key === todayKey) cls.push('is-today');
           if (isFuture) cls.push('is-future');
-          if (!day) cls.push('no-entries');
+          if (!day && !saved) cls.push('no-entries');
           if (rate.over) cls.push('is-over');
           if (isAllowance) cls.push('is-allowance');
           if (key === selectedCashflowDay) cls.push('is-selected');
@@ -13822,8 +14915,9 @@
           const label = [
             date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }),
             day && day.spend > 0 ? 'spent ' + formatLKRTidy(day.spend) : '',
-            day && day.income > 0 ? 'in ' + formatLKRTidy(day.income) : '',
-            !day && !isFuture ? 'no entries' : '',
+            day && day.income > 0 ? 'got ' + formatLKRTidy(day.income) : '',
+            saved > 0 ? 'saved ' + formatLKRTidy(saved) : '',
+            !day && !saved && !isFuture ? 'no entries' : '',
             rate.over ? 'over daily limit' : (rate.good ? 'within daily limit' : ''),
             isAllowance ? 'allowance day' : ''
           ].filter(Boolean).join(', ');
@@ -13831,7 +14925,7 @@
 
           html += `
             <button type="button" class="${cls.join(' ')}" data-date="${key}" aria-label="${escapeHtml(label)}" style="${isWeek ? `--fill:${rate.fill.toFixed(0)}%` : `--heat:${rate.heat}`}"${isFuture ? ' disabled' : ''}>
-              ${day && day.income > 0 ? '<i class="day-in"></i>' : ''}
+              ${day && day.income > 0 ? '<i class="day-in"></i>' : ''}${saved > 0 ? '<i class="day-saved"></i>' : ''}
               ${isWeek ? `<span class="day-mark">${mark}</span><span class="day-bar"></span><span class="day-name">${date.toLocaleDateString('en-GB', { weekday: 'short' })}</span>` : ''}
               <span class="day-num">${date.getDate()}</span>
               ${isWeek ? '' : `<span class="day-mark">${mark}</span>`}
@@ -13850,7 +14944,8 @@
         document.getElementById('calLegend').innerHTML = `
           <span>${SPARK_SVG}${goodDays === 1 ? '1 good day' : goodDays + ' good days'}</span>
           <span><i class="legend-over"></i>Over limit</span>
-          <span><i></i>Money in</span>
+          <span><i></i>Got</span>
+          ${showsSaved ? '<span><i class="legend-saved"></i>Saved</span>' : ''}
           ${showsAllowance ? `<span>${FLAG_SVG}Allowance</span>` : ''}`;
       }
       window.renderCashflowCalendar = renderCashflowCalendar;
@@ -13866,7 +14961,7 @@
           const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           target.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
         } else {
-          const hasEntries = transactions.some(t => localDateStr(new Date(t.timestamp)) === dateKey);
+          const hasEntries = !!savedByDay()[dateKey] || transactions.some(t => localDateStr(new Date(t.timestamp)) === dateKey);
           showToast(hasEntries ? 'Hidden by your filter' : 'Nothing logged that day');
         }
       }
@@ -13899,29 +14994,23 @@
       let currentEditingTx = null;
 
       function populateEditCategoryOptions(type, selectedCategory) {
+        const names = Object.keys(type === 'income' ? INCOME_SOURCES : CATEGORIES);
+        if (selectedCategory && !names.includes(selectedCategory)) names.push(selectedCategory); // keep a category from an older version
         const select = document.getElementById('editTxCategory');
-        const label = document.getElementById('editCategoryLabel');
-        select.innerHTML = '';
-
-        if (type === 'income') {
-          label.textContent = 'Income Source';
-          Object.keys(INCOME_SOURCES).forEach(src => {
-            const opt = document.createElement('option');
-            opt.value = src;
-            opt.textContent = src;
-            if (src === selectedCategory) opt.selected = true;
-            select.appendChild(opt);
+        document.getElementById('editCategoryLabel').textContent = type === 'income' ? 'Where from' : 'Category';
+        select.innerHTML = names.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join('');
+        select.value = selectedCategory;
+        const tiles = document.getElementById('editCategoryTiles');
+        tiles.innerHTML = categoryTiles(type, selectedCategory, selectedCategory);
+        tiles.onclick = e => {
+          const tile = e.target.closest('.cat-tile');
+          if (!tile) return;
+          select.value = tile.dataset.source || tile.dataset.category;
+          tiles.querySelectorAll('.cat-tile').forEach(other => {
+            other.classList.toggle('selected', other === tile);
+            other.setAttribute('aria-checked', String(other === tile));
           });
-        } else {
-          label.textContent = 'Category';
-          Object.keys(CATEGORIES).forEach(cat => {
-            const opt = document.createElement('option');
-            opt.value = cat;
-            opt.textContent = cat;
-            if (cat === selectedCategory) opt.selected = true;
-            select.appendChild(opt);
-          });
-        }
+        };
       }
 
       function openEditTransactionModal(id) {
@@ -13939,6 +15028,7 @@
           editTagsInput.value = (item.tags && item.tags.length > 0)
             ? item.tags.map(t => '#' + t).join(', ')
             : '';
+          renderTagPicks();
         }
 
         // Date input (YYYY-MM-DD) and Time input (HH:MM) from LOCAL parts
@@ -14412,17 +15502,39 @@
           menu.hidden = !open;
           btn.setAttribute('aria-expanded', String(open));
         };
-        btn.addEventListener('click', () => setOpen(menu.hidden));
+        btn.addEventListener('click', () => {
+          if (held) held = false;
+          else setOpen(menu.hidden);
+        });
         document.addEventListener('click', e => {
           if (!menu.hidden && !btn.contains(e.target) && !menu.contains(e.target)) setOpen(false);
         });
         document.addEventListener('keydown', e => {
           if (e.key === 'Escape') setOpen(false);
         });
+        // Holding + goes straight to the calculator
+        let holdTimer = null;
+        let held = false;
+        btn.addEventListener('pointerdown', () => {
+          held = false;
+          clearTimeout(holdTimer);
+          holdTimer = setTimeout(() => {
+            held = true;
+            setOpen(false);
+            window.openCalculator();
+          }, 450);
+        });
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach(name => btn.addEventListener(name, () => clearTimeout(holdTimer)));
+        btn.addEventListener('contextmenu', e => e.preventDefault());
+
         menu.addEventListener('click', e => {
           const choice = e.target.closest('[data-add]');
           if (!choice) return;
           setOpen(false);
+          if (choice.dataset.add === 'calc') {
+            window.openCalculator();
+            return;
+          }
           switchSection('home');
           const toggle = document.getElementById(choice.dataset.add === 'spend' ? 'btnToggleSpend' : 'btnToggleIncome');
           if (toggle.getAttribute('aria-expanded') !== 'true') toggle.click();
@@ -14684,6 +15796,9 @@
         const key = SCENES[themePreset] ? themePreset : 'dedun';
         const selectors = [':root', `:root[data-theme-preset="${key}"]`, `.scene-${key}`];
         if (dark) selectors.push(`:root[data-theme-preset="${key}"][data-theme="dark"]`, `[data-theme="dark"] .scene-${key}`);
+        const now = window.dedunDayPart();
+        const part = dark ? (now === 'evening' ? now : 'night') : (now === 'morning' ? now : 'day');
+        if (key === 'sky') selectors.push(`:root[data-theme-preset="sky"][data-daypart="${part}"]`, `[data-daypart="${part}"] .scene-sky`);
         const vars = {};
         [...document.styleSheets].forEach(sheet => {
           let rules = [];
@@ -14704,7 +15819,7 @@
           return i < 0 ? 8 : i + 1;
         };
         return {
-          key, get, accent,
+          key, part, get, accent,
           onAccent: r * 0.299 + g * 0.587 + b * 0.114 > 150 ? '#14121c' : '#ffffff',
           page: get('--bg-desk'),
           card: get('--bg-card'),
@@ -14743,7 +15858,7 @@
         const sky = gradientToSvg(style.get('--scene-sky') || style.get('--scene-ground'));
         // Stars stay clear of the name and the balance
         const clear = '<clipPath id="clear"><path clip-rule="evenodd" d="M0 0H360V260H0zM8 8h122v38H8zM8 82h206v62H8z"/></clipPath>';
-        const picture = (style.key === 'cosmic' ? scene.air() : '') + scene.art();
+        const picture = (style.key === 'cosmic' ? scene.air() : '') + scene.art(style.part);
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="780" viewBox="0 0 360 260">${clear}${sky}<g clip-path="url(#clear)">${fill(picture)}</g></svg>`;
         return new Promise((resolve, reject) => {
           const img = new Image();
@@ -14868,12 +15983,14 @@
         return h;
       }
 
-      function drawSpendingBars(ctx, style, x, y, w, data, limit) {
+      function drawSpendingBars(ctx, style, x, y, w, data, limitOn) {
         const pen = canvasPen(ctx, style);
         const h = 470;
         const byMonth = data.days.length > 45;
         const bars = byMonth ? data.months.slice(-12) : data.days;
-        const cap = byMonth ? 0 : limit;
+        const caps = bars.map(b => (byMonth ? 0 : limitOn(b.date)));
+        const cap = Math.max(...caps, 0);
+        const sameEveryDay = caps.every(c => c === cap);
         const top = Math.max(...bars.map(b => b.spent), cap, 1);
         const base = y + 400;
         const space = 250;
@@ -14888,7 +16005,7 @@
           const mid = x + 44 + step * i + step / 2;
           const barH = bar.spent ? Math.max(8, (bar.spent / top) * space) : 0;
           pen.box(mid - barW / 2, base - space, barW, space, Math.min(14, barW / 2), style.soft);
-          if (barH) pen.box(mid - barW / 2, base - barH, barW, barH, Math.min(14, barW / 2), cap && bar.spent > cap ? style.spend : style.accent);
+          if (barH) pen.box(mid - barW / 2, base - barH, barW, barH, Math.min(14, barW / 2), caps[i] && bar.spent > caps[i] ? style.spend : style.accent);
           if (i % every === 0) {
             const label = byMonth ? bar.date.toLocaleDateString('en-GB', { month: 'short' })
               : bars.length <= 7 ? bar.date.toLocaleDateString('en-GB', { weekday: 'short' }) : bar.date.getDate();
@@ -14899,7 +16016,7 @@
             pen.text(formatLKRWhole(bar.spent), edge, base - space - 14, { size: 24, weight: 700, align: 'center' });
           }
         });
-        if (cap) {
+        if (cap && sameEveryDay) {
           const lineY = base - (cap / top) * space;
           ctx.save();
           ctx.setLineDash([10, 10]);
@@ -14970,7 +16087,7 @@
           });
         y += 142 + 24;
         y += drawCategoryRing(ctx, style, M, y, inner, data) + 24;
-        y += drawSpendingBars(ctx, style, M, y, inner, data, dailySpendingLimit) + 24;
+        y += drawSpendingBars(ctx, style, M, y, inner, data, makeDailyLimiter()) + 24;
 
         groups.forEach(group => {
           const h = groupHeight(group);
@@ -15377,11 +16494,12 @@
         const lastCat = data.categories.length + 1;
 
         // Days and months
+        const limitOn = makeDailyLimiter();
         const dayRows = [[head('Day'), head('In', 'right'), head('Out', 'right')]];
         data.days.forEach((d, i) => dayRows.push(cells([
           [xlsxDate(d.date), { format: day, align: 'left' }],
           [d.income, { format: money, color: look.income }],
-          [d.spent, { format: money, color: dailySpendingLimit && d.spent > dailySpendingLimit ? look.spend : look.text }]
+          [d.spent, { format: money, color: dailySpendingLimit && d.spent > limitOn(d.date) ? look.spend : look.text }]
         ], i)));
         const monthName = d => d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
         const monthRows = [[head('Month'), head('In', 'right'), head('Out', 'right'), head('Left', 'right')]];
@@ -15416,7 +16534,7 @@
           const firstRow = data.days.length - recent.length + 2;
           charts.push({ ...base, title: recent.length < data.days.length ? 'Spent each day, last 31 days' : 'Spent each day', type: 'bar', dates: true, at: [0, 31, 7, 48], series: [{
             name: 'Out', color: look.accent,
-            colors: recent.map(d => (dailySpendingLimit && d.spent > dailySpendingLimit ? look.spend : look.accent)),
+            colors: recent.map(d => (dailySpendingLimit && d.spent > limitOn(d.date) ? look.spend : look.accent)),
             labels: recent.map(d => xlsxDate(d.date)), values: recent.map(d => d.spent),
             labelRef: `Days!$A$${firstRow}:$A$${data.days.length + 1}`, valueRef: `Days!$C$${firstRow}:$C$${data.days.length + 1}`
           }] });
@@ -15470,6 +16588,8 @@
           weeklyGoal,
           dailySpendingLimit,
           categoryBudgets,
+          limitPlan,
+          budgetRules,
           allowanceReminder,
           recurringTransactions,
           reminders,
@@ -15630,7 +16750,7 @@
           ctx.fillRect(0, 0, 1080, 964);
           const paper = { ...look, card: look.page };
           drawCategoryRing(ctx, paper, 0, 0, 1080, data);
-          drawSpendingBars(ctx, paper, 0, 494, 1080, data, dailySpendingLimit);
+          drawSpendingBars(ctx, paper, 0, 494, 1080, data, makeDailyLimiter());
           const graphsH = (inner * 964) / 1080;
           doc.addImage(graphs.toDataURL('image/jpeg', 0.92), 'JPEG', M, y, inner, graphsH);
 
@@ -15852,6 +16972,7 @@
         renderRecurringExpenses();
         renderReminders();
         renderGoals();
+        renderTagPicks();
         checkAllowanceReminder();
         populatePdfMonthOptions();
 
@@ -16078,7 +17199,12 @@
       window.runDedunDayRolloverTests = runDedunDayRolloverTests;
 
       // --- Safe Math Evaluator for Formula / Calculator Inputs ---
+      // Amounts can't be below zero
       function evaluateMathExpression(expr) {
+        return Math.max(0, computeExpression(expr));
+      }
+
+      function computeExpression(expr) {
         if (!expr) return 0;
         const str = String(expr).trim();
         if (!str) return 0;
@@ -16145,7 +17271,7 @@
             j += 2;
           }
 
-          return isNaN(result) ? 0 : Math.max(0, Math.round(result * 100) / 100);
+          return isNaN(result) ? 0 : Math.round(result * 100) / 100;
         } catch (err) {
           return 0;
         }
@@ -16180,7 +17306,7 @@
 
         const labelElem = document.getElementById('calcNumpadTargetLabel');
         if (labelElem) {
-          let resolvedLabel = targetLabel;
+          let resolvedLabel = targetInput.dataset.padLabel || (targetLabel && !/^[\d.,]+$/.test(targetLabel) ? targetLabel : '');
           if (!resolvedLabel) {
             if (targetInput.id === 'incomeAmount') resolvedLabel = 'Add Money';
             else if (targetInput.id === 'spendAmount') resolvedLabel = 'Spend Money';
@@ -16851,6 +17977,8 @@
         });
 
         // Category Chips & Collapsible Tags Logic for Log Spend and Add Money
+        document.getElementById('incomeSourceChipsContainer').innerHTML = categoryTiles('income', 'Weekly allowance');
+        document.getElementById('spendCategoryChipsContainer').innerHTML = categoryTiles('spend', 'Food');
         const incomeSourceSelect = document.getElementById('incomeSource');
         const incomeChips = document.querySelectorAll('#incomeSourceChipsContainer .category-chip[data-source]');
         const btnToggleIncomeTags = document.getElementById('btnToggleIncomeTags');
@@ -16859,8 +17987,6 @@
 
         const spendCategorySelect = document.getElementById('spendCategory');
         const spendChips = document.querySelectorAll('#spendCategoryChipsContainer .category-chip[data-category]');
-        const btnSpendCategoryMore = document.getElementById('btnSpendCategoryMore');
-        const spendCategoryMoreRow = document.getElementById('spendCategoryMoreRow');
         const btnToggleSpendTags = document.getElementById('btnToggleSpendTags');
         const spendTagsGroup = document.getElementById('spendTagsGroup');
         const spendTagsInput = document.getElementById('spendTags');
@@ -16884,23 +18010,11 @@
             spendCategorySelect.value = category;
             spendCategorySelect.dispatchEvent(new Event('change'));
           }
-          let isMoreCategory = false;
           spendChips.forEach(chip => {
             const isMatch = (chip.dataset.category === category);
             chip.classList.toggle('selected', isMatch);
             chip.setAttribute('aria-checked', isMatch ? 'true' : 'false');
-            if (isMatch && chip.closest('#spendCategoryMoreRow')) {
-              isMoreCategory = true;
-            }
           });
-          // If a category in the "More" row was selected, ensure the More row is expanded
-          if (isMoreCategory && spendCategoryMoreRow && spendCategoryMoreRow.style.display === 'none') {
-            spendCategoryMoreRow.style.display = 'flex';
-            if (btnSpendCategoryMore) {
-              btnSpendCategoryMore.setAttribute('aria-expanded', 'true');
-              btnSpendCategoryMore.classList.add('selected');
-            }
-          }
         }
 
         // Attach click handlers to income source chips
@@ -16921,35 +18035,17 @@
           });
         });
 
-        // Toggle spend categories "More" chip row
-        if (btnSpendCategoryMore && spendCategoryMoreRow) {
-          btnSpendCategoryMore.addEventListener('click', (e) => {
-            e.preventDefault();
-            const isOpen = spendCategoryMoreRow.style.display !== 'none';
-            if (isOpen) {
-              spendCategoryMoreRow.style.display = 'none';
-              btnSpendCategoryMore.setAttribute('aria-expanded', 'false');
-              const hasSelectedInMore = !!spendCategoryMoreRow.querySelector('.category-chip.selected');
-              btnSpendCategoryMore.classList.toggle('selected', hasSelectedInMore);
-            } else {
-              spendCategoryMoreRow.style.display = 'flex';
-              btnSpendCategoryMore.setAttribute('aria-expanded', 'true');
-              btnSpendCategoryMore.classList.add('selected');
-            }
-          });
-        }
-
         // Collapsible Custom Tags Toggles
         function toggleTagsGroup(btn, group, input) {
           if (!btn || !group) return;
           const isCurrentlyOpen = group.style.display !== 'none';
           if (isCurrentlyOpen) {
             group.style.display = 'none';
-            btn.textContent = '+ Add tags';
+            btn.textContent = '+ New tag';
             btn.setAttribute('aria-expanded', 'false');
           } else {
             group.style.display = 'block';
-            btn.textContent = '− Hide tags';
+            btn.textContent = 'Done';
             btn.setAttribute('aria-expanded', 'true');
             if (input) {
               setTimeout(() => { input.focus(); }, 50);
@@ -17051,21 +18147,10 @@
 
           // 4. Evaluate Category Budget Overrun
           let budgetAlert = null;
-          if (txType === 'spend' && typeof categoryBudgets !== 'undefined') {
-            const limit = categoryBudgets[parsedCategory];
-            if (limit && limit > 0) {
-              const now = new Date();
-              const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
-              let monthSpent = 0;
-              transactions.forEach(t => {
-                if (t.type === 'spend' && t.category === parsedCategory && t.timestamp >= startOfMonth) {
-                  monthSpent += t.amount;
-                }
-              });
-              if (monthSpent > limit) {
-                const over = monthSpent - limit;
-                budgetAlert = { exceeded: true, over: over, limit: limit, monthSpent: monthSpent };
-              }
+          if (txType === 'spend') {
+            const status = budgetStatus(parsedCategory);
+            if (status && status.over) {
+              budgetAlert = { exceeded: true, over: -status.left, limit: status.limit, monthSpent: status.spent, period: status.period };
             }
           }
 
@@ -17073,11 +18158,11 @@
           if (options.silent !== true && typeof showToast === 'function') {
             try {
               if (budgetAlert && budgetAlert.exceeded) {
-                showToast(`Monthly budget exceeded for ${parsedCategory}! (Over by ${formatLKR(budgetAlert.over)})`);
+                showToast(`Spent ${formatLKRTidy(newTx.amount)}. ${parsedCategory} is ${formatLKRTidy(budgetAlert.over)} past ${budgetAlert.period}'s budget`);
               } else if (txType === 'income') {
-                showToast(`Added ${formatLKR(newTx.amount)} (${parsedCategory})`);
+                showToast(`Got ${formatLKRTidy(newTx.amount)}, ${parsedCategory}`);
               } else {
-                showToast(`Logged spend of ${formatLKR(newTx.amount)} (${parsedCategory})`);
+                showToast(`Spent ${formatLKRTidy(newTx.amount)}, ${parsedCategory}`);
               }
             } catch (e) {
               // ignore
@@ -17133,7 +18218,7 @@
           setIncomeSourceChip('Weekly allowance');
           if (incomeTagsGroup && btnToggleIncomeTags) {
             incomeTagsGroup.style.display = 'none';
-            btnToggleIncomeTags.textContent = '+ Add tags';
+            btnToggleIncomeTags.textContent = '+ New tag';
             btnToggleIncomeTags.setAttribute('aria-expanded', 'false');
           }
           if (tagsInput) tagsInput.value = '';
@@ -17178,14 +18263,9 @@
           spendForm.reset();
           resetSpendWhenRow();
           setSpendCategoryChip('Food');
-          if (spendCategoryMoreRow && btnSpendCategoryMore) {
-            spendCategoryMoreRow.style.display = 'none';
-            btnSpendCategoryMore.setAttribute('aria-expanded', 'false');
-            btnSpendCategoryMore.classList.remove('selected');
-          }
           if (spendTagsGroup && btnToggleSpendTags) {
             spendTagsGroup.style.display = 'none';
-            btnToggleSpendTags.textContent = '+ Add tags';
+            btnToggleSpendTags.textContent = '+ New tag';
             btnToggleSpendTags.setAttribute('aria-expanded', 'false');
           }
           if (tagsInput) tagsInput.value = '';
@@ -17287,20 +18367,26 @@
       // --- Passbook Filtering with Debounce ---
       function setupPassbookFilters() {
         const searchInput = document.getElementById('searchFilter');
-        const categorySelect = document.getElementById('categoryFilter');
-        const tagSelect = document.getElementById('tagFilter');
 
+        document.getElementById('passbookCategoryPills').addEventListener('click', e => {
+          const pill = e.target.closest('[data-category-filter]');
+          if (pill) setPassbookFilter('category', pill.dataset.categoryFilter);
+        });
+        document.getElementById('passbookTagPills').addEventListener('click', e => {
+          const chip = e.target.closest('[data-tag]');
+          if (chip) setPassbookTagFilter(chip.dataset.tag);
+        });
         document.getElementById('passbookBody').addEventListener('click', e => {
           const tag = e.target.closest('.tx-tag-badge');
           const entry = e.target.closest('.pb-entry');
           if (tag) setPassbookTagFilter(tag.dataset.tag);
           else if (e.target.closest('[data-action="delete"]')) deleteTransaction(entry.dataset.id);
-          else if (entry) openEditTransactionModal(entry.dataset.id);
+          else if (entry && entry.dataset.id) openEditTransactionModal(entry.dataset.id);
         });
 
         document.getElementById('btnClearPassbookFilters').addEventListener('click', () => {
           searchInput.value = '';
-          categorySelect.value = 'ALL';
+          document.getElementById('categoryFilter').value = 'ALL';
           setPassbookTagFilter('ALL');
         });
 
@@ -17314,15 +18400,6 @@
 
         if (searchInput) {
           searchInput.addEventListener('input', () => debouncedRenderPassbook(280));
-        }
-        if (categorySelect) {
-          categorySelect.addEventListener('change', () => debouncedRenderPassbook(250));
-        }
-        if (tagSelect) {
-          tagSelect.addEventListener('change', () => {
-            syncTagPillsState(tagSelect.value);
-            debouncedRenderPassbook(250);
-          });
         }
       }
 
@@ -17413,6 +18490,8 @@
       function saveGoals() {
         localStorage.setItem(STORAGE_KEYS.GOALS, JSON.stringify(goals));
         renderGoals();
+        runOrDefer('passbook', () => renderCashflowCalendar());
+        runOrDefer('passbook', () => renderPassbook());
       }
 
       function parseDateKey(key) {
@@ -17974,60 +19053,135 @@
         });
       }
 
-      // --- Category Budget Modal Save & Auto-Save ---
+      // --- Category budget editor ---
+      const WEEKS_IN_MONTH = 52 / 12;
+
       function setupCategoryBudgetModal() {
-        const modal = document.getElementById('categoryBudgetModal');
-        const btnClose = document.getElementById('btnCloseCatBudgetModal');
-        const btnSave = document.getElementById('btnSaveCatBudget');
-        const input = document.getElementById('inputCatBudget');
-        const error = document.getElementById('catBudgetError');
+        const $ = id => document.getElementById(id);
+        const modal = $('categoryBudgetModal');
+        const input = $('inputCatBudget');
+        const slider = $('catBudgetSlider');
+        const period = () => $('budgetPeriod').querySelector('[aria-pressed="true"]').dataset.value;
 
-        btnClose.addEventListener('click', () => modal.classList.remove('open'));
-        modal.addEventListener('click', (e) => {
-          if (e.target === modal) modal.classList.remove('open');
+        // What the last 8 weeks were like, for a week or a month
+        function usual() {
+          const now = Date.now();
+          let oldest = now;
+          let total = 0;
+          transactions.forEach(t => {
+            oldest = Math.min(oldest, t.timestamp);
+            if (t.type === 'spend' && t.category === editingBudgetCategory && t.timestamp > now - 56 * 86400000) total += t.amount;
+          });
+          const weeks = Math.min(8, Math.max(1, (now - oldest) / (7 * 86400000)));
+          return Math.round((total / weeks) * (period() === 'week' ? 1 : WEEKS_IN_MONTH) / 50) * 50;
+        }
+
+        function refresh() {
+          const week = period() === 'week';
+          const typical = usual();
+          const value = parseFloat(input.value) || 0;
+          slider.max = Math.max(week ? 2000 : 5000, Math.ceil(Math.max(typical, value) * 2 / 500) * 500);
+          slider.value = value;
+          $('catBudgetSubtitle').textContent = typical > 0 ? `You spend about ${formatLKRWhole(typical)} a ${week ? 'week' : 'month'}` : 'Nothing spent on this yet';
+          $('budgetCarryHint').textContent = `Added to the next ${week ? 'week' : 'month'}`;
+          $('catBudgetError').classList.remove('visible');
+        }
+
+        document.addEventListener('click', e => {
+          const btn = e.target.closest('.btn-edit-budget');
+          if (!btn) return;
+          const name = btn.dataset.cat;
+          const rule = budgetRules[name] || {};
+          editingBudgetCategory = name;
+          $('catBudgetTitle').innerHTML = `<span class="cat-icon" style="--c: ${categoryColor(name)};">${CATEGORIES[name].icon}</span>${escapeHtml(name)}`;
+          $('budgetPeriod').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.value === (rule.period || 'month'))));
+          input.value = (rule.period === 'week' ? rule.amount : categoryBudgets[name]) || '';
+          $('budgetCarry').checked = rule.carry === true;
+          $('btnClearCatBudget').hidden = !(categoryBudgets[name] > 0);
+          refresh();
+          modal.classList.add('open');
         });
 
-        // Auto-save debounced input for Category Budget modal
-        let catBudgetDebounceTimer = null;
-        input.addEventListener('input', () => {
-          clearTimeout(catBudgetDebounceTimer);
-          if (!editingBudgetCategory) return;
-          const val = parseFloat(input.value);
-          if (!isNaN(val) && val >= 0) {
-            error.classList.remove('visible');
-            catBudgetDebounceTimer = setTimeout(() => {
-              if (val === 0 || input.value.trim() === '') {
-                delete categoryBudgets[editingBudgetCategory];
-                showToast(`Cleared budget limit for ${editingBudgetCategory}`);
-              } else {
-                categoryBudgets[editingBudgetCategory] = parseFloat(val.toFixed(2));
-                showToast(`Budget for ${editingBudgetCategory} auto-saved: ${formatLKR(val)}`);
-              }
-              saveCategoryBudgets();
-              renderCategoryBudgets();
-            }, 650);
-          }
+        input.addEventListener('input', refresh);
+        slider.addEventListener('input', () => {
+          input.value = slider.value;
+          $('catBudgetError').classList.remove('visible');
         });
+        // Same budget, said for the other length of time
+        $('budgetPeriod').addEventListener('click', e => {
+          const btn = e.target.closest('button');
+          if (!btn) return;
+          const value = parseFloat(input.value) || 0;
+          if (value && btn.dataset.value !== lastPeriod) {
+            input.value = Math.round((btn.dataset.value === 'week' ? value / WEEKS_IN_MONTH : value * WEEKS_IN_MONTH) / 50) * 50 || value;
+          }
+          $('budgetPeriod').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+          refresh();
+        });
+        let lastPeriod = '';
+        $('budgetPeriod').addEventListener('click', () => { lastPeriod = period(); }, true);
 
-        btnSave.addEventListener('click', () => {
-          if (!editingBudgetCategory) return;
-          const val = parseFloat(input.value);
-          if (isNaN(val) || val < 0) {
-            error.classList.add('visible');
-            return;
-          }
-          error.classList.remove('visible');
-          if (val === 0 || input.value.trim() === '') {
-            delete categoryBudgets[editingBudgetCategory];
-            showToast(`Cleared budget limit for ${editingBudgetCategory}`);
-          } else {
-            categoryBudgets[editingBudgetCategory] = parseFloat(val.toFixed(2));
-            showToast(`Budget for ${editingBudgetCategory} set to ${formatLKR(categoryBudgets[editingBudgetCategory])}`);
-          }
+        const done = message => {
           saveCategoryBudgets();
           renderCategoryBudgets();
+          updateHomeBudgetAlerts();
           modal.classList.remove('open');
+          showToast(message);
+        };
+        $('btnSaveCatBudget').addEventListener('click', () => {
+          const value = Math.round(evaluateMathExpression(input.value) * 100) / 100;
+          if (!(value > 0)) {
+            $('catBudgetError').classList.add('visible');
+            return;
+          }
+          const week = period() === 'week';
+          // The old monthly key always holds a monthly amount, so older versions still read it right
+          categoryBudgets[editingBudgetCategory] = week ? Math.round(value * WEEKS_IN_MONTH) : value;
+          budgetRules[editingBudgetCategory] = { period: week ? 'week' : 'month', amount: week ? value : 0, carry: $('budgetCarry').checked };
+          done(`${editingBudgetCategory}: ${formatLKRTidy(value)} ${week ? 'a week' : 'a month'}`);
         });
+        $('btnClearCatBudget').addEventListener('click', () => {
+          delete categoryBudgets[editingBudgetCategory];
+          delete budgetRules[editingBudgetCategory];
+          done(`No budget for ${editingBudgetCategory}`);
+        });
+      }
+
+      // The weekend and carry-over switches follow what is saved
+      function syncLimitFields() {
+        const split = limitPlan.weekend > 0;
+        document.getElementById('switchWeekend').checked = split;
+        document.getElementById('switchCarry').checked = limitPlan.carry;
+        document.getElementById('weekendLimitRow').hidden = !split;
+        document.getElementById('dailyLimitName').textContent = split ? 'Monday to Friday' : 'Every day';
+        if (split) document.getElementById('inputWeekendLimit').value = limitPlan.weekend;
+        document.getElementById('inputDailyLimitTools').value = dailySpendingLimit;
+        document.getElementById('inputWeeklyGoalTools').value = weeklyGoal;
+      }
+
+      function setupLimitPlan() {
+        const changed = () => {
+          saveLimitPlan();
+          updateHeroOverview();
+          renderLimitWeek();
+        };
+        document.getElementById('switchWeekend').addEventListener('change', e => {
+          limitPlan.weekend = e.target.checked ? Math.max(100, Math.round((dailySpendingLimit * 1.5) / 100) * 100) : 0;
+          changed();
+          syncLimitFields();
+        });
+        document.getElementById('switchCarry').addEventListener('change', e => {
+          limitPlan.carry = e.target.checked;
+          limitPlan.since = e.target.checked ? localDateStr() : '';
+          changed();
+        });
+        document.getElementById('inputWeekendLimit').addEventListener('input', e => {
+          const value = parseFloat(e.target.value);
+          if (!(value > 0)) return;
+          limitPlan.weekend = value;
+          changed();
+        });
+        syncLimitFields();
       }
 
       // --- Auto-Save for Daily Spending Limit & Weekly Goal in Tools ---
@@ -18052,6 +19206,7 @@
           dailySpendingLimit = parseFloat(val.toFixed(2));
           saveDailySpendingLimit();
           updateHeroOverview();
+          renderLimitWeek();
           if (dailyInput) dailyInput.value = dailySpendingLimit;
           flashSavedTag(dailySavedTag);
           if (showToastMsg) {
@@ -18768,7 +19923,9 @@
               if (typeof data.planDays === 'number') planDays = data.planDays;
               if (data.categoryBudgets && typeof data.categoryBudgets === 'object') {
                 categoryBudgets = data.categoryBudgets;
+                budgetRules = readBudgetRules(data.budgetRules);
               }
+              if (typeof data.dailySpendingLimit === 'number') limitPlan = readLimitPlan(data.limitPlan);
               if (data.allowanceReminder && typeof data.allowanceReminder === 'object') {
                 allowanceReminder = data.allowanceReminder;
               }
@@ -18789,6 +19946,8 @@
               savePlanSettings();
               saveRecurringTransactions();
               saveCategoryBudgets();
+              saveLimitPlan();
+              syncLimitFields();
               saveAllowanceReminder();
 
               refreshAllViews();
@@ -18820,149 +19979,215 @@
         });
       }
 
-      // --- Built-in Ledger Calculator ---
+      // --- Calculator sheet ---
       function setupCalculator() {
-        const panel = document.getElementById('calculatorPanel');
-        const btnToggle = document.getElementById('btnHeaderCalc') || document.getElementById('btnToggleCalc');
-        const btnClose = document.getElementById('btnCloseCalc');
-        const displayElem = document.getElementById('calcDisplay');
-        const historyElem = document.getElementById('calcHistory');
-        const btnUse = document.getElementById('btnUseCalcAmount');
+        const $ = id => document.getElementById(id);
+        const panel = $('calculatorPanel');
+        const display = $('calcDisplay');
+        const tape = []; // finished sums since the app was opened, newest last
+        let expr = '';
+        let finished = false; // a result is showing, so the next digit starts a new sum
+        let mode = 'sum';
+        let people = 2;
 
-        if (!panel) return;
+        const pretty = text => text.replace(/\d+(\.\d*)?/g, n => {
+          const [whole, cents] = n.split('.');
+          return whole.replace(/\B(?=(\d{3})+$)/g, ',') + (cents === undefined ? '' : '.' + cents);
+        }).replace(/\*/g, ' × ').replace(/\//g, ' ÷ ').replace(/\+/g, ' + ').replace(/-/g, ' − ').trim().replace(/^− /, '−');
+        const result = () => computeExpression(expr);
+        const share = () => Math.ceil((result() / people) * 100 - 1e-6) / 100;
+        const amount = () => (mode === 'split' ? share() : result());
 
-        if (btnToggle) {
-          btnToggle.onclick = function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            panel.classList.toggle('open');
-          };
+        function draw() {
+          const isSum = /\d[+\-*/]/.test(expr);
+          const shown = expr === '' ? '0' : isSum || finished ? pretty(String(result())) : pretty(expr);
+          display.textContent = shown;
+          display.classList.toggle('is-long', shown.length > 10);
+          display.classList.toggle('is-longer', shown.length > 14);
+          $('calcHistory').textContent = isSum ? pretty(expr) : '';
+          $('calcTape').hidden = mode !== 'sum';
+          $('calcTape').innerHTML = tape.slice(-3).map((line, i, all) => `<button type="button" data-tape="${tape.length - all.length + i}">${escapeHtml(pretty(line.expr))} = <b>${escapeHtml(pretty(String(line.value)))}</b></button>`).join('');
+          $('calcSplit').hidden = mode !== 'split';
+          $('calcPeople').textContent = people;
+          $('calcShare').textContent = formatLKRTidy(share());
+          panel.querySelector('[data-split="-1"]').disabled = people <= 2;
+          $('calcBuy').hidden = mode !== 'buy';
+          if (mode === 'buy') drawBuy(result());
+          panel.querySelectorAll('.calc-use-btn').forEach(btn => { btn.disabled = !(amount() > 0); });
         }
 
-        if (btnClose) {
-          btnClose.onclick = function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            panel.classList.remove('open');
-          };
-        }
-
-        // Click outside calc box to close
-        panel.onclick = function(e) {
-          if (e.target === panel) {
-            panel.classList.remove('open');
+        // What a price would do to today and to how long the money lasts
+        function drawBuy(price) {
+          const box = $('calcBuy');
+          const before = currentPlan();
+          const after = currentPlan(Math.max(0, price));
+          const row = (name, a, b) => `<div><span>${name}</span><span>${a} → <b>${b}</b></span></div>`;
+          const money = transactions.reduce((total, t) => total + (t.type === 'income' ? t.amount : -t.amount), 0);
+          const has = before.L > 0;
+          let words = 'Type the price';
+          let tone = '';
+          if (price > 0) {
+            if (price > money) [words, tone] = [`No, ${formatLKRTidy(price - money)} short`, 'is-no'];
+            else if (price > before.usable) [words, tone] = ['Only by using what you keep aside', 'is-no'];
+            else if (has && after.leftToday < 0) [words, tone] = [`${formatLKRTidy(-after.leftToday)} over today's limit`, 'is-tight'];
+            else if (after.perDayNeeded && !before.perDayNeeded) [words, tone] = [`Yes, then about ${formatLKRTidy(after.perDayNeeded)} a day`, 'is-tight'];
+            else words = 'Yes, it fits';
           }
+          box.className = `calc-extra calc-buy ${tone}`;
+          box.innerHTML = `<strong>${words}</strong>`
+            + (has ? row('Left today', formatLKRTidy(before.leftToday), formatLKRTidy(after.leftToday)) + row('Money lasts', `${before.lasts.toFixed(1)} days`, `${after.lasts.toFixed(1)} days`)
+              : row('Balance', formatLKRTidy(money), formatLKRTidy(money - price)));
+        }
+
+        function press(key) {
+          const last = expr.slice(-1);
+          const number = expr.split(/[+\-*/]/).pop();
+          if (/^\d+$/.test(key) || key === '.') {
+            if (finished) expr = '';
+            const current = finished ? '' : number;
+            if (key === '.') {
+              if (!current.includes('.')) expr += current ? '.' : '0.';
+            } else if (current === '0') {
+              expr = expr.slice(0, -1) + String(Number(key));
+            } else if (current.length < 9 && !/\.\d\d/.test(current) && expr.length < 60) {
+              expr += current === '' ? String(Number(key)) : key;
+            }
+          } else if ('+-*/'.includes(key)) {
+            if (expr === '') return;
+            if (finished && result() < 0) expr = '0' + expr; // -300 becomes 0-300
+            expr = ('+-*/.'.includes(last) ? expr.slice(0, -1) : expr) + key;
+          } else if (key === '%') {
+            // 2000 - 10% takes 10% of the 2000
+            const parts = expr.match(/^(?:(.*)([+\-*/]))?(\d*\.?\d+)$/);
+            if (!parts) return;
+            const [, before, op, n] = parts;
+            const value = op === '+' || op === '-' ? (computeExpression(before) * n) / 100 : n / 100;
+            expr = `${before || ''}${op || ''}${parseFloat(value.toFixed(4))}`;
+          } else if (key === 'C') {
+            expr = '';
+          } else if (key === 'back') {
+            expr = finished ? '' : expr.slice(0, -1);
+          } else if (key === '=') {
+            if (!/\d[+\-*/]\.?\d/.test(expr)) return;
+            const value = result();
+            tape.push({ expr, value });
+            expr = String(value);
+            finished = true;
+            draw();
+            display.classList.remove('glow');
+            void display.offsetWidth;
+            display.classList.add('glow');
+            return;
+          }
+          finished = false;
+          draw();
+        }
+
+        function setMode(next) {
+          mode = next;
+          panel.querySelectorAll('[data-calc-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.calcMode === mode)));
+          draw();
+        }
+
+        const close = () => panel.classList.remove('open');
+        window.openCalculator = () => {
+          closeCalculatorNumpad(false);
+          draw();
+          panel.classList.add('open');
         };
-
-        // Escape key to close
-        document.addEventListener('keydown', function(e) {
-          if (e.key === 'Escape' && panel.classList.contains('open')) {
-            panel.classList.remove('open');
-          }
+        $('btnHeaderCalc').addEventListener('click', window.openCalculator);
+        $('btnCloseCalc').addEventListener('click', close);
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape') close();
         });
 
-        function updateCalcDisplay() {
-          displayElem.textContent = calcState.display;
-          historyElem.textContent = calcState.prev !== null && calcState.op ? `${calcState.prev} ${calcState.op}` : '';
+        panel.addEventListener('click', e => {
+          if (e.target === panel) return close();
+          const btn = e.target.closest('button');
+          if (!btn) return undefined;
+          if (btn.dataset.key) press(btn.dataset.key);
+          else if (btn.dataset.tape) {
+            expr = String(tape[btn.dataset.tape].value);
+            finished = true;
+            draw();
+          } else if (btn.dataset.split) {
+            people = Math.min(50, Math.max(2, people + Number(btn.dataset.split)));
+            draw();
+          } else if (btn.dataset.calcMode) {
+            setMode(btn.dataset.calcMode);
+          } else if (btn.dataset.calcUse) use(btn.dataset.calcUse);
+          return undefined;
+        });
+
+        // The number flies into the amount box of the form
+        function use(type) {
+          const value = amount();
+          if (!(value > 0)) return;
+          const from = (mode === 'split' ? $('calcShare') : display).getBoundingClientRect();
+          const input = $(`${type}Amount`);
+          const note = $(`${type}Note`);
+          switchSection('home');
+          window.openEntryForm(type);
+          input.value = String(value);
+          input.dispatchEvent(new Event('input'));
+          if (mode === 'split' && !note.value) note.value = `My share, ${formatLKRTidy(result())} between ${people}`;
+          expr = '';
+          finished = false;
+          setMode('sum'); // so the next amount is never split by surprise
+          close();
+          const calm = animIntensity !== 'full' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          setTimeout(() => {
+            closeCalculatorNumpad(false); // the amount is already in
+            input.scrollIntoView({ block: 'center', behavior: 'auto' });
+            input.classList.remove('just-filled');
+            void input.offsetWidth;
+            input.classList.add('just-filled');
+            if (calm || !input.animate) return;
+            const to = input.getBoundingClientRect();
+            const chip = document.createElement('div');
+            chip.className = 'calc-flying';
+            chip.textContent = formatLKRTidy(value);
+            document.body.appendChild(chip);
+            chip.style.left = `${to.left + 12}px`;
+            chip.style.top = `${to.top + 4}px`;
+            chip.animate([
+              { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(1.3)`, opacity: 1 },
+              { transform: 'none', opacity: 0.2 }
+            ], { duration: 420, easing: 'cubic-bezier(.3,.8,.3,1)' }).onfinish = () => chip.remove();
+          }, 60);
         }
+      }
 
-        panel.querySelectorAll('.calc-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const key = btn.dataset.key;
+      // --- Date and time beside the name, and the day and night scene ---
+      let clockTimer = null;
 
-            if (key >= '0' && key <= '9') {
-              if (calcState.display === '0' || calcState.resetOnNextDigit) {
-                calcState.display = key;
-                calcState.resetOnNextDigit = false;
-              } else {
-                calcState.display += key;
-              }
-            } else if (key === '.') {
-              if (calcState.resetOnNextDigit) {
-                calcState.display = '0.';
-                calcState.resetOnNextDigit = false;
-              } else if (!calcState.display.includes('.')) {
-                calcState.display += '.';
-              }
-            } else if (key === 'C') {
-              calcState.display = '0';
-              calcState.prev = null;
-              calcState.op = null;
-              calcState.resetOnNextDigit = false;
-            } else if (key === 'back') {
-              if (!calcState.resetOnNextDigit && calcState.display.length > 1) {
-                calcState.display = calcState.display.slice(0, -1);
-              } else {
-                calcState.display = '0';
-              }
-            } else if (['+', '-', '*', '/'].includes(key)) {
-              if (calcState.prev !== null && calcState.op && !calcState.resetOnNextDigit) {
-                computeCalc();
-              }
-              calcState.prev = parseFloat(calcState.display);
-              calcState.op = key;
-              calcState.resetOnNextDigit = true;
-            } else if (key === '=') {
-              if (calcState.prev !== null && calcState.op) {
-                computeCalc();
-                calcState.prev = null;
-                calcState.op = null;
-                calcState.resetOnNextDigit = true;
-              }
-            }
-
-            updateCalcDisplay();
-          });
-        });
-
-        function computeCalc() {
-          const current = parseFloat(calcState.display);
-          let result = 0;
-          if (calcState.op === '+') result = calcState.prev + current;
-          else if (calcState.op === '-') result = calcState.prev - current;
-          else if (calcState.op === '*') result = calcState.prev * current;
-          else if (calcState.op === '/') result = current !== 0 ? calcState.prev / current : 0;
-
-          calcState.display = parseFloat(result.toFixed(2)).toString();
+      function tickClock() {
+        clearTimeout(clockTimer);
+        const now = new Date();
+        document.getElementById('todayDateLabel').textContent = now.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+        document.getElementById('nowTimeLabel').textContent = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+        if (document.documentElement.getAttribute('data-daypart') !== window.dedunDayPart(now)) {
+          applyTheme(currentTheme);
+          const thumb = document.querySelector('.scene-thumb.scene-sky');
+          if (thumb) thumb.innerHTML = sceneArt('sky');
         }
-
-        btnUse.addEventListener('click', () => {
-          const amount = parseFloat(calcState.display);
-          if (!isNaN(amount) && amount > 0) {
-            const target = activeFormInput || document.getElementById('spendAmount');
-            if (target && target.id === 'incomeAmount') {
-              if (window.openEntryForm) window.openEntryForm('income');
-            } else {
-              if (window.openEntryForm) window.openEntryForm('spend');
-            }
-            target.value = amount.toFixed(2);
-            target.dispatchEvent(new Event('input'));
-            panel.classList.remove('open');
-            target.focus();
-            showToast(`Inserted Rs. ${amount.toFixed(2)} into form`);
-          } else {
-            showToast('Calculate a positive amount first');
-          }
-        });
+        clockTimer = setTimeout(tickClock, 60000 - (now.getTime() % 60000) + 20);
       }
 
       // --- Initialization ---
       function init() {
-        // Today's date formatting
-        const today = new Date();
-        const formattedDate = today.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-        document.getElementById('todayDateLabel').textContent = formattedDate;
-
         // Load data from localStorage
         loadPersistedData();
 
         // Apply theme
         applyTheme(currentTheme);
+        tickClock();
 
         // Theme toggle buttons
         document.querySelectorAll('[data-theme-val]').forEach(btn => {
           btn.addEventListener('click', () => {
             applyTheme(btn.dataset.themeVal);
+            if (followsClock()) showToast('Day and night follows the clock');
           });
         });
 
@@ -18982,11 +20207,13 @@
         setupPlans();
         setupAllowanceDateSheet();
         setupCategoryBudgetModal();
+        setupLimitPlan();
         setupHomeBudgetAlert();
         setupBudgetsAndGoalsAutoSave();
         setupRecurringExpenses();
         setupDataSafety();
         setupCalculator();
+        setupTagPicks();
         setupCalculatorNumpad();
         setupCashflowCalendarListeners();
 
@@ -18995,6 +20222,7 @@
           if (document.visibilityState === 'visible') {
             syncAndRefresh();
             checkDayRollover();
+            tickClock();
           }
         });
         window.addEventListener('focus', () => {
