@@ -4123,7 +4123,7 @@
 
     .btn-income-submit {
       background-color: var(--accent-income);
-      color: #1c1b17;
+      color: var(--bg-card);
     }
 
     .btn-spend-submit {
@@ -5368,39 +5368,6 @@
       color: var(--accent-gold);
     }
 
-    .month-capture-card {
-      background: var(--bg-page-inner);
-      border: 1px solid var(--accent-gold);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-
-    .month-stat-line {
-      display: flex;
-      justify-content: space-between;
-      padding: 7px 0;
-      border-bottom: 1px dashed var(--ruled-line);
-      font-size: 13.5px;
-    }
-
-    .month-stat-line:last-child {
-      border-bottom: none;
-    }
-
-    .month-top-categories {
-      margin-top: 14px;
-      border-top: 1px solid var(--border-strong);
-      padding-top: 10px;
-    }
-
-    .top-cat-badge {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 6px 0;
-      font-size: 13px;
-    }
 
     /* Passbook: spending calendar and day list */
     .cashflow-calendar-card {
@@ -6973,6 +6940,307 @@
       color: var(--btn-primary-text);
     }
 
+    /* Reminders and goals */
+    .plan-modal .form-group {
+      margin-bottom: 16px;
+    }
+
+    .plan-modal .input-styled,
+    .plan-modal .select-styled {
+      width: 100%;
+      min-height: 48px;
+      font-size: 16px;
+    }
+
+    .plan-modal [hidden],
+    .home-stack > [hidden] {
+      display: none;
+    }
+
+    .theme-segmented .theme-btn {
+      flex: 1;
+      justify-content: center;
+      padding: 0 4px;
+      white-space: nowrap;
+    }
+
+    .theme-segmented .theme-btn[aria-pressed="true"] {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+    }
+
+    .plan-new,
+    .plan-second {
+      width: 100%;
+      color: var(--btn-primary-text);
+      background: var(--btn-primary-bg);
+    }
+
+    .plan-second {
+      color: var(--btn-secondary-text);
+      background: var(--btn-secondary-bg);
+    }
+
+    .plan-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .plan-delete,
+    .plan-more {
+      width: 100%;
+      min-height: 48px;
+      border: 0;
+      background: none;
+      color: var(--accent-spend);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .plan-more {
+      color: var(--accent-gold);
+    }
+
+    .plan-heading {
+      margin: 22px 0 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .plan-empty {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .plan-check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .plan-check input {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      accent-color: var(--accent-gold);
+    }
+
+    .plan-list {
+      border-radius: 20px;
+      background: var(--bg-card-subtle);
+      padding: 4px 8px;
+    }
+
+    #homeRemindersList {
+      margin: 6px -8px -8px;
+    }
+
+    .plan-row {
+      display: flex;
+      align-items: center;
+      min-height: 60px;
+    }
+
+    .plan-tick {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      background: none;
+      color: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .plan-tick::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 2.5px solid var(--accent-gold);
+      border-radius: 9999px;
+    }
+
+    .plan-tick svg {
+      position: relative;
+      width: 16px;
+      height: 16px;
+    }
+
+    .plan-tick:active::before,
+    .is-done .plan-tick::before {
+      border-color: var(--accent-income);
+      background: var(--accent-income);
+    }
+
+    .plan-tick:active,
+    .is-done .plan-tick {
+      color: var(--bg-card);
+    }
+
+    .plan-tick.is-auto {
+      cursor: default;
+    }
+
+    .plan-tick.is-auto::before {
+      inset: 17px;
+      border: 0;
+      background: var(--accent-gold);
+    }
+
+    .plan-main {
+      flex: 1;
+      min-width: 0;
+      min-height: 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 2px;
+      padding: 4px 8px;
+      border: 0;
+      background: none;
+      color: var(--text-primary);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .plan-main strong {
+      font-size: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    .plan-main span {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .is-late .plan-main span {
+      color: var(--accent-spend);
+      font-weight: 700;
+    }
+
+    .is-done .plan-main strong {
+      text-decoration: line-through;
+      color: var(--text-secondary);
+    }
+
+    #homeGoals {
+      display: grid;
+      gap: 12px;
+    }
+
+    .goal-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 6px 10px;
+      padding: 14px 16px 16px;
+      border-radius: 24px;
+      background: var(--bg-card);
+    }
+
+    #goalsList .goal-card {
+      margin-top: 10px;
+      border-radius: 20px;
+      background: var(--bg-card-subtle);
+    }
+
+    .goal-card .plan-main {
+      padding: 0;
+      min-height: 44px;
+    }
+
+    .goal-add {
+      min-width: 64px;
+      min-height: 44px;
+      border: 0;
+      border-radius: 9999px;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .goal-bar {
+      grid-column: 1 / -1;
+      height: 14px;
+      border-radius: 9999px;
+      background: var(--bg-card-subtle);
+      overflow: hidden;
+    }
+
+    #goalsList .goal-bar {
+      background: var(--bg-card);
+    }
+
+    .goal-bar i {
+      display: block;
+      height: 100%;
+      border-radius: 9999px;
+      background: var(--accent-gold);
+      transition: width 0.5s ease;
+    }
+
+    .goal-line {
+      grid-column: 1 / -1;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .goal-line b {
+      font-size: 15px;
+      color: var(--text-primary);
+    }
+
+    .goal-line span {
+      display: block;
+      font-weight: 600;
+    }
+
+    .is-over .goal-bar i { background: var(--accent-spend); }
+    .is-over .goal-line span { color: var(--accent-spend); }
+    .is-reached .goal-bar i { background: var(--accent-income); }
+    .is-reached .goal-line span { color: var(--accent-income); }
+
+    /* Export pictures */
+    .export-picture {
+      display: block;
+      width: 100%;
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+
+    #snapshotRange {
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 345px) {
+      .hero-quick-links .quick-link-btn svg {
+        display: none;
+      }
+
+      .entry-action-buttons .action-main-title {
+        font-size: 13px;
+        letter-spacing: -0.02em;
+        white-space: normal;
+      }
+    }
+
     /* Settings */
     .settings-topic-item {
       min-height: 76px;
@@ -7160,6 +7428,7 @@
 
     [data-scene-on] .home-stack > .dedun-card,
     [data-scene-on] .home-stack > .weekly-goal-section,
+    [data-scene-on] #homeGoals .goal-card,
     [data-scene-on] .home-stack .substat-item,
     [data-scene-on] .hero-quick-links .quick-link-btn,
     [data-scene-on] .recent-activity-card,
@@ -7804,6 +8073,12 @@
           <div class="budget-alert-items-list" id="homeBudgetAlertItemsList"></div>
         </div>
 
+        <!-- Reminders that are late or due soon -->
+        <div class="dedun-card" id="homeReminders" hidden>
+          <h3 class="dedun-card-title">To do</h3>
+          <div id="homeRemindersList"></div>
+        </div>
+
         <!-- Expandable Add Money & Spend Money Entry Action Section -->
         <div class="entry-expandable-section" id="entrySection" aria-label="Transaction Entry Actions">
           <!-- Main Action Buttons that expand into the forms -->
@@ -8178,15 +8453,18 @@
             </div>
           </div>
 
+          <!-- Main goals -->
+          <div id="homeGoals" hidden></div>
+
           <!-- Quick Links -->
           <div class="hero-quick-links">
             <button type="button" class="quick-link-btn" id="btnOpenGoalModal">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-              <span>Goal</span>
+              <span>Goals</span>
             </button>
             <button type="button" class="quick-link-btn" id="btnOpenReminderModal">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-              <span>Reminder</span>
+              <span>Reminders</span>
             </button>
             <button type="button" class="quick-link-btn" id="btnOpenMonthSummary">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
@@ -9215,41 +9493,41 @@
           <button type="button" class="month-nav-btn" id="btnNextMonth" aria-label="Next month">&rarr;</button>
         </div>
 
-        <!-- Target card captured for PNG export -->
-        <div id="monthCaptureArea" class="month-capture-card">
-          <div style="text-align: center; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
-            <div style="font-family: var(--font-serif); font-size: 20px; font-weight: 700;">Month in Dedun</div>
-            <div id="monthCertificateSub" style="font-size: 12px; color: var(--text-muted);">September 2026 Accounting Summary</div>
-          </div>
-
-          <div class="month-stat-line">
-            <span>Total Added (Deposits):</span>
-            <strong id="monthModalTotalIn" class="amount-mono num-credit">Rs. 0.00</strong>
-          </div>
-          <div class="month-stat-line">
-            <span>Total Spent:</span>
-            <strong id="monthModalTotalOut" class="amount-mono num-debit">Rs. 0.00</strong>
-          </div>
-          <div class="month-stat-line">
-            <span>Balance for Month:</span>
-            <strong id="monthModalNet" class="amount-mono">Rs. 0.00</strong>
-          </div>
-
-          <div class="month-top-categories">
-            <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px;">
-              Top 3 Spending Categories
-            </div>
-            <div id="monthTopCategoriesList">
-              <!-- Dynamically populated top 3 -->
-            </div>
-          </div>
-        </div>
+        <img id="monthPreviewImg" class="export-picture" alt="">
 
         <div style="display: flex; gap: 8px;">
           <button type="button" class="btn-submit-entry btn-income-submit" id="btnDownloadMonthPng">
-            Download as Image (PNG)
+            Share picture
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reminders -->
+  <div id="remindersModal" class="modal-backdrop plan-modal" role="dialog" aria-modal="true" aria-labelledby="remindersTitle">
+    <div class="modal-card">
+      <div class="modal-inner">
+        <div class="modal-header">
+          <h3 id="remindersTitle" class="modal-title serif-title">Reminders</h3>
+          <button type="button" class="modal-close-btn" aria-label="Close reminders">&times;</button>
+        </div>
+        <button type="button" class="btn-submit-entry plan-new" id="btnNewReminder">New reminder</button>
+        <div id="remindersList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Goals -->
+  <div id="goalsModal" class="modal-backdrop plan-modal" role="dialog" aria-modal="true" aria-labelledby="goalsTitle">
+    <div class="modal-card">
+      <div class="modal-inner">
+        <div class="modal-header">
+          <h3 id="goalsTitle" class="modal-title serif-title">Goals</h3>
+          <button type="button" class="modal-close-btn" aria-label="Close goals">&times;</button>
+        </div>
+        <button type="button" class="btn-submit-entry plan-new" id="btnNewGoal">New goal</button>
+        <div id="goalsList"></div>
       </div>
     </div>
   </div>
@@ -9259,7 +9537,7 @@
     <div class="modal-card">
       <div class="modal-inner">
         <div class="modal-header">
-          <h3 id="goalModalTitle" class="modal-title serif-title">Set Weekly Spending Goal</h3>
+          <h3 id="goalModalTitle" class="modal-title serif-title">Weekly spending</h3>
           <button type="button" class="modal-close-btn" id="btnCloseGoalModal">&times;</button>
         </div>
         <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 14px;">
@@ -9285,7 +9563,7 @@
     <div class="modal-card">
       <div class="modal-inner">
         <div class="modal-header">
-          <h3 id="reminderModalTitle" class="modal-title serif-title">Allowance Reminder Setting</h3>
+          <h3 id="reminderModalTitle" class="modal-title serif-title">Allowance</h3>
           <button type="button" class="modal-close-btn" id="btnCloseReminderModal">&times;</button>
         </div>
         <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 14px;">
@@ -9345,6 +9623,139 @@
         <button type="button" class="btn-submit-entry btn-income-submit" id="btnSaveCatBudget">
           Save Budget Limit
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reminder form -->
+  <div id="reminderFormModal" class="modal-backdrop plan-modal" role="dialog" aria-modal="true" aria-labelledby="reminderFormTitle">
+    <div class="modal-card">
+      <form class="modal-inner" id="reminderForm" novalidate>
+        <div class="modal-header">
+          <h3 id="reminderFormTitle" class="modal-title serif-title">New reminder</h3>
+          <button type="button" class="modal-close-btn" aria-label="Close">&times;</button>
+        </div>
+        <div class="form-group">
+          <label for="reminderTitle" class="form-label">What is it?</label>
+          <input type="text" id="reminderTitle" class="input-styled" placeholder="Laptop payment" maxlength="60" autocomplete="off">
+          <div id="reminderTitleError" class="field-error">Give it a name</div>
+        </div>
+        <div class="form-group">
+          <label for="reminderAmount" class="form-label">Amount, if you have to pay</label>
+          <div class="input-row">
+            <span class="currency-tag">Rs.</span>
+            <input type="text" id="reminderAmount" data-pad-label="Amount" inputmode="none" placeholder="0" class="input-styled input-amount" autocomplete="off">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reminderDate" class="form-label">On</label>
+          <input type="date" id="reminderDate" class="input-styled">
+          <div id="reminderDateError" class="field-error">Pick a date</div>
+        </div>
+        <div class="form-group">
+          <span class="form-label" id="reminderRepeatLabel">Repeat</span>
+          <div class="theme-segmented" id="reminderRepeat" role="group" aria-labelledby="reminderRepeatLabel">
+            <button type="button" class="theme-btn" data-value="none">Once</button>
+            <button type="button" class="theme-btn" data-value="week">Weekly</button>
+            <button type="button" class="theme-btn" data-value="month">Monthly</button>
+          </div>
+        </div>
+        <div class="form-group" id="reminderTimesRow">
+          <label for="reminderTimes" class="form-label">How many times? Leave empty for no end</label>
+          <input type="number" id="reminderTimes" class="input-styled" inputmode="numeric" min="1" max="999" placeholder="6">
+        </div>
+        <label class="plan-check" id="reminderLogRow"><input type="checkbox" id="reminderLog"> Add it to Passbook when I tick it</label>
+        <div class="form-group" id="reminderCategoryRow">
+          <label for="reminderCategory" class="form-label">Category</label>
+          <select id="reminderCategory" class="select-styled"></select>
+        </div>
+        <button type="submit" class="btn-submit-entry plan-new">Save</button>
+        <button type="button" class="plan-delete" id="btnDeleteReminder" hidden>Delete</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Goal form -->
+  <div id="goalFormModal" class="modal-backdrop plan-modal" role="dialog" aria-modal="true" aria-labelledby="goalFormTitle">
+    <div class="modal-card">
+      <form class="modal-inner" id="goalForm" novalidate>
+        <div class="modal-header">
+          <h3 id="goalFormTitle" class="modal-title serif-title">New goal</h3>
+          <button type="button" class="modal-close-btn" aria-label="Close">&times;</button>
+        </div>
+        <div class="form-group">
+          <span class="form-label" id="goalKindLabel">What kind?</span>
+          <div class="theme-segmented" id="goalKind" role="group" aria-labelledby="goalKindLabel">
+            <button type="button" class="theme-btn" data-value="save">Save up</button>
+            <button type="button" class="theme-btn" data-value="payoff">Pay off</button>
+            <button type="button" class="theme-btn" data-value="limit">Spend less</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="goalName" class="form-label">Name</label>
+          <input type="text" id="goalName" class="input-styled" placeholder="New phone" maxlength="60" autocomplete="off">
+          <div id="goalNameError" class="field-error">Give it a name</div>
+        </div>
+        <div class="form-group">
+          <label for="goalTarget" class="form-label" id="goalTargetLabel">How much do you need?</label>
+          <div class="input-row">
+            <span class="currency-tag">Rs.</span>
+            <input type="text" id="goalTarget" data-pad-label="Goal" inputmode="none" placeholder="0" class="input-styled input-amount" autocomplete="off">
+          </div>
+          <div id="goalTargetError" class="field-error">Enter an amount above 0</div>
+        </div>
+        <div class="form-group" id="goalStartRow">
+          <label for="goalStart" class="form-label" id="goalStartLabel">Already saved</label>
+          <div class="input-row">
+            <span class="currency-tag">Rs.</span>
+            <input type="text" id="goalStart" data-pad-label="So far" inputmode="none" placeholder="0" class="input-styled input-amount" autocomplete="off">
+          </div>
+        </div>
+        <div class="form-group" id="goalDateRow">
+          <label for="goalDate" class="form-label">Finish by, if there is a date</label>
+          <input type="date" id="goalDate" class="input-styled">
+        </div>
+        <div id="goalLimitRow">
+          <div class="form-group">
+            <label for="goalCategory" class="form-label">On</label>
+            <select id="goalCategory" class="select-styled"></select>
+          </div>
+          <div class="form-group">
+            <span class="form-label" id="goalPeriodLabel">Every</span>
+            <div class="theme-segmented" id="goalPeriod" role="group" aria-labelledby="goalPeriodLabel">
+              <button type="button" class="theme-btn" data-value="week">7 days</button>
+              <button type="button" class="theme-btn" data-value="month">Month</button>
+            </div>
+          </div>
+        </div>
+        <label class="plan-check"><input type="checkbox" id="goalMain"> Main goal, show it on Home</label>
+        <button type="submit" class="btn-submit-entry plan-new">Save</button>
+        <button type="button" class="plan-delete" id="btnDeleteGoal" hidden>Delete</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Put money towards a goal -->
+  <div id="goalMoneyModal" class="modal-backdrop plan-modal" role="dialog" aria-modal="true" aria-labelledby="goalMoneyTitle">
+    <div class="modal-card">
+      <div class="modal-inner">
+        <div class="modal-header">
+          <h3 id="goalMoneyTitle" class="modal-title serif-title">Goal</h3>
+          <button type="button" class="modal-close-btn" aria-label="Close">&times;</button>
+        </div>
+        <div class="form-group">
+          <label for="goalMoneyAmount" class="form-label">Amount</label>
+          <div class="input-row">
+            <span class="currency-tag">Rs.</span>
+            <input type="text" id="goalMoneyAmount" data-pad-label="Amount" inputmode="none" placeholder="0" class="input-styled input-amount" autocomplete="off">
+          </div>
+          <div id="goalMoneyError" class="field-error">Enter an amount. You can't take out more than is there</div>
+        </div>
+        <p class="plan-empty">This only tracks the goal. Your balance stays the same.</p>
+        <div class="plan-buttons">
+          <button type="button" class="btn-submit-entry plan-second" id="btnGoalMoneyOut">Take out</button>
+          <button type="button" class="btn-submit-entry plan-new" id="btnGoalMoneyIn">Add</button>
+        </div>
       </div>
     </div>
   </div>
@@ -9559,32 +9970,36 @@
       <div class="modal-inner" style="display: flex; flex-direction: column; height: 100%; overflow: hidden; padding-bottom: 16px;">
         <div class="modal-header">
           <div>
-            <h3 id="snapshotModalTitle" class="modal-title serif-title">Spending Report</h3>
-            <div style="font-size: 11.5px; color: var(--text-muted); margin-top: 2px;">Official high-resolution statement</div>
+            <h3 id="snapshotModalTitle" class="modal-title serif-title">Snapshot</h3>
           </div>
           <button type="button" class="modal-close-btn" id="btnCloseSnapshotModal" aria-label="Close snapshot preview">&times;</button>
         </div>
 
-        <div id="snapshotPreviewContainer" style="flex: 1; overflow-y: auto; text-align: center; background: #12110e; border: 1px solid var(--border-color); border-radius: 12px; padding: 10px; margin: 12px 0; min-height: 220px; display: flex; align-items: center; justify-content: center;">
+        <div class="theme-segmented" id="snapshotRange" role="group" aria-label="Period">
+          <button type="button" class="theme-btn" data-snapshot-range="week">7 days</button>
+          <button type="button" class="theme-btn" data-snapshot-range="month">Month</button>
+          <button type="button" class="theme-btn" data-snapshot-range="all">All</button>
+        </div>
+        <div id="snapshotPreviewContainer" style="flex: 1; min-height: 0; overflow-y: auto; text-align: center; border-radius: 16px; margin-bottom: 12px;">
           <div id="snapshotLoadingState" style="padding: 30px 10px; color: var(--accent-gold); font-size: 13px; font-weight: 500;">
-            Rendering statement snapshot...
+            Drawing...
           </div>
-          <img id="snapshotPreviewImg" alt="Spending Report Preview" style="display: none; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 18px rgba(0,0,0,0.6);">
+          <img id="snapshotPreviewImg" alt="Snapshot of your spending" style="display: none; width: 100%; height: auto;">
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 8px; flex-shrink: 0;">
           <div style="display: flex; gap: 8px;">
             <button type="button" class="btn-submit-entry btn-income-submit" id="btnShareSnapshotPng" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 11px;">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
-              <span>Share Image</span>
+              <span>Share</span>
             </button>
             <button type="button" class="btn-safety" id="btnSaveSnapshotPng" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 11px;">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-              <span>Save Image</span>
+              <span>Save</span>
             </button>
           </div>
-          <button type="button" class="btn-safety" id="btnCopySnapshotPng" style="font-size: 11.5px; padding: 7px 10px; width: 100%;">
-            Copy Image / Link
+          <button type="button" class="btn-safety" id="btnCopySnapshotPng" style="justify-content: center; min-height: 44px; width: 100%;">
+            Copy
           </button>
         </div>
       </div>
@@ -9597,8 +10012,8 @@
       <div class="modal-inner">
         <div class="modal-header">
           <div>
-            <h3 id="exportModalTitle" class="modal-title serif-title">Export Financial Data</h3>
-            <div style="font-size: 11.5px; color: var(--text-muted); margin-top: 2px;">Share or save your ledger in standard spreadsheet or backup formats</div>
+            <h3 id="exportModalTitle" class="modal-title serif-title">Export</h3>
+            <div style="font-size: 11.5px; color: var(--text-muted); margin-top: 2px;">Files use the colours of your world</div>
           </div>
           <button type="button" class="modal-close-btn" id="btnCloseExportModal" aria-label="Close export dialog">&times;</button>
         </div>
@@ -9610,15 +10025,14 @@
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
               <div>
                 <div style="font-weight: 700; font-size: 14px; color: var(--text-primary); display: flex; align-items: center; gap: 6px;">
-                  <span>Monthly Spending Report (PDF)</span>
-                  <span style="background: rgba(184, 144, 88, 0.2); color: var(--accent-gold); font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; text-transform: uppercase;">Comprehensive</span>
+                  <span>PDF for one month</span>
                 </div>
-                <div style="font-size: 11.5px; color: var(--text-muted);">Includes financial KPI metrics, visual category charts, budget tracking, & monthly passbook history</div>
+                <div style="font-size: 11.5px; color: var(--text-muted);">Graphs, budgets and every entry</div>
               </div>
             </div>
 
             <div style="margin: 10px 0 12px 0;">
-              <label for="pdfReportMonthSelect" style="display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 4px;">Select Statement Month:</label>
+              <label for="pdfReportMonthSelect" style="display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 4px;">Month</label>
               <select id="pdfReportMonthSelect" class="select-styled" style="width: 100%; padding: 8px 10px; font-size: 12.5px;">
                 <!-- Populated dynamically with available months -->
               </select>
@@ -9639,16 +10053,15 @@
             </div>
           </div>
 
-          <!-- 1. Excel Workbook (.xlsx) via SheetJS -->
-          <div class="settings-topic-card" style="margin: 0; padding: 14px; border: 1.5px solid #2e7d32; border-radius: 14px; background: var(--bg-card); position: relative; overflow: hidden;">
+          <!-- 1. Excel workbook -->
+          <div class="settings-topic-card" style="margin: 0; padding: 14px; border: 1.5px solid var(--accent-gold); border-radius: 14px; background: var(--bg-card); position: relative; overflow: hidden;">
             <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
               <div>
                 <div style="font-weight: 700; font-size: 14px; color: var(--text-primary); display: flex; align-items: center; gap: 6px;">
                   <span>Excel Workbook (.xlsx)</span>
-                  <span style="background: rgba(46, 125, 50, 0.2); color: #4caf50; font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; text-transform: uppercase;">SheetJS Engine</span>
                 </div>
-                <div style="font-size: 11.5px; color: var(--text-muted);">Multi-sheet spreadsheet with formatted numeric cells, Category Breakdown, & Monthly Summary</div>
+                <div style="font-size: 11.5px; color: var(--text-muted);">Graphs, entries, categories, days and months</div>
               </div>
             </div>
 
@@ -9656,23 +10069,23 @@
               <div style="flex: 1.2;">
                 <label for="xlsxRangeSelect" style="display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 4px;">Time Scope:</label>
                 <select id="xlsxRangeSelect" class="select-styled" style="width: 100%; padding: 7px 10px; font-size: 12px;">
-                  <option value="all">All Records (Full Ledger)</option>
-                  <option value="month">Current Month Only</option>
-                  <option value="week">Current Week Only</option>
+                  <option value="all">All time</option>
+                  <option value="month">This month</option>
+                  <option value="week">Last 7 days</option>
                 </select>
               </div>
               <div style="flex: 1;">
                 <label for="xlsxTypeSelect" style="display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 4px;">Types:</label>
                 <select id="xlsxTypeSelect" class="select-styled" style="width: 100%; padding: 7px 10px; font-size: 12px;">
-                  <option value="all">Income & Spend</option>
-                  <option value="spend">Expenses Only</option>
-                  <option value="income">Income Only</option>
+                  <option value="all">In and out</option>
+                  <option value="spend">Out only</option>
+                  <option value="income">In only</option>
                 </select>
               </div>
             </div>
 
             <div style="display: flex; gap: 8px;">
-              <button type="button" class="btn-submit-entry" id="btnDownloadXlsx" style="background: #2e7d32; color: #ffffff; flex: 1.2; padding: 9px 8px; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
+              <button type="button" class="btn-submit-entry" id="btnDownloadXlsx" style="flex: 1.2; padding: 9px 8px; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                 <span>Download .xlsx</span>
               </button>
@@ -9737,7 +10150,7 @@
               <span style="font-size: 20px;"></span>
               <div>
                 <div style="font-weight: 600; font-size: 14px; color: var(--text-primary);">Spending Report Image</div>
-                <div style="font-size: 11.5px; color: var(--text-muted);">High-resolution statement image (PNG)</div>
+                <div style="font-size: 11.5px; color: var(--text-muted);">A picture to share</div>
               </div>
             </div>
             <button type="button" class="btn-submit-entry btn-income-submit" id="btnTriggerSnapshotFromHub" style="width: 100%; margin-top: 10px; font-size: 12.5px; padding: 10px;">
@@ -9817,6 +10230,8 @@
         'Other': { icon: ICONS.other, color: '#6c757d' }
       };
 
+      const CATEGORY_COLOR_ORDER = ['Food', 'Transport', 'Entertainment', 'Education', 'Health', 'Subscriptions', 'Clothing'];
+
       const INCOME_SOURCES = {
         'Weekly allowance': { icon: ICONS.homeAllowance },
         'Personal income': { icon: ICONS.personalIncome },
@@ -9850,7 +10265,9 @@
         PLAN_TARGET_MODE: 'dedun_plan_target_mode',
         PLAN_START: 'dedun_plan_start',
         PLAN_DAYS: 'dedun_plan_days',
-        ALLOWANCE_DATE_ASKED: 'dedun_allowance_date_asked'
+        ALLOWANCE_DATE_ASKED: 'dedun_allowance_date_asked',
+        REMINDERS: 'dedun_reminders',
+        GOALS: 'dedun_goals'
       };
 
       // --- Application State ---
@@ -9943,6 +10360,7 @@
 
       // --- Persistence Load & Save ---
       function loadPersistedData() {
+        loadPlans();
         try {
           const storedTx = localStorage.getItem(STORAGE_KEYS.TRANSACTIONS);
           lastSyncedTxRaw = storedTx;
@@ -10095,18 +10513,21 @@
       window.addTransaction = addTransaction;
       function saveWeeklyGoal() {
         localStorage.setItem(STORAGE_KEYS.WEEKLY_GOAL, weeklyGoal.toString());
+        renderGoals();
       }
       function saveDailySpendingLimit() {
         localStorage.setItem(STORAGE_KEYS.DAILY_LIMIT, dailySpendingLimit.toString());
       }
       function saveRecurringTransactions() {
         localStorage.setItem(STORAGE_KEYS.RECURRING, JSON.stringify(recurringTransactions));
+        renderReminders();
       }
       function saveCategoryBudgets() {
         localStorage.setItem(STORAGE_KEYS.CATEGORY_BUDGETS, JSON.stringify(categoryBudgets));
       }
       function saveAllowanceReminder() {
         localStorage.setItem(STORAGE_KEYS.ALLOWANCE_REMINDER, JSON.stringify(allowanceReminder));
+        renderReminders();
       }
       function saveEmergencyBuffer() {
         localStorage.setItem(STORAGE_KEYS.EMERGENCY_BUFFER, emergencyBuffer.toString());
@@ -10156,7 +10577,7 @@
           document.documentElement.removeAttribute('data-theme');
         }
 
-        document.querySelectorAll('.theme-btn').forEach(btn => {
+        document.querySelectorAll('[data-theme-val]').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.themeVal === theme);
         });
 
@@ -12676,8 +13097,7 @@
       }
 
       function categoryColor(name) {
-        const order = ['Food', 'Transport', 'Entertainment', 'Education', 'Health', 'Subscriptions', 'Clothing'];
-        const i = order.indexOf(name);
+        const i = CATEGORY_COLOR_ORDER.indexOf(name);
         return `var(--cat-${i < 0 ? 8 : i + 1})`;
       }
 
@@ -12981,20 +13401,17 @@
       }
 
       // --- Passbook History Table & Row Editing ---
-      function renderPassbook() {
-        const tbody = document.getElementById('passbookBody');
+      // What the search box, category and tag filters let through, and their names for people
+      function getPassbookFilter() {
         const searchTerm = document.getElementById('searchFilter').value.trim().toLowerCase();
         const selectedCat = document.getElementById('categoryFilter').value;
-        const selectedTag = document.getElementById('tagFilter') ? document.getElementById('tagFilter').value : 'ALL';
-
-        const allWithBalance = getTransactionsWithRunningBalances();
-
-        const filtered = allWithBalance.filter(t => {
+        const selectedTag = document.getElementById('tagFilter').value || 'ALL';
+        const matches = t => {
           // Category filter
           if (selectedCat !== 'ALL' && t.category !== selectedCat) {
             return false;
           }
-
+  
           // Custom Tag filter
           if (selectedTag && selectedTag !== 'ALL') {
             if (selectedTag === '__untagged__') {
@@ -13004,7 +13421,7 @@
               if (!tTags.includes(selectedTag.toLowerCase())) return false;
             }
           }
-
+  
           // Search filter (searches category, note, or tags)
           if (searchTerm) {
             const cleanSearch = searchTerm.replace(/^#/, '');
@@ -13014,16 +13431,24 @@
             if (!catMatch && !noteMatch && !tagMatch) return false;
           }
           return true;
-        });
+        };
+        const names = [];
+        if (searchTerm) names.push(`"${searchTerm}"`);
+        if (selectedCat !== 'ALL') names.push(selectedCat);
+        if (selectedTag !== 'ALL') names.push(selectedTag === '__untagged__' ? 'Untagged' : '#' + selectedTag);
+        return { matches, names };
+      }
 
-        const isFiltered = selectedCat !== 'ALL' || selectedTag !== 'ALL' || !!searchTerm;
+      function renderPassbook() {
+        const tbody = document.getElementById('passbookBody');
+        const { matches, names } = getPassbookFilter();
+        const allWithBalance = getTransactionsWithRunningBalances();
+        const filtered = allWithBalance.filter(matches);
+
+        const isFiltered = names.length > 0;
         const filterNote = document.getElementById('passbookFilterNote');
         filterNote.hidden = !isFiltered;
         if (isFiltered) {
-          const names = [];
-          if (searchTerm) names.push(`"${searchTerm}"`);
-          if (selectedCat !== 'ALL') names.push(selectedCat);
-          if (selectedTag !== 'ALL') names.push(selectedTag === '__untagged__' ? 'Untagged' : '#' + selectedTag);
           document.getElementById('passbookFilterText').textContent = 'Totals show only ' + names.join(', ');
         }
 
@@ -14249,291 +14674,388 @@
         document.body.removeChild(ta);
       }
 
-      function drawCanvasRoundRect(ctx, x, y, width, height, radius, fill, stroke) {
-        if (typeof radius === 'number') {
-          radius = { tl: radius, tr: radius, br: radius, bl: radius };
-        } else {
-          radius = Object.assign({ tl: 0, tr: 0, br: 0, bl: 0 }, radius);
-        }
-        ctx.beginPath();
-        ctx.moveTo(x + radius.tl, y);
-        ctx.lineTo(x + width - radius.tr, y);
-        ctx.quadraticCurveTo(x + width, y, x + width, y + radius.tr);
-        ctx.lineTo(x + width, y + height - radius.br);
-        ctx.quadraticCurveTo(x + width, y + height, x + width - radius.br, y + height);
-        ctx.lineTo(x + radius.bl, y + height);
-        ctx.quadraticCurveTo(x, y + height, x, y + height - radius.bl);
-        ctx.lineTo(x, y + radius.tl);
-        ctx.quadraticCurveTo(x, y, x + radius.tl, y);
-        ctx.closePath();
-        if (fill) ctx.fill();
-        if (stroke) ctx.stroke();
+      // --- Exports: every file is drawn in the colours of the current world ---
+      function isDarkMode() {
+        return document.documentElement.getAttribute('data-theme') === 'dark';
       }
 
-      function generatePassbookStatementCanvas() {
-        const canvas = document.createElement('canvas');
-        const width = 1200;
+      // Reads a world's colours straight from its CSS blocks, so a light version is there even in dark mode
+      function getWorldStyle(dark) {
+        const key = SCENES[themePreset] ? themePreset : 'dedun';
+        const selectors = [':root', `:root[data-theme-preset="${key}"]`, `.scene-${key}`];
+        if (dark) selectors.push(`:root[data-theme-preset="${key}"][data-theme="dark"]`, `[data-theme="dark"] .scene-${key}`);
+        const vars = {};
+        [...document.styleSheets].forEach(sheet => {
+          let rules = [];
+          try { rules = [...sheet.cssRules]; } catch (e) { return; } // a sheet from another site
+          rules.forEach(rule => {
+            if (!selectors.includes(rule.selectorText)) return;
+            const rank = selectors.indexOf(rule.selectorText);
+            [...rule.style].filter(name => name.startsWith('--')).forEach(name => {
+              if (!vars[name] || vars[name].rank <= rank) vars[name] = { rank, value: rule.style.getPropertyValue(name).trim() };
+            });
+          });
+        });
+        const get = name => (vars[name] ? vars[name].value : '');
+        const accent = themePreset === 'custom' ? customAccent : get('--accent-gold');
+        const { r, g, b } = hexToRgb(accent);
+        const catIndex = name => {
+          const i = CATEGORY_COLOR_ORDER.indexOf(name);
+          return i < 0 ? 8 : i + 1;
+        };
+        return {
+          key, get, accent,
+          onAccent: r * 0.299 + g * 0.587 + b * 0.114 > 150 ? '#14121c' : '#ffffff',
+          page: get('--bg-desk'),
+          card: get('--bg-card'),
+          soft: get('--bg-card-subtle'),
+          line: get('--border-color'),
+          text: get('--text-primary'),
+          text2: get('--text-secondary'),
+          income: get('--accent-income'),
+          spend: get('--accent-spend'),
+          category: name => get(`--cat-${catIndex(name)}`)
+        };
+      }
 
-        const allWithBalance = getTransactionsWithRunningBalances();
-        const selectedCat = document.getElementById('categoryFilter')?.value || 'ALL';
-        const searchTerm = document.getElementById('searchFilter')?.value.trim().toLowerCase() || '';
+      function gradientToSvg(css) {
+        const layers = css.match(/(?:linear|radial)-gradient\((?:[^()]|\([^()]*\))*\)|#[0-9a-f]{6}/gi) || [];
+        return layers.reverse().map((layer, i) => {
+          if (layer[0] === '#') return `<rect width="360" height="260" fill="${layer}"/>`;
+          const parts = layer.slice(layer.indexOf('(') + 1, -1).split(/,(?![^(]*\))/).map(p => p.trim());
+          const radial = layer.startsWith('radial');
+          const shape = radial ? parts.shift().match(/[\d.]+/g).map(Number) : null;
+          const stops = parts.map((part, n) => {
+            const [, color, at] = part.match(/^(.*?)(?:\s+([\d.]+)%)?$/);
+            const clear = color === 'transparent';
+            return `<stop offset="${at || (n * 100) / (parts.length - 1)}%" stop-color="${clear ? parts[0] : color}"${clear ? ' stop-opacity="0"' : ''}/>`;
+          }).join('');
+          return radial
+            ? `<radialGradient id="g${i}">${stops}</radialGradient><ellipse cx="${shape[2]}%" cy="${shape[3] * 1.6}%" rx="${shape[0]}%" ry="${shape[1] * 1.6}%" fill="url(#g${i})"/>`
+            : `<linearGradient id="g${i}" x2="0" y2="1">${stops}</linearGradient><rect width="360" height="260" fill="url(#g${i})"/>`;
+        }).join('');
+      }
 
-        const filtered = allWithBalance.filter(t => {
-          if (selectedCat !== 'ALL' && t.category !== selectedCat) return false;
-          if (searchTerm) {
-            const catMatch = t.category.toLowerCase().includes(searchTerm);
-            const noteMatch = (t.note || '').toLowerCase().includes(searchTerm);
-            if (!catMatch && !noteMatch) return false;
+      // The same picture that sits behind the app, as an image for canvases
+      function loadSceneImage(style) {
+        const scene = SCENES[style.key];
+        const fill = markup => markup.replace(/var\((--[\w-]+)\)/g, (_, name) => style.get(name));
+        const sky = gradientToSvg(style.get('--scene-sky') || style.get('--scene-ground'));
+        // Stars stay clear of the name and the balance
+        const clear = '<clipPath id="clear"><path clip-rule="evenodd" d="M0 0H360V260H0zM8 8h122v38H8zM8 82h206v62H8z"/></clipPath>';
+        const picture = (style.key === 'cosmic' ? scene.air() : '') + scene.art();
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="780" viewBox="0 0 360 260">${clear}${sky}<g clip-path="url(#clear)">${fill(picture)}</g></svg>`;
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error('Could not draw the scene'));
+          img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        });
+      }
+
+      function canvasPen(ctx, style) {
+        const pen = {
+          text(value, x, y, { size = 30, weight = 500, color = style.text, align = 'left', head = false, max = 0 } = {}) {
+            let text = String(value);
+            ctx.font = `${weight} ${size}px ${head ? "'Bricolage Grotesque'" : 'Manrope'}, sans-serif`;
+            if (max && ctx.measureText(text).width > max) {
+              while (text.length > 1 && ctx.measureText(text + '…').width > max) text = text.slice(0, -1);
+              text = text.trimEnd() + '…';
+            }
+            ctx.fillStyle = color;
+            ctx.textAlign = align;
+            ctx.fillText(text, x, y);
+            return ctx.measureText(text).width;
+          },
+          box(x, y, w, h, radius, color) {
+            const r = Math.max(0, Math.min(radius, w / 2, h / 2));
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.arcTo(x + w, y, x + w, y + h, r);
+            ctx.arcTo(x + w, y + h, x, y + h, r);
+            ctx.arcTo(x, y + h, x, y, r);
+            ctx.arcTo(x, y, x + w, y, r);
+            ctx.closePath();
+            ctx.fill();
           }
-          return true;
+        };
+        return pen;
+      }
+
+      // Totals, categories and day or month buckets for any list of entries
+      function analyseEntries(entries, from, to) {
+        const spends = entries.filter(t => t.type === 'spend');
+        const sum = list => list.reduce((total, t) => total + (Number(t.amount) || 0), 0);
+        const byCategory = {};
+        spends.forEach(t => {
+          const name = t.category || 'Other';
+          const cat = byCategory[name] || (byCategory[name] = { name, amount: 0, count: 0 });
+          cat.amount += Number(t.amount) || 0;
+          cat.count++;
         });
 
-        // Totals
-        let totalIncome = 0;
-        let totalSpend = 0;
-        filtered.forEach(t => {
-          if (t.type === 'income') totalIncome += Number(t.amount) || 0;
-          else totalSpend += Number(t.amount) || 0;
+        const days = [];
+        const dayIndex = {};
+        for (let d = new Date(from.getFullYear(), from.getMonth(), from.getDate()); d <= to; d.setDate(d.getDate() + 1)) {
+          const day = { date: new Date(d), spent: 0, income: 0 };
+          dayIndex[localDateStr(d)] = day;
+          days.push(day);
+        }
+        const months = [];
+        entries.forEach(t => {
+          const d = new Date(t.timestamp);
+          const day = dayIndex[localDateStr(d)];
+          if (day) day[t.type === 'income' ? 'income' : 'spent'] += Number(t.amount) || 0;
         });
-        const net = totalIncome - totalSpend;
+        days.forEach(day => {
+          let month = months[months.length - 1];
+          if (!month || month.date.getMonth() !== day.date.getMonth()) {
+            month = { date: new Date(day.date.getFullYear(), day.date.getMonth(), 1), spent: 0, income: 0 };
+            months.push(month);
+          }
+          month.spent += day.spent;
+          month.income += day.income;
+        });
 
-        const rowHeight = 44;
-        const headerHeight = 310;
-        const footerHeight = 110;
-        const maxRows = Math.min(filtered.length, 100);
-        const tableHeight = Math.max(1, maxRows) * rowHeight + 50;
-        const height = headerHeight + tableHeight + footerHeight;
+        const spent = sum(spends);
+        const income = sum(entries.filter(t => t.type === 'income'));
+        return {
+          spent, income, net: income - spent,
+          average: days.length ? spent / days.length : 0,
+          categories: Object.values(byCategory).sort((a, b) => b.amount - a.amount),
+          days, months
+        };
+      }
 
-        canvas.width = width;
+      function drawCategoryRing(ctx, style, x, y, w, data) {
+        const pen = canvasPen(ctx, style);
+        const h = 470;
+        pen.box(x, y, w, h, 44, style.card);
+        pen.text('Where it went', x + 44, y + 72, { size: 38, weight: 700, head: true });
+        if (!data.spent) {
+          pen.text('Nothing spent', x + 44, y + 150, { color: style.text2 });
+          return h;
+        }
+        const shown = data.categories.slice(0, 5);
+        const rest = data.categories.slice(5).reduce((total, c) => total + c.amount, 0);
+        if (rest) shown.push({ name: 'Everything else', amount: rest });
+
+        const cx = x + 200;
+        const cy = y + 278;
+        let angle = -Math.PI / 2;
+        shown.forEach(cat => {
+          const sweep = (cat.amount / data.spent) * Math.PI * 2;
+          const gap = shown.length > 1 ? Math.min(0.025, sweep / 4) : 0;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 124, angle + gap, angle + sweep - gap);
+          ctx.strokeStyle = style.category(cat.name);
+          ctx.lineWidth = 46;
+          ctx.stroke();
+          angle += sweep;
+        });
+        pen.text('Spent', cx, cy - 12, { size: 24, color: style.text2, align: 'center' });
+        pen.text(formatWhole(data.spent), cx, cy + 28, { size: 36, weight: 800, align: 'center' });
+
+        shown.forEach((cat, i) => {
+          const rowY = y + 138 + i * 56;
+          const percent = (cat.amount / data.spent) * 100;
+          pen.box(x + 400, rowY - 20, 22, 22, 8, style.category(cat.name));
+          pen.text(cat.name, x + 438, rowY, { size: 28, weight: 600, max: w - 438 - 330 });
+          pen.text(`${percent < 1 ? '<1' : Math.round(percent)}%`, x + w - 230, rowY, { size: 26, color: style.text2, align: 'right' });
+          pen.text(formatLKRWhole(cat.amount), x + w - 44, rowY, { size: 28, weight: 700, align: 'right' });
+        });
+        return h;
+      }
+
+      function drawSpendingBars(ctx, style, x, y, w, data, limit) {
+        const pen = canvasPen(ctx, style);
+        const h = 470;
+        const byMonth = data.days.length > 45;
+        const bars = byMonth ? data.months.slice(-12) : data.days;
+        const cap = byMonth ? 0 : limit;
+        const top = Math.max(...bars.map(b => b.spent), cap, 1);
+        const base = y + 400;
+        const space = 250;
+        pen.box(x, y, w, h, 44, style.card);
+        pen.text(byMonth ? 'Month by month' : 'Day by day', x + 44, y + 72, { size: 38, weight: 700, head: true });
+
+        const step = (w - 88) / bars.length;
+        const barW = Math.min(step * 0.62, 76);
+        const biggest = bars.reduce((best, b) => (b.spent > best.spent ? b : best), bars[0]);
+        const every = Math.ceil(bars.length / 10);
+        bars.forEach((bar, i) => {
+          const mid = x + 44 + step * i + step / 2;
+          const barH = bar.spent ? Math.max(8, (bar.spent / top) * space) : 0;
+          pen.box(mid - barW / 2, base - space, barW, space, Math.min(14, barW / 2), style.soft);
+          if (barH) pen.box(mid - barW / 2, base - barH, barW, barH, Math.min(14, barW / 2), cap && bar.spent > cap ? style.spend : style.accent);
+          if (i % every === 0) {
+            const label = byMonth ? bar.date.toLocaleDateString('en-GB', { month: 'short' })
+              : bars.length <= 7 ? bar.date.toLocaleDateString('en-GB', { weekday: 'short' }) : bar.date.getDate();
+            pen.text(label, mid, base + 38, { size: 24, color: style.text2, align: 'center' });
+          }
+          if (bar === biggest && bar.spent) {
+            const edge = Math.min(Math.max(mid, x + 130), x + w - 130);
+            pen.text(formatLKRWhole(bar.spent), edge, base - space - 14, { size: 24, weight: 700, align: 'center' });
+          }
+        });
+        if (cap) {
+          const lineY = base - (cap / top) * space;
+          ctx.save();
+          ctx.setLineDash([10, 10]);
+          ctx.strokeStyle = style.text2;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(x + 44, lineY);
+          ctx.lineTo(x + w - 44, lineY);
+          ctx.stroke();
+          ctx.restore();
+          pen.text(`Limit ${formatLKRWhole(cap)}`, x + w - 44, y + 70, { size: 26, color: style.text2, align: 'right' });
+        }
+        return h;
+      }
+
+      const SNAPSHOT_MAX_ENTRIES = 60;
+
+      // The shareable picture. list: also draw the entries under the graphs.
+      async function drawSnapshot({ title, note = '', entries, from, to, balance, list }) {
+        const style = getWorldStyle(isDarkMode());
+        const [scene] = await Promise.all([
+          loadSceneImage(style),
+          document.fonts.load('800 40px Manrope'),
+          document.fonts.load("800 40px 'Bricolage Grotesque'")
+        ]);
+        const data = analyseEntries(entries, from, to);
+        const W = 1080;
+        const M = 48;
+        const inner = W - M * 2;
+        const newest = [...entries].reverse();
+        const listed = list ? newest.slice(0, SNAPSHOT_MAX_ENTRIES) : [];
+        const groups = [];
+        listed.forEach(t => {
+          const key = localDateStr(new Date(t.timestamp));
+          if (!groups.length || groups[groups.length - 1].key !== key) groups.push({ key, items: [] });
+          groups[groups.length - 1].items.push(t);
+        });
+        const groupHeight = g => 92 + g.items.length * 78;
+        const height = 780 + 150 + (470 + 24) * 2 + groups.reduce((total, g) => total + groupHeight(g) + 20, 0) + 120;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
         canvas.height = height;
         const ctx = canvas.getContext('2d');
+        const pen = canvasPen(ctx, style);
+        ctx.fillStyle = style.page;
+        ctx.fillRect(0, 0, W, height);
+        ctx.drawImage(scene, 0, 0, W, 780);
 
-        // Background
-        ctx.fillStyle = '#171612';
-        ctx.fillRect(0, 0, width, height);
+        pen.text('Dedun', M, 118, { size: 76, weight: 800, head: true });
+        pen.text(title, W - M, 112, { size: 34, weight: 700, align: 'right' });
+        if (note) pen.text(note, W - M, 156, { size: 26, color: style.text2, align: 'right', max: 620 });
+        pen.text(balance === null ? 'Spent' : 'Balance', M, 300, { size: 34, weight: 600, color: style.text2 });
+        const big = formatLKRWhole(balance === null ? data.spent : balance);
+        let size = 112;
+        ctx.font = `800 ${size}px Manrope, sans-serif`;
+        while (size > 60 && ctx.measureText(big).width > 660) ctx.font = `800 ${--size}px Manrope, sans-serif`;
+        pen.text(big, M, 412, { size, weight: 800 });
 
-        // Subtle luxury gold border
-        ctx.strokeStyle = '#3e3422';
-        ctx.lineWidth = 4;
-        ctx.strokeRect(16, 16, width - 32, height - 32);
+        let y = 764;
+        const third = (inner - 40) / 3;
+        [['In', formatLKRWhole(data.income), style.income], ['Out', formatLKRWhole(data.spent), style.text], [data.net < 0 ? 'Over' : 'Left', formatLKRWhole(Math.abs(data.net)), data.net < 0 ? style.spend : style.income]]
+          .forEach(([label, value, color], i) => {
+            const x = M + i * (third + 20);
+            pen.box(x, y, third, 142, 36, style.card);
+            pen.text(label, x + 32, y + 54, { size: 26, color: style.text2 });
+            pen.text(value, x + 32, y + 104, { size: 36, weight: 800, color, max: third - 50 });
+          });
+        y += 142 + 24;
+        y += drawCategoryRing(ctx, style, M, y, inner, data) + 24;
+        y += drawSpendingBars(ctx, style, M, y, inner, data, dailySpendingLimit) + 24;
 
-        ctx.strokeStyle = '#C49B45';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(24, 24, width - 48, height - 48);
-
-        // Brand Header
-        ctx.fillStyle = '#C49B45';
-        ctx.font = 'bold 36px "Cinzel", Georgia, serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('✦  E D U N  ✦', width / 2, 75);
-
-        ctx.fillStyle = '#E8DEC8';
-        ctx.font = 'italic 600 22px "Newsreader", Georgia, serif';
-        ctx.fillText('OFFICIAL DIGITAL LEDGER & PASSBOOK STATEMENT', width / 2, 112);
-
-        // Date and filter subtitle
-        const now = new Date();
-        const dateStr = now.toLocaleDateString('en-GB', {
-          weekday: 'long', day: '2-digit', month: 'long', year: 'numeric',
-          hour: '2-digit', minute: '2-digit'
+        groups.forEach(group => {
+          const h = groupHeight(group);
+          const spent = group.items.reduce((total, t) => total + (t.type === 'spend' ? t.amount : 0), 0);
+          pen.box(M, y, inner, h, 40, style.card);
+          pen.text(formatPassbookDay(group.key), M + 40, y + 58, { size: 32, weight: 700, head: true });
+          if (spent) pen.text(formatLKRTidy(spent), W - M - 40, y + 58, { size: 28, weight: 600, color: style.text2, align: 'right' });
+          group.items.forEach((t, i) => {
+            const rowY = y + 118 + i * 78;
+            const income = t.type === 'income';
+            pen.box(M + 40, rowY - 22, 14, 44, 7, income ? style.income : style.category(t.category));
+            pen.text(t.note || t.category, M + 76, rowY - 1, { size: 30, weight: 600, max: 560 });
+            if (t.note) pen.text(t.category, M + 76, rowY + 30, { size: 23, color: style.text2, max: 560 });
+            pen.text(`${income ? '+' : '-'}${formatLKRTidy(t.amount)}`, W - M - 40, rowY + 10, { size: 31, weight: 700, color: income ? style.income : style.text, align: 'right' });
+          });
+          y += h + 20;
         });
-        ctx.fillStyle = '#9C9588';
-        ctx.font = '14px Manrope, sans-serif';
-        const filterLabel = selectedCat === 'ALL' ? 'All Ledger Categories' : `Filtered: ${selectedCat}`;
-        ctx.fillText(`Statement Issued: ${dateStr}  |  ${filterLabel}`, width / 2, 142);
 
-        // Summary Banner Box
-        const boxY = 168;
-        const boxHeight = 105;
-        const boxWidth = width - 80;
-        ctx.fillStyle = '#211f1a';
-        ctx.strokeStyle = '#433722';
-        ctx.lineWidth = 1.5;
-        drawCanvasRoundRect(ctx, 40, boxY, boxWidth, boxHeight, 12, true, true);
-
-        // 4 summary columns: Total Income | Total Expense | Net Balance | Entries
-        const colW = boxWidth / 4;
-        const drawStat = (label, val, colIdx, color) => {
-          const cx = 40 + colW * colIdx + colW / 2;
-          ctx.fillStyle = '#8f887b';
-          ctx.font = '12px "Work Sans", sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(label.toUpperCase(), cx, boxY + 34);
-
-          ctx.fillStyle = color;
-          ctx.font = 'bold 20px Manrope, sans-serif';
-          ctx.fillText(val, cx, boxY + 72);
-        };
-
-        drawStat('Total Deposits', `+ ${formatLKR(totalIncome)}`, 0, '#38A169');
-        drawStat('Total Withdrawals', `- ${formatLKR(totalSpend)}`, 1, '#E53E3E');
-        drawStat('Net Position', formatLKR(net), 2, net >= 0 ? '#C49B45' : '#E53E3E');
-        drawStat('Total Records', `${filtered.length} entries`, 3, '#D4CEBF');
-
-        // Separator lines between stat columns
-        ctx.strokeStyle = '#322d23';
-        ctx.lineWidth = 1;
-        for (let i = 1; i <= 3; i++) {
-          ctx.beginPath();
-          ctx.moveTo(40 + colW * i, boxY + 15);
-          ctx.lineTo(40 + colW * i, boxY + boxHeight - 15);
-          ctx.stroke();
-        }
-
-        // Table Headers
-        const tableY = headerHeight;
-        ctx.fillStyle = '#252119';
-        ctx.fillRect(40, tableY, boxWidth, 40);
-        ctx.strokeStyle = '#433722';
-        ctx.strokeRect(40, tableY, boxWidth, 40);
-
-        ctx.fillStyle = '#C49B45';
-        ctx.font = 'bold 12px "Work Sans", sans-serif';
-        ctx.textAlign = 'left';
-
-        const cDate = 55;
-        const cDesc = 200;
-        const cWith = 680;
-        const cDep = 850;
-        const cBal = 1020;
-
-        ctx.fillText('DATE', cDate, tableY + 25);
-        ctx.fillText('DESCRIPTION & NOTES', cDesc, tableY + 25);
-        ctx.textAlign = 'right';
-        ctx.fillText('WITHDRAWAL (LKR)', cWith + 130, tableY + 25);
-        ctx.fillText('DEPOSIT (LKR)', cDep + 130, tableY + 25);
-        ctx.fillText('BALANCE (LKR)', cBal + 120, tableY + 25);
-
-        // Draw rows
-        let currY = tableY + 40;
-        if (filtered.length === 0) {
-          ctx.fillStyle = '#211f1a';
-          ctx.fillRect(40, currY, boxWidth, rowHeight);
-          ctx.fillStyle = '#8f887b';
-          ctx.font = 'italic 14px "Newsreader", serif';
-          ctx.textAlign = 'center';
-          ctx.fillText('No ledger transactions recorded in this period.', width / 2, currY + 26);
-          currY += rowHeight;
-        } else {
-          for (let i = 0; i < maxRows; i++) {
-            const t = filtered[i];
-            const isAlt = i % 2 === 1;
-            ctx.fillStyle = isAlt ? '#1a1914' : '#1e1c17';
-            ctx.fillRect(40, currY, boxWidth, rowHeight);
-
-            ctx.strokeStyle = '#2d281f';
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(40, currY + rowHeight);
-            ctx.lineTo(40 + boxWidth, currY + rowHeight);
-            ctx.stroke();
-
-            // Date
-            const d = new Date(t.timestamp);
-            const dStr = d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-            ctx.fillStyle = '#D4CEBF';
-            ctx.font = '12px Manrope, sans-serif';
-            ctx.textAlign = 'left';
-            ctx.fillText(dStr, cDate, currY + 27);
-
-            // Category & Note
-            ctx.fillStyle = '#F5F0E6';
-            ctx.font = 'bold 13px "Work Sans", sans-serif';
-            let descText = t.category;
-            if (t.note) descText += ` — ${t.note}`;
-            if (descText.length > 48) descText = descText.substring(0, 46) + '...';
-            ctx.fillText(descText, cDesc, currY + 26);
-
-            // Withdrawal
-            ctx.textAlign = 'right';
-            if (t.type === 'spend') {
-              ctx.fillStyle = '#E53E3E';
-              ctx.font = 'bold 13px Manrope, sans-serif';
-              ctx.fillText(`- ${formatLKR(t.amount)}`, cWith + 130, currY + 27);
-            } else {
-              ctx.fillStyle = '#554f43';
-              ctx.font = '13px Manrope, sans-serif';
-              ctx.fillText('—', cWith + 130, currY + 27);
-            }
-
-            // Deposit
-            if (t.type === 'income') {
-              ctx.fillStyle = '#38A169';
-              ctx.font = 'bold 13px Manrope, sans-serif';
-              ctx.fillText(`+ ${formatLKR(t.amount)}`, cDep + 130, currY + 27);
-            } else {
-              ctx.fillStyle = '#554f43';
-              ctx.font = '13px Manrope, sans-serif';
-              ctx.fillText('—', cDep + 130, currY + 27);
-            }
-
-            // Balance
-            ctx.fillStyle = '#C49B45';
-            ctx.font = 'bold 13px Manrope, sans-serif';
-            ctx.fillText(formatLKR(t.runningBalance), cBal + 120, currY + 27);
-
-            currY += rowHeight;
-          }
-        }
-
-        // Outer border for table
-        ctx.strokeStyle = '#433722';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(40, tableY, boxWidth, currY - tableY);
-
-        // Footer
-        const footerY = currY + 40;
-        ctx.fillStyle = '#6b6353';
-        ctx.font = '11px Manrope, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('ENCRYPTED OFFLINE STATEMENT  ✦  VERIFIED LOCAL RECORD  ✦  DEDUN LEDGER SYSTEM', width / 2, footerY);
-
-        ctx.fillStyle = '#4a4437';
-        ctx.font = '10px "Work Sans", sans-serif';
-        ctx.fillText('This document is generated directly on-device without external transmission. Keep your records secure.', width / 2, footerY + 20);
-
+        const hidden = list ? newest.length - listed.length : 0;
+        pen.text(hidden ? `${hidden} older entries are in the app` : 'Made with Dedun', W / 2, height - 48, { size: 26, color: style.text2, align: 'center' });
         return canvas;
       }
 
       let currentSnapshotDataUrl = null;
-      let currentSnapshotFileName = 'dedun-passbook-statement.png';
+      let currentSnapshotFileName = '';
+      let snapshotRange = 'month';
 
-      function takePassbookSnapshot() {
-        showToast('Generating official passbook statement...');
-        const modal = document.getElementById('snapshotPreviewModal');
+      // Entries for the last 7 days, this month or everything, oldest first, with running balances
+      function getEntriesForRange(range) {
+        const now = new Date();
+        const all = getTransactionsWithRunningBalances().slice().sort((a, b) => a.timestamp - b.timestamp);
+        let from = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        if (range === 'week') from.setDate(from.getDate() - 6);
+        else if (range === 'month') from.setDate(1);
+        else if (all.length) from = new Date(Math.min(all[0].timestamp, +from));
+        const names = { week: 'Last 7 days', month: now.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }), all: 'All time' };
+        const entries = range === 'all' ? all : all.filter(t => t.timestamp >= +from);
+        return { entries, from, to: now, title: names[range] };
+      }
+
+      async function takePassbookSnapshot() {
         const img = document.getElementById('snapshotPreviewImg');
         const loading = document.getElementById('snapshotLoadingState');
+        document.getElementById('snapshotPreviewModal').classList.add('open');
+        document.querySelectorAll('[data-snapshot-range]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.snapshotRange === snapshotRange)));
+        loading.style.display = 'block';
+        loading.textContent = 'Drawing...';
+        img.style.display = 'none';
+        currentSnapshotDataUrl = null;
+        const range = snapshotRange;
 
-        if (modal) modal.classList.add('open');
-        if (loading) {
-          loading.style.display = 'block';
-          loading.textContent = 'Rendering statement snapshot...';
+        try {
+          const period = getEntriesForRange(range);
+          const { matches, names } = getPassbookFilter();
+          const entries = period.entries.filter(matches);
+          const canvas = await drawSnapshot({
+            ...period,
+            entries,
+            note: names.length ? `Only ${names.join(', ')}` : '',
+            balance: names.length ? null : getCurrentBalance(),
+            list: true
+          });
+          if (range !== snapshotRange) return; // another period was picked meanwhile
+          currentSnapshotDataUrl = canvas.toDataURL('image/png');
+          currentSnapshotFileName = `dedun-${range}-${localDateStr()}.png`;
+          img.src = currentSnapshotDataUrl;
+          img.style.display = 'block';
+          loading.style.display = 'none';
+        } catch (err) {
+          console.error('Snapshot failed', err);
+          loading.textContent = 'The picture could not be made. Please try again.';
         }
-        if (img) img.style.display = 'none';
+      }
 
-        setTimeout(() => {
-          try {
-            const canvas = generatePassbookStatementCanvas();
-            const dataUrl = canvas.toDataURL('image/png');
-            currentSnapshotDataUrl = dataUrl;
-            const todayStr = new Date().toISOString().slice(0, 10);
-            currentSnapshotFileName = `dedun-passbook-statement-${todayStr}.png`;
-
-            if (img) {
-              img.src = dataUrl;
-              img.style.display = 'block';
-            }
-            if (loading) loading.style.display = 'none';
-            showToast('Passbook statement ready!');
-          } catch (err) {
-            console.error('Error generating passbook snapshot', err);
-            if (loading) loading.textContent = 'Failed to generate snapshot: ' + err.message;
-            showToast('Unable to generate passbook snapshot');
-          }
-        }, 60);
+      function getCurrentBalance() {
+        return transactions.reduce((total, t) => total + (t.type === 'income' ? t.amount : -t.amount), 0);
       }
 
       function setupPassbookSnapshotModal() {
+        document.getElementById('snapshotRange').addEventListener('click', e => {
+          const button = e.target.closest('[data-snapshot-range]');
+          if (!button) return;
+          snapshotRange = button.dataset.snapshotRange;
+          takePassbookSnapshot();
+        });
         const modal = document.getElementById('snapshotPreviewModal');
         const btnClose = document.getElementById('btnCloseSnapshotModal');
         const btnShare = document.getElementById('btnShareSnapshotPng');
@@ -14559,7 +15081,7 @@
             base64Data: currentSnapshotDataUrl,
             mimeType: 'image/png',
             fileName: currentSnapshotFileName,
-            title: 'Dedun Spending Report',
+            title: 'Dedun',
             action: 'share'
           });
         });
@@ -14573,7 +15095,7 @@
             base64Data: currentSnapshotDataUrl,
             mimeType: 'image/png',
             fileName: currentSnapshotFileName,
-            title: 'Dedun Spending Report',
+            title: 'Dedun',
             action: 'save'
           });
         });
@@ -14645,344 +15167,299 @@
         });
       }
 
-      function ensureXlsxLoaded() {
-        if (typeof XLSX !== 'undefined') return Promise.resolve();
-        return loadScriptDeferred('xlsx.full.min.js', 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js');
-      }
-      window.ensureXlsxLoaded = ensureXlsxLoaded;
-
       function ensureJsPdfLoaded() {
         if (typeof window.jspdf !== 'undefined' || typeof jsPDF !== 'undefined') return Promise.resolve();
         return loadScriptDeferred('jspdf.umd.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
       }
       window.ensureJsPdfLoaded = ensureJsPdfLoaded;
 
-      function ensureHtml2CanvasLoaded() {
-        if (typeof html2canvas !== 'undefined') return Promise.resolve();
-        return loadScriptDeferred('html2canvas.min.js', 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js');
+      // --- Excel: a small .xlsx writer, because the bundled library cannot save colours or charts ---
+      const xmlText = value => String(value).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, '')
+        .replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+      // Files stored without compression: plenty for a workbook this size
+      function zipFiles(files) {
+        const table = Array.from({ length: 256 }, (_, n) => {
+          for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1;
+          return n >>> 0;
+        });
+        const encoder = new TextEncoder();
+        const chunks = [];
+        const directory = [];
+        let offset = 0;
+        const header = (signature, fields) => {
+          const view = new DataView(new ArrayBuffer(4 + fields.reduce((total, [size]) => total + size, 0)));
+          view.setUint32(0, signature, true);
+          let at = 4;
+          fields.forEach(([size, value]) => {
+            if (size === 2) view.setUint16(at, value, true);
+            else view.setUint32(at, value, true);
+            at += size;
+          });
+          return new Uint8Array(view.buffer);
+        };
+        Object.entries(files).forEach(([path, content]) => {
+          const name = encoder.encode(path);
+          const data = typeof content === 'string' ? encoder.encode(content) : content;
+          let crc = 0xffffffff;
+          for (let i = 0; i < data.length; i++) crc = table[(crc ^ data[i]) & 255] ^ (crc >>> 8);
+          crc = (crc ^ 0xffffffff) >>> 0;
+          // version, flags (UTF-8 names), method, time, date (1 Jan 2020), crc, sizes, name length, extra length
+          const common = [[2, 20], [2, 0x800], [2, 0], [2, 0], [2, 0x5021], [4, crc], [4, data.length], [4, data.length], [2, name.length], [2, 0]];
+          const local = header(0x04034b50, common);
+          chunks.push(local, name, data);
+          directory.push(header(0x02014b50, [[2, 20], ...common, [2, 0], [2, 0], [2, 0], [4, 0], [4, offset]]), name);
+          offset += local.length + name.length + data.length;
+        });
+        const size = directory.reduce((total, part) => total + part.length, 0);
+        const count = Object.keys(files).length;
+        const end = header(0x06054b50, [[2, 0], [2, 0], [2, count], [2, count], [4, size], [4, offset], [2, 0]]);
+        const out = new Uint8Array(offset + size + end.length);
+        let at = 0;
+        [...chunks, ...directory, end].forEach(part => { out.set(part, at); at += part.length; });
+        return out;
       }
-      window.ensureHtml2CanvasLoaded = ensureHtml2CanvasLoaded;
+
+      function bytesToBase64(bytes) {
+        let text = '';
+        for (let i = 0; i < bytes.length; i += 32768) text += String.fromCharCode(...bytes.subarray(i, i + 32768));
+        return btoa(text);
+      }
+
+      const xlsxColumn = n => (n >= 26 ? String.fromCharCode(64 + Math.floor(n / 26)) : '') + String.fromCharCode(65 + (n % 26));
+      const xlsxDate = d => Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(1899, 11, 30)) / 86400000);
+      const XLSX_NS = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+      const XML_HEAD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+
+      function createWorkbookStyles() {
+        const fonts = [];
+        const fills = ['<fill><patternFill patternType="none"/></fill>', '<fill><patternFill patternType="gray125"/></fill>'];
+        const formats = {};
+        const cells = [];
+        const add = (list, item) => (list.includes(item) ? list.indexOf(item) : list.push(item) - 1);
+        const argb = hex => 'FF' + hex.slice(1).toUpperCase();
+        const style = ({ color = '#1b1628', bold = false, size = 11, fill = '', format = '', align = '', line = '' } = {}) => {
+          const font = add(fonts, `<font>${bold ? '<b/>' : ''}<sz val="${size}"/><color rgb="${argb(color)}"/><name val="Calibri"/><family val="2"/></font>`);
+          const fillId = fill ? add(fills, `<fill><patternFill patternType="solid"><fgColor rgb="${argb(fill)}"/></patternFill></fill>`) : 0;
+          if (format && !formats[format]) formats[format] = 164 + Object.keys(formats).length;
+          return add(cells, `<xf numFmtId="${format ? formats[format] : 0}" fontId="${font}" fillId="${fillId}" borderId="${line ? 1 : 0}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyNumberFormat="1" applyAlignment="1"><alignment vertical="center"${align ? ` horizontal="${align}"` : ''}/></xf>`);
+        };
+        style(); // style 0 is the default
+        const xml = lineColor => `${XML_HEAD}<styleSheet ${XLSX_NS}>
+          <numFmts count="${Object.keys(formats).length}">${Object.entries(formats).map(([code, id]) => `<numFmt numFmtId="${id}" formatCode="${xmlText(code)}"/>`).join('')}</numFmts>
+          <fonts count="${fonts.length}">${fonts.join('')}</fonts><fills count="${fills.length}">${fills.join('')}</fills>
+          <borders count="2"><border/><border><left/><right/><top/><bottom style="thin"><color rgb="${argb(lineColor)}"/></bottom><diagonal/></border></borders>
+          <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+          <cellXfs count="${cells.length}">${cells.join('')}</cellXfs>
+          <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+        return { style, xml };
+      }
+
+      // rows: arrays of { v, s, f } (value, style, formula); null leaves a gap
+      function worksheetXml({ rows, widths, heights = {}, freeze = 0, filter = '', gridlines = false, drawing = false, tab }) {
+        const cell = (c, ref) => {
+          if (!c) return '';
+          const formula = c.f ? `<f>${xmlText(c.f)}</f>` : '';
+          if (typeof c.v === 'number') return `<c r="${ref}" s="${c.s}">${formula}<v>${c.v}</v></c>`;
+          return c.v ? `<c r="${ref}" s="${c.s}" t="inlineStr"><is><t xml:space="preserve">${xmlText(c.v)}</t></is></c>` : `<c r="${ref}" s="${c.s}"/>`;
+        };
+        return `${XML_HEAD}<worksheet ${XLSX_NS}><sheetPr><tabColor rgb="FF${tab.slice(1).toUpperCase()}"/><pageSetUpPr fitToPage="1"/></sheetPr>
+          <sheetViews><sheetView workbookViewId="0"${gridlines ? '' : ' showGridLines="0"'}>${freeze ? `<pane ySplit="${freeze}" topLeftCell="A${freeze + 1}" activePane="bottomLeft" state="frozen"/>` : ''}</sheetView></sheetViews>
+          <sheetFormatPr defaultRowHeight="20" customHeight="1"/>
+          <cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols>
+          <sheetData>${rows.map((row, r) => `<row r="${r + 1}" ht="${heights[r] || 20}" customHeight="1">${row.map((c, i) => cell(c, xlsxColumn(i) + (r + 1))).join('')}</row>`).join('')}</sheetData>
+          ${filter ? `<autoFilter ref="${filter}"/>` : ''}<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>
+          <pageSetup paperSize="9" orientation="${drawing ? 'portrait' : 'landscape'}" fitToHeight="${drawing ? 1 : 0}"/>${drawing ? '<drawing r:id="rId1"/>' : ''}</worksheet>`;
+      }
+
+      // series: { name, color, labels, values, labelRef, valueRef, colors }. Values are cached so previews show the chart too.
+      function chartXml({ title, type, series, text, line, dates }) {
+        const solid = color => `<a:solidFill><a:srgbClr val="${color.slice(1).toUpperCase()}"/></a:solidFill>`;
+        const font = (size, color, bold) => `<a:defRPr sz="${size}" b="${bold ? 1 : 0}">${solid(color)}</a:defRPr>`;
+        const cache = (values, tag) => `<c:${tag}>${tag === 'numCache' ? `<c:formatCode>${dates ? 'd mmm' : 'General'}</c:formatCode>` : ''}<c:ptCount val="${values.length}"/>${values.map((v, i) => `<c:pt idx="${i}"><c:v>${xmlText(v)}</c:v></c:pt>`).join('')}</c:${tag}>`;
+        const ser = series.map((s, i) => `<c:ser><c:idx val="${i}"/><c:order val="${i}"/><c:tx><c:v>${xmlText(s.name)}</c:v></c:tx>
+          <c:spPr>${solid(s.color)}</c:spPr>${type === 'bar' ? '<c:invertIfNegative val="0"/>' : ''}
+          ${(s.colors || []).map((color, n) => `<c:dPt><c:idx val="${n}"/><c:bubble3D val="0"/><c:spPr>${solid(color)}</c:spPr></c:dPt>`).join('')}
+          <c:cat>${dates ? `<c:numRef><c:f>${s.labelRef}</c:f>${cache(s.labels, 'numCache')}</c:numRef>` : `<c:strRef><c:f>${s.labelRef}</c:f>${cache(s.labels, 'strCache')}</c:strRef>`}</c:cat>
+          <c:val><c:numRef><c:f>${s.valueRef}</c:f><c:numCache><c:formatCode>General</c:formatCode><c:ptCount val="${s.values.length}"/>${s.values.map((v, n) => `<c:pt idx="${n}"><c:v>${v}</c:v></c:pt>`).join('')}</c:numCache></c:numRef></c:val></c:ser>`).join('');
+        const axisText = `<c:txPr><a:bodyPr/><a:p><a:pPr>${font(900, text)}</a:pPr><a:endParaRPr lang="en-US"/></a:p></c:txPr>`;
+        const plot = type === 'ring'
+          ? `<c:doughnutChart><c:varyColors val="1"/>${ser}<c:firstSliceAng val="0"/><c:holeSize val="62"/></c:doughnutChart>`
+          : `<c:barChart><c:barDir val="col"/><c:grouping val="clustered"/><c:varyColors val="0"/>${ser}<c:gapWidth val="45"/><c:axId val="1"/><c:axId val="2"/></c:barChart>
+             <c:catAx><c:axId val="1"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="b"/><c:numFmt formatCode="${dates ? 'd mmm' : 'General'}" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:spPr><a:ln><a:noFill/></a:ln></c:spPr>${axisText}<c:crossAx val="2"/></c:catAx>
+             <c:valAx><c:axId val="2"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="l"/><c:majorGridlines><c:spPr><a:ln w="6350">${solid(line)}</a:ln></c:spPr></c:majorGridlines><c:numFmt formatCode="#,##0" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:spPr><a:ln><a:noFill/></a:ln></c:spPr>${axisText}<c:crossAx val="1"/></c:valAx>`;
+        const legend = type === 'ring' || series.length > 1;
+        return `${XML_HEAD}<c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><c:roundedCorners val="1"/>
+          <c:chart><c:title><c:tx><c:rich><a:bodyPr/><a:p><a:pPr>${font(1400, text, true)}</a:pPr><a:r><a:rPr lang="en-US" sz="1400" b="1">${solid(text)}</a:rPr><a:t>${xmlText(title)}</a:t></a:r></a:p></c:rich></c:tx><c:overlay val="0"/></c:title>
+          <c:autoTitleDeleted val="0"/><c:plotArea><c:layout/>${plot}</c:plotArea>${legend ? `<c:legend><c:legendPos val="${type === 'ring' ? 'r' : 'b'}"/><c:overlay val="0"/>${axisText}</c:legend>` : ''}<c:plotVisOnly val="1"/></c:chart>
+          <c:spPr>${solid('#ffffff')}<a:ln w="9525">${solid(line)}</a:ln></c:spPr></c:chartSpace>`;
+      }
+
+      // Scene picture across the top of the Excel overview and the PDF
+      async function drawExportBanner(style, subtitle) {
+        const [scene] = await Promise.all([loadSceneImage(style), document.fonts.load('800 40px Manrope'), document.fonts.load("800 40px 'Bricolage Grotesque'")]);
+        const canvas = document.createElement('canvas');
+        canvas.width = 1600;
+        canvas.height = 700;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(scene, 0, 262, 1080, 473, 0, 0, 1600, 700);
+        const pen = canvasPen(ctx, style);
+        pen.text('Dedun', 64, 130, { size: 96, weight: 800, head: true });
+        pen.text(subtitle, 64, 190, { size: 40, weight: 600, color: style.text });
+        return canvas;
+      }
 
       async function exportLedgerXlsx({ scope = 'all', type = 'all', action = 'save' } = {}) {
-        if (typeof XLSX === 'undefined') {
-          showToast('Initializing Excel engine...');
-          try {
-            await ensureXlsxLoaded();
-          } catch (e) {
-            showToast('Excel engine could not be loaded');
-            return;
-          }
-        }
-
-        let allWithBalance = getTransactionsWithRunningBalances();
-        if (!allWithBalance || allWithBalance.length === 0) {
-          showToast('No ledger transactions to export');
+        const period = getEntriesForRange(scope);
+        const entries = period.entries.filter(t => type === 'all' || t.type === type);
+        if (!entries.length) {
+          showToast('Nothing to export for that choice');
           return;
         }
-
-        // Apply Scope Filter
-        const now = new Date();
-        let scopeLabel = 'Full History';
-        if (scope === 'month') {
-          const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0).getTime();
-          allWithBalance = allWithBalance.filter(t => t.timestamp >= startOfMonth);
-          scopeLabel = 'Current Month';
-        } else if (scope === 'week') {
-          const day = now.getDay();
-          const diff = (day === 0 ? 6 : day - 1);
-          const startOfWeek = new Date(now.getFullYear(), now.getMonth(), now.getDate() - diff, 0, 0, 0, 0).getTime();
-          allWithBalance = allWithBalance.filter(t => t.timestamp >= startOfWeek);
-          scopeLabel = 'Current Week';
-        }
-
-        // Apply Type Filter
-        let typeLabel = 'All Types';
-        if (type === 'spend') {
-          allWithBalance = allWithBalance.filter(t => t.type === 'spend');
-          typeLabel = 'Expenses Only';
-        } else if (type === 'income') {
-          allWithBalance = allWithBalance.filter(t => t.type === 'income');
-          typeLabel = 'Income Only';
-        }
-
-        if (allWithBalance.length === 0) {
-          showToast(`No transactions match scope: ${scopeLabel}, ${typeLabel}`);
-          return;
-        }
-
-        showToast(`Generating Excel (.xlsx) workbook...`);
-
+        showToast('Making your Excel file...');
         try {
-          const wb = XLSX.utils.book_new();
-
-          // ----------------------------------------------------
-          // SHEET 1: PASSBOOK LEDGER (Formatted rows with native numbers)
-          // ----------------------------------------------------
-          const headers1 = [
-            'Transaction ID',
-            'Date',
-            'Time',
-            'Type',
-            'Category',
-            'Tags',
-            'Income (LKR)',
-            'Expense (LKR)',
-            'Running Balance (LKR)',
-            'Payment Method',
-            'Note / Memo'
-          ];
-          const rows1 = [headers1];
-
-          let totalIncome = 0;
-          let totalExpense = 0;
-
-          allWithBalance.forEach(t => {
-            const d = new Date(t.timestamp);
-            const dateStr = localDateStr(d);
-            const timeStr = d.toTimeString().slice(0, 8);
-            const isInc = t.type === 'income';
-            const numAmount = Number(t.amount) || 0;
-            const bal = typeof t.runningBalance === 'number' ? t.runningBalance : 0;
-            const tagsStr = Array.isArray(t.tags) && t.tags.length ? t.tags.join(', ') : '';
-
-            if (isInc) totalIncome += numAmount;
-            else totalExpense += numAmount;
-
-            rows1.push([
-              t.id,
-              dateStr,
-              timeStr,
-              isInc ? 'INCOME' : 'EXPENSE',
-              t.category || 'General',
-              tagsStr,
-              isInc ? numAmount : null,
-              !isInc ? numAmount : null,
-              bal,
-              t.paymentMethod || 'Cash',
-              t.note || ''
-            ]);
-          });
-
-          // Summary Totals Row
-          const lastBal = allWithBalance.length ? allWithBalance[allWithBalance.length - 1].runningBalance : 0;
-          rows1.push([
-            'TOTALS',
-            '',
-            '',
-            '',
-            '',
-            '',
-            totalIncome,
-            totalExpense,
-            lastBal,
-            '',
-            `Transactions Count: ${allWithBalance.length}`
-          ]);
-
-          const ws1 = XLSX.utils.aoa_to_sheet(rows1);
-
-          // Calculate adaptive column widths
-          const colWidths1 = headers1.map((_, colIdx) => {
-            let maxLen = headers1[colIdx].length;
-            rows1.forEach(row => {
-              const val = row[colIdx];
-              if (val !== null && val !== undefined) {
-                const len = String(val).length;
-                if (len > maxLen) maxLen = len;
-              }
-            });
-            return { wch: Math.min(Math.max(maxLen + 3, 11), 45) };
-          });
-          ws1['!cols'] = colWidths1;
-
-          // Apply Excel number format for currency columns: Income (col 6), Expense (col 7), Balance (col 8)
-          const range1 = XLSX.utils.decode_range(ws1['!ref']);
-          for (let R = 1; R <= range1.e.r; ++R) {
-            for (let C of [6, 7, 8]) {
-              const cellAddress = XLSX.utils.encode_cell({ r: R, c: C });
-              const cell = ws1[cellAddress];
-              if (cell && typeof cell.v === 'number') {
-                cell.z = '#,##0.00';
-              }
-            }
-          }
-
-          XLSX.utils.book_append_sheet(wb, ws1, 'Passbook Ledger');
-
-          // ----------------------------------------------------
-          // SHEET 2: CATEGORY BREAKDOWN (Spending Analysis)
-          // ----------------------------------------------------
-          const catMap = {};
-          allWithBalance.filter(t => t.type === 'spend').forEach(t => {
-            const cat = t.category || 'Uncategorized';
-            if (!catMap[cat]) catMap[cat] = { name: cat, total: 0, count: 0 };
-            catMap[cat].total += Number(t.amount) || 0;
-            catMap[cat].count++;
-          });
-
-          const catList = Object.values(catMap).sort((a, b) => b.total - a.total);
-          const headers2 = ['Category', 'Total Spent (LKR)', 'Spending Share (%)', 'Transaction Count', 'Average / Tx (LKR)'];
-          const rows2 = [headers2];
-
-          catList.forEach(c => {
-            const share = totalExpense > 0 ? (c.total / totalExpense) : 0;
-            const avg = c.count > 0 ? (c.total / c.count) : 0;
-            rows2.push([
-              c.name,
-              c.total,
-              Number((share * 100).toFixed(1)) + '%',
-              c.count,
-              avg
-            ]);
-          });
-
-          rows2.push([
-            'TOTAL EXPENSES',
-            totalExpense,
-            '100.0%',
-            allWithBalance.filter(t => t.type === 'spend').length,
-            catList.length && totalExpense > 0 ? totalExpense / allWithBalance.filter(t => t.type === 'spend').length : 0
-          ]);
-
-          const ws2 = XLSX.utils.aoa_to_sheet(rows2);
-          ws2['!cols'] = [
-            { wch: 22 },
-            { wch: 18 },
-            { wch: 18 },
-            { wch: 20 },
-            { wch: 20 }
-          ];
-
-          const range2 = XLSX.utils.decode_range(ws2['!ref']);
-          for (let R = 1; R <= range2.e.r; ++R) {
-            for (let C of [1, 4]) {
-              const cellAddress = XLSX.utils.encode_cell({ r: R, c: C });
-              const cell = ws2[cellAddress];
-              if (cell && typeof cell.v === 'number') {
-                cell.z = '#,##0.00';
-              }
-            }
-          }
-
-          XLSX.utils.book_append_sheet(wb, ws2, 'Category Breakdown');
-
-          // ----------------------------------------------------
-          // SHEET 3: MONTHLY SUMMARY (Inflow / Outflow Trends)
-          // ----------------------------------------------------
-          const monthMap = {};
-          allWithBalance.forEach(t => {
-            const d = new Date(t.timestamp);
-            const mKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-            if (!monthMap[mKey]) {
-              monthMap[mKey] = {
-                month: mKey,
-                name: d.toLocaleString('en-US', { month: 'short', year: 'numeric' }),
-                income: 0,
-                expense: 0,
-                count: 0
-              };
-            }
-            if (t.type === 'income') monthMap[mKey].income += Number(t.amount) || 0;
-            else monthMap[mKey].expense += Number(t.amount) || 0;
-            monthMap[mKey].count++;
-          });
-
-          const monthKeys = Object.keys(monthMap).sort();
-          const headers3 = ['Month', 'Period', 'Total Inflow (LKR)', 'Total Outflow (LKR)', 'Net Savings (LKR)', 'Savings Rate (%)', 'Transactions'];
-          const rows3 = [headers3];
-
-          monthKeys.forEach(k => {
-            const m = monthMap[k];
-            const net = m.income - m.expense;
-            const rate = m.income > 0 ? ((net / m.income) * 100).toFixed(1) + '%' : (net >= 0 ? '0.0%' : 'N/A');
-            rows3.push([
-              m.month,
-              m.name,
-              m.income,
-              m.expense,
-              net,
-              rate,
-              m.count
-            ]);
-          });
-
-          const ws3 = XLSX.utils.aoa_to_sheet(rows3);
-          ws3['!cols'] = [
-            { wch: 12 },
-            { wch: 16 },
-            { wch: 20 },
-            { wch: 20 },
-            { wch: 20 },
-            { wch: 18 },
-            { wch: 14 }
-          ];
-
-          const range3 = XLSX.utils.decode_range(ws3['!ref']);
-          for (let R = 1; R <= range3.e.r; ++R) {
-            for (let C of [2, 3, 4]) {
-              const cellAddress = XLSX.utils.encode_cell({ r: R, c: C });
-              const cell = ws3[cellAddress];
-              if (cell && typeof cell.v === 'number') {
-                cell.z = '#,##0.00';
-              }
-            }
-          }
-
-          XLSX.utils.book_append_sheet(wb, ws3, 'Monthly Summary');
-
-          // ----------------------------------------------------
-          // SHEET 4: ACCOUNT & METADATA
-          // ----------------------------------------------------
-          const rows4 = [
-            ['DEDUN PERSONAL LEDGER - FINANCIAL EXPORT'],
-            ['Generated On', new Date().toLocaleString()],
-            ['Export Engine', 'SheetJS XLSX Spreadsheet Generator'],
-            ['Currency', 'Sri Lankan Rupee (LKR)'],
-            ['Data Scope', scopeLabel],
-            ['Type Filter', typeLabel],
-            ['Total Exported Rows', allWithBalance.length],
-            [''],
-            ['FINANCIAL AUDIT SUMMARY', 'Amount (LKR)'],
-            ['Total Income / Inflow', totalIncome],
-            ['Total Expenses / Outflow', totalExpense],
-            ['Net Financial Position', totalIncome - totalExpense],
-            ['Closing Balance', lastBal]
-          ];
-
-          const ws4 = XLSX.utils.aoa_to_sheet(rows4);
-          ws4['!cols'] = [{ wch: 28 }, { wch: 32 }];
-
-          const range4 = XLSX.utils.decode_range(ws4['!ref']);
-          for (let R = 9; R <= 12; ++R) {
-            const cellAddress = XLSX.utils.encode_cell({ r: R, c: 1 });
-            const cell = ws4[cellAddress];
-            if (cell && typeof cell.v === 'number') {
-              cell.z = '#,##0.00';
-            }
-          }
-
-          XLSX.utils.book_append_sheet(wb, ws4, 'Account Summary');
-
-          // ----------------------------------------------------
-          // WRITE XLSX TO BASE64 & SAVE / SHARE
-          // ----------------------------------------------------
-          const b64Xlsx = XLSX.write(wb, { bookType: 'xlsx', type: 'base64' });
-          const base64Data = 'data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,' + b64Xlsx;
-          const todayStr = new Date().toISOString().slice(0, 10);
-          const fileName = `dedun-ledger-${todayStr}.xlsx`;
-
+          const bytes = await buildWorkbook(entries, period, type);
+          const mimeType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
           shareOrSaveFile({
-            base64Data,
-            mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-            fileName,
-            title: 'DEDUN Financial Ledger (Excel .xlsx)',
+            base64Data: `data:${mimeType};base64,${bytesToBase64(bytes)}`,
+            mimeType,
+            fileName: `dedun-${localDateStr()}.xlsx`,
+            title: `Dedun, ${period.title}`,
             action
           });
-
         } catch (err) {
-          console.error('Failed to generate XLSX:', err);
-          showToast('Error generating Excel file: ' + err.message);
+          console.error('Excel export failed', err);
+          showToast('The Excel file could not be made');
         }
+      }
+
+      async function buildWorkbook(entries, period, type) {
+        const look = getWorldStyle(false); // paper colours, even in dark mode
+        const data = analyseEntries(entries, period.from, period.to);
+        const { style, xml: stylesXml } = createWorkbookStyles();
+        const money = '#,##0.00;[Red]-#,##0.00';
+        const whole = '"Rs. "#,##0;[Red]"-Rs. "#,##0';
+        const day = 'ddd, d mmm yyyy';
+        const head = (v, align) => ({ v, s: style({ bold: true, color: look.onAccent, fill: look.accent, align }) });
+        const total = (v, format, f) => ({ v, f, s: style({ bold: true, color: look.text, fill: look.soft, format }) });
+        // Plain rows, every second one tinted
+        const cells = (values, r) => values.map(([v, options = {}]) => ({ v: v === null ? '' : v, s: style({ color: look.text, line: look.line, fill: r % 2 ? look.page : '', ...options }) }));
+        const typeName = type === 'spend' ? ', money out' : type === 'income' ? ', money in' : '';
+
+        // Entries
+        const entryRows = [['Date', 'Time', 'What', 'Category', 'Tags'].map(v => head(v)).concat(['In', 'Out', 'Balance'].map(v => head(v, 'right')))];
+        entries.forEach((t, i) => {
+          const d = new Date(t.timestamp);
+          const income = t.type === 'income';
+          entryRows.push(cells([
+            [xlsxDate(d), { format: day, align: 'left' }],
+            [(d.getHours() * 60 + d.getMinutes()) / 1440, { format: 'h:mm AM/PM', align: 'left' }],
+            [t.note || t.category],
+            [t.category],
+            [(t.tags || []).map(tag => '#' + tag.replace(/^#/, '')).join(' '), { color: look.text2 }],
+            [income ? t.amount : null, { format: money, color: look.income }],
+            [income ? null : t.amount, { format: money }],
+            [t.runningBalance, { format: money, color: look.text2 }]
+          ], i));
+        });
+        const lastEntry = entries.length + 1;
+        entryRows.push([total('Total'), total(''), total(''), total(''), total(''),
+          total(data.income, money, `SUM(F2:F${lastEntry})`), total(data.spent, money, `SUM(G2:G${lastEntry})`), total('')]);
+
+        // Categories
+        const catRows = [[head('Category'), head('Spent', 'right'), head('Share', 'right'), head('Entries', 'right'), head('Average', 'right')]];
+        data.categories.forEach((c, i) => {
+          const r = i + 2;
+          const row = cells([[c.name, { bold: true }], [c.amount, { format: money }], [c.amount / data.spent, { format: '0%' }], [c.count], [c.amount / c.count, { format: money }]], i);
+          row[4].f = `B${r}/D${r}`;
+          catRows.push(row);
+        });
+        const lastCat = data.categories.length + 1;
+
+        // Days and months
+        const dayRows = [[head('Day'), head('In', 'right'), head('Out', 'right')]];
+        data.days.forEach((d, i) => dayRows.push(cells([
+          [xlsxDate(d.date), { format: day, align: 'left' }],
+          [d.income, { format: money, color: look.income }],
+          [d.spent, { format: money, color: dailySpendingLimit && d.spent > dailySpendingLimit ? look.spend : look.text }]
+        ], i)));
+        const monthName = d => d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+        const monthRows = [[head('Month'), head('In', 'right'), head('Out', 'right'), head('Left', 'right')]];
+        data.months.forEach((m, i) => {
+          const row = cells([[monthName(m.date), { bold: true }], [m.income, { format: money, color: look.income }], [m.spent, { format: money }], [m.income - m.spent, { format: money }]], i);
+          row[3].f = `B${i + 2}-C${i + 2}`;
+          monthRows.push(row);
+        });
+
+        // Overview: picture, four numbers, graphs
+        const label = v => ({ v, s: style({ color: look.text2, fill: look.soft }) });
+        const number = (v, color, f) => ({ v, f, s: style({ bold: true, size: 18, color, fill: look.soft, format: whole, align: 'left' }) });
+        const overview = Array.from({ length: 10 }, () => []);
+        overview.push([label('In'), null, label('Out'), null, label('Left'), null, label('Average a day')]);
+        overview.push([
+          number(data.income, look.income, `Entries!F${lastEntry + 1}`), null,
+          number(data.spent, look.text, `Entries!G${lastEntry + 1}`), null,
+          number(data.net, look.text, 'A12-C12'), null,
+          number(data.average, look.text, `C12/${data.days.length}`)
+        ]);
+
+        const charts = [];
+        const base = { text: look.text, line: look.line };
+        if (data.spent) {
+          charts.push({ ...base, title: 'Where it went', type: 'ring', at: [0, 13, 3, 30], series: [{
+            name: 'Spent', color: look.accent, colors: data.categories.map(c => look.category(c.name)),
+            labels: data.categories.map(c => c.name), values: data.categories.map(c => c.amount),
+            labelRef: `Categories!$A$2:$A$${lastCat}`, valueRef: `Categories!$B$2:$B$${lastCat}`
+          }] });
+          // A long history would be hundreds of hair-thin bars, so the graph keeps the last 31 days
+          const recent = data.days.slice(-31);
+          const firstRow = data.days.length - recent.length + 2;
+          charts.push({ ...base, title: recent.length < data.days.length ? 'Spent each day, last 31 days' : 'Spent each day', type: 'bar', dates: true, at: [0, 31, 7, 48], series: [{
+            name: 'Out', color: look.accent,
+            colors: recent.map(d => (dailySpendingLimit && d.spent > dailySpendingLimit ? look.spend : look.accent)),
+            labels: recent.map(d => xlsxDate(d.date)), values: recent.map(d => d.spent),
+            labelRef: `Days!$A$${firstRow}:$A$${data.days.length + 1}`, valueRef: `Days!$C$${firstRow}:$C$${data.days.length + 1}`
+          }] });
+        }
+        const months = data.months.slice(-12);
+        const firstMonth = data.months.length - months.length + 2;
+        const monthRef = column => `Months!$${column}$${firstMonth}:$${column}$${data.months.length + 1}`;
+        charts.push({ ...base, title: 'In and out by month', type: 'bar', at: data.spent ? [4, 13, 7, 30] : [0, 13, 7, 30], series: [
+          { name: 'In', color: look.income, labels: months.map(m => monthName(m.date)), values: months.map(m => m.income), labelRef: monthRef('A'), valueRef: monthRef('B') },
+          { name: 'Out', color: look.accent, labels: months.map(m => monthName(m.date)), values: months.map(m => m.spent), labelRef: monthRef('A'), valueRef: monthRef('C') }
+        ] });
+
+        const banner = await drawExportBanner(look, period.title + typeName);
+        const png = Uint8Array.from(atob(banner.toDataURL('image/png').split(',')[1]), c => c.charCodeAt(0));
+
+        const sheets = [
+          { name: 'Overview', rows: overview, widths: [22, 2, 22, 2, 22, 2, 22], heights: { ...Array(10).fill(22.6), 10: 24, 11: 36 }, drawing: true },
+          { name: 'Entries', rows: entryRows, widths: [19, 11, 34, 18, 22, 14, 14, 15], heights: { 0: 26 }, freeze: 1, filter: `A1:H${lastEntry}` },
+          { name: 'Categories', rows: catRows, widths: [22, 15, 10, 10, 15], heights: { 0: 26 }, freeze: 1 },
+          { name: 'Days', rows: dayRows, widths: [20, 15, 15], heights: { 0: 26 }, freeze: 1 },
+          { name: 'Months', rows: monthRows, widths: [16, 15, 15, 15], heights: { 0: 26 }, freeze: 1 }
+        ];
+        const rel = (id, kind, target) => `<Relationship Id="rId${id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/${kind}" Target="${target}"/>`;
+        const rels = list => `${XML_HEAD}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${list.join('')}</Relationships>`;
+        const anchor = ([c1, r1, c2, r2], body) => `<xdr:twoCellAnchor><xdr:from><xdr:col>${c1}</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>${r1}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:to><xdr:col>${c2}</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>${r2}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to>${body}<xdr:clientData/></xdr:twoCellAnchor>`;
+        const drawing = anchor([0, 0, 7, 10], '<xdr:pic><xdr:nvPicPr><xdr:cNvPr id="1" name="Dedun"/><xdr:cNvPicPr/></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic>')
+          + charts.map((c, i) => anchor(c.at, `<xdr:graphicFrame macro=""><xdr:nvGraphicFramePr><xdr:cNvPr id="${i + 2}" name="${xmlText(c.title)}"/><xdr:cNvGraphicFramePr/></xdr:nvGraphicFramePr><xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" r:id="rId${i + 2}"/></a:graphicData></a:graphic></xdr:graphicFrame>`)).join('');
+        const typeOf = 'application/vnd.openxmlformats-officedocument.';
+
+        const files = {
+          '[Content_Types].xml': `${XML_HEAD}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/xl/workbook.xml" ContentType="${typeOf}spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${typeOf}spreadsheetml.styles+xml"/><Override PartName="/xl/drawings/drawing1.xml" ContentType="${typeOf}drawing+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="${typeOf}spreadsheetml.worksheet+xml"/>`).join('')}${charts.map((_, i) => `<Override PartName="/xl/charts/chart${i + 1}.xml" ContentType="${typeOf}drawingml.chart+xml"/>`).join('')}</Types>`,
+          '_rels/.rels': rels([rel(1, 'officeDocument', 'xl/workbook.xml')]),
+          'xl/workbook.xml': `${XML_HEAD}<workbook ${XLSX_NS}><sheets>${sheets.map((s, i) => `<sheet name="${s.name}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="1" hidden="1">Entries!$A$1:$H$${lastEntry}</definedName></definedNames></workbook>`,
+          'xl/_rels/workbook.xml.rels': rels([...sheets.map((_, i) => rel(i + 1, 'worksheet', `worksheets/sheet${i + 1}.xml`)), rel(sheets.length + 1, 'styles', 'styles.xml')]),
+          'xl/styles.xml': stylesXml(look.line),
+          'xl/worksheets/_rels/sheet1.xml.rels': rels([rel(1, 'drawing', '../drawings/drawing1.xml')]),
+          'xl/drawings/drawing1.xml': `${XML_HEAD}<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">${drawing}</xdr:wsDr>`,
+          'xl/drawings/_rels/drawing1.xml.rels': rels([rel(1, 'image', '../media/banner.png'), ...charts.map((_, i) => rel(i + 2, 'chart', `../charts/chart${i + 1}.xml`))]),
+          'xl/media/banner.png': png
+        };
+        sheets.forEach((s, i) => { files[`xl/worksheets/sheet${i + 1}.xml`] = worksheetXml({ ...s, tab: look.accent }); });
+        charts.forEach((c, i) => { files[`xl/charts/chart${i + 1}.xml`] = chartXml(c); });
+        return zipFiles(files);
       }
 
       function getFullBackupJson() {
@@ -14995,6 +15472,8 @@
           categoryBudgets,
           allowanceReminder,
           recurringTransactions,
+          reminders,
+          goals,
           emergencyBuffer,
           countEmptyDaysStreak,
           planTargetMode,
@@ -15008,7 +15487,6 @@
         populatePdfMonthOptions();
         const modal = document.getElementById('exportHubModal');
         if (modal) modal.classList.add('open');
-        ensureXlsxLoaded().catch(() => {});
         ensureJsPdfLoaded().catch(() => {});
       }
 
@@ -15066,520 +15544,147 @@
         }
       }
 
-      function generatePdfCategoryChartCanvas(categoryTotals, totalSpend) {
-        const canvas = document.createElement('canvas');
-        canvas.width = 1000;
-        canvas.height = 380;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return null;
-
-        // Clean white background
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        const colors = [
-          '#b89058', '#4a90e2', '#50e3c2', '#f5a623',
-          '#d0021b', '#9013fe', '#417505', '#8b572a', '#7ed321'
-        ];
-
-        const cats = Object.keys(categoryTotals).sort((a, b) => categoryTotals[b] - categoryTotals[a]);
-
-        if (cats.length === 0 || totalSpend <= 0) {
-          ctx.fillStyle = '#6b7280';
-          ctx.font = '22px "Work Sans", sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText('No expenses recorded for this statement period.', canvas.width / 2, canvas.height / 2);
-          return canvas;
-        }
-
-        // Draw Donut Chart on left
-        const centerX = 220;
-        const centerY = 190;
-        const outerRadius = 135;
-        const innerRadius = 72;
-
-        let startAngle = -Math.PI / 2;
-        cats.forEach((cat, idx) => {
-          const sliceAngle = (categoryTotals[cat] / totalSpend) * (Math.PI * 2);
-          const endAngle = startAngle + sliceAngle;
-          const color = colors[idx % colors.length];
-
-          ctx.beginPath();
-          ctx.arc(centerX, centerY, outerRadius, startAngle, endAngle);
-          ctx.arc(centerX, centerY, innerRadius, endAngle, startAngle, true);
-          ctx.closePath();
-          ctx.fillStyle = color;
-          ctx.fill();
-
-          startAngle = endAngle;
-        });
-
-        // Center total
-        ctx.fillStyle = '#111827';
-        ctx.font = 'bold 20px Manrope, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(formatLKR(totalSpend), centerX, centerY + 2);
-        ctx.fillStyle = '#6b7280';
-        ctx.font = '13px "Work Sans", sans-serif';
-        ctx.fillText('Total Expenses', centerX, centerY + 22);
-
-        // Legend / Bar Breakdown on right
-        const legendX = 460;
-        let legendY = 40;
-        const barMaxW = 480;
-
-        ctx.textAlign = 'left';
-        cats.slice(0, 6).forEach((cat, idx) => {
-          const amt = categoryTotals[cat];
-          const pct = ((amt / totalSpend) * 100).toFixed(1);
-          const color = colors[idx % colors.length];
-          const barW = Math.max((amt / totalSpend) * barMaxW, 4);
-
-          // Color indicator
-          ctx.fillStyle = color;
-          ctx.fillRect(legendX, legendY - 14, 14, 14);
-
-          // Category label
-          ctx.fillStyle = '#1f2937';
-          ctx.font = 'bold 16px "Work Sans", sans-serif';
-          ctx.fillText(cat, legendX + 22, legendY);
-
-          // Value and percentage
-          ctx.textAlign = 'right';
-          ctx.fillStyle = '#111827';
-          ctx.font = 'bold 15px Manrope, sans-serif';
-          ctx.fillText(`${formatLKR(amt)} (${pct}%)`, legendX + barMaxW, legendY);
-          ctx.textAlign = 'left';
-
-          // Bar track
-          ctx.fillStyle = '#f3f4f6';
-          ctx.fillRect(legendX + 22, legendY + 8, barMaxW - 22, 8);
-          // Bar fill
-          ctx.fillStyle = color;
-          ctx.fillRect(legendX + 22, legendY + 8, Math.min(barW, barMaxW - 22), 8);
-
-          legendY += 54;
-        });
-
-        return canvas;
-      }
-
       async function generateMonthlyFinancialReport(action) {
-        showToast('Generating Monthly Spending Report PDF...');
-        const monthSelect = document.getElementById('pdfReportMonthSelect');
-        const monthKey = (monthSelect && monthSelect.value) ? monthSelect.value : getAvailableTransactionMonths()[0];
-        const [yStr, mStr] = monthKey.split('-');
-        const year = parseInt(yStr, 10);
-        const month = parseInt(mStr, 10) - 1;
+        const monthKey = document.getElementById('pdfReportMonthSelect').value || getAvailableTransactionMonths()[0];
+        const [year, month] = monthKey.split('-').map(Number);
+        const from = new Date(year, month - 1, 1);
+        const lastDay = new Date(year, month, 0);
+        const to = new Date(Math.min(+lastDay, Date.now()));
+        const monthName = from.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+        showToast('Making your PDF...');
 
-        const startOfMonth = new Date(year, month, 1, 0, 0, 0, 0).getTime();
-        const endOfMonth = new Date(year, month + 1, 0, 23, 59, 59, 999).getTime();
-        const monthName = new Date(year, month, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+        try {
+          await ensureJsPdfLoaded();
+          const all = getTransactionsWithRunningBalances().slice().sort((a, b) => a.timestamp - b.timestamp);
+          const entries = all.filter(t => t.timestamp >= +from && t.timestamp < +new Date(year, month, 1));
+          const before = all.filter(t => t.timestamp < +from);
+          const opening = before.length ? before[before.length - 1].runningBalance : 0;
+          const data = analyseEntries(entries, from, to);
+          const look = getWorldStyle(false); // paper colours, even in dark mode
+          const banner = await drawExportBanner(look, monthName);
 
-        // Calculate running balances up to end of previous month
-        let startBalance = 0;
-        const monthTxs = [];
-        let totalIncome = 0;
-        let totalSpend = 0;
-        const categoryTotals = {};
+          const JsPDFClass = window.jspdf ? window.jspdf.jsPDF : window.jsPDF;
+          const doc = new JsPDFClass({ unit: 'pt', format: 'a4' });
+          const W = doc.internal.pageSize.getWidth();
+          const H = doc.internal.pageSize.getHeight();
+          const M = 36;
+          const inner = W - M * 2;
+          const text = (value, x, y, { size = 9, bold = false, color = look.text, align = 'left' } = {}) => {
+            doc.setFont('helvetica', bold ? 'bold' : 'normal');
+            doc.setFontSize(size);
+            doc.setTextColor(color);
+            doc.text(String(value), x, y, { align });
+          };
+          const box = (x, y, w, h, r, color) => {
+            doc.setFillColor(color);
+            doc.roundedRect(x, y, w, h, r, r, 'F');
+          };
+          const fit = (value, width, size = 9) => {
+            doc.setFontSize(size);
+            let out = String(value);
+            if (doc.getTextWidth(out) <= width) return out;
+            while (out.length > 1 && doc.getTextWidth(out + '...') > width) out = out.slice(0, -1);
+            return out.trimEnd() + '...';
+          };
+          let y = 0;
 
-        const sortedAll = [...transactions].sort((a, b) => a.timestamp - b.timestamp);
-        let runBal = 0;
-        sortedAll.forEach(t => {
-          if (t.timestamp < startOfMonth) {
-            runBal += (t.type === 'income' ? t.amount : -t.amount);
-          } else if (t.timestamp <= endOfMonth) {
-            if (monthTxs.length === 0) {
-              startBalance = runBal;
-            }
-            runBal += (t.type === 'income' ? t.amount : -t.amount);
-            if (t.type === 'income') totalIncome += t.amount;
-            if (t.type === 'spend') {
-              totalSpend += t.amount;
-              categoryTotals[t.category] = (categoryTotals[t.category] || 0) + t.amount;
-            }
-            monthTxs.push({
-              ...t,
-              runningBalance: runBal
+          // columns: [title, x from the left margin, width, align]
+          const table = (columns, rows) => {
+            const put = (value, [, x, width, align], rowY, options) => text(fit(value, width - 12), M + x + (align === 'right' ? width - 6 : 6), rowY, { ...options, align });
+            const heading = () => {
+              box(M, y, inner, 22, 6, look.accent);
+              columns.forEach(c => put(c[0], c, y + 14.5, { bold: true, color: look.onAccent }));
+              y += 22;
+            };
+            heading();
+            rows.forEach((row, i) => {
+              if (y > H - 64) {
+                doc.addPage();
+                y = 40;
+                heading();
+              }
+              if (i % 2) box(M, y, inner, 20, 0, look.page);
+              row.forEach((cell, n) => put(cell.v, columns[n], y + 13.5, cell));
+              y += 20;
             });
-          }
-        });
+          };
 
-        if (monthTxs.length === 0 && startBalance === 0) {
-          startBalance = runBal;
-        }
-
-        const endBalance = startBalance + totalIncome - totalSpend;
-        const netSavings = totalIncome - totalSpend;
-
-        // Initialize jsPDF
-        if (typeof window.jspdf === 'undefined' && typeof jsPDF === 'undefined') {
-          showToast('Initializing PDF engine...');
-          try {
-            await ensureJsPdfLoaded();
-          } catch (e) {
-            showToast('Error: PDF engine not available');
-            return;
-          }
-        }
-        const JsPDFClass = (window.jspdf && window.jspdf.jsPDF) ? window.jspdf.jsPDF : window.jsPDF;
-        if (!JsPDFClass) {
-          showToast('Error: PDF engine not available');
-          return;
-        }
-
-        const doc = new JsPDFClass({
-          orientation: 'portrait',
-          unit: 'pt',
-          format: 'a4'
-        });
-
-        const pageWidth = doc.internal.pageSize.getWidth();
-        const pageHeight = doc.internal.pageSize.getHeight();
-        const margin = 36;
-        const contentWidth = pageWidth - (margin * 2);
-
-        function drawPageHeader(titleSuffix) {
-          // Top accent bar
-          doc.setFillColor(184, 144, 88);
-          doc.rect(0, 0, pageWidth, 5, 'F');
-
-          // Header block
-          doc.setFillColor(248, 246, 240);
-          doc.rect(margin, 20, contentWidth, 54, 'F');
-          doc.setDrawColor(218, 210, 196);
-          doc.rect(margin, 20, contentWidth, 54, 'S');
-
-          doc.setTextColor(24, 28, 36);
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(16);
-          doc.text('DEDUN CASH ADVISER', margin + 14, 42);
-
-          doc.setFont('helvetica', 'normal');
-          doc.setFontSize(9);
-          doc.setTextColor(100, 105, 115);
-          doc.text(`MONTHLY FINANCIAL STATEMENT  ✦  ${monthName.toUpperCase()}`, margin + 14, 58);
-
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(9);
-          doc.setTextColor(184, 144, 88);
-          doc.text(titleSuffix || 'CONFIDENTIAL LOCAL STATEMENT', pageWidth - margin - 14, 42, { align: 'right' });
-
-          doc.setFont('helvetica', 'normal');
-          doc.setFontSize(8);
-          doc.setTextColor(120, 125, 135);
-          doc.text(`Generated: ${new Date().toLocaleDateString('en-GB')}`, pageWidth - margin - 14, 58, { align: 'right' });
-        }
-
-        function drawPageFooter(pageNum, totalPages) {
-          const footerY = pageHeight - 24;
-          doc.setDrawColor(220, 220, 220);
-          doc.setLineWidth(0.5);
-          doc.line(margin, footerY - 8, pageWidth - margin, footerY - 8);
-
-          doc.setFont('helvetica', 'normal');
-          doc.setFontSize(8);
-          doc.setTextColor(140, 140, 140);
-          doc.text('Verified Local Ledger Record — Stored Offline on Device', margin, footerY);
-          doc.text(`Page ${pageNum} of ${totalPages}`, pageWidth - margin, footerY, { align: 'right' });
-        }
-
-        // === PAGE 1: EXECUTIVE SUMMARY & CHARTS ===
-        drawPageHeader('EXECUTIVE SUMMARY');
-
-        let curY = 92;
-
-        // Section 1: KPI Metrics
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(11);
-        doc.setTextColor(24, 28, 36);
-        doc.text('1. FINANCIAL PERFORMANCE METRICS', margin, curY);
-        curY += 12;
-
-        const cardW = (contentWidth - 24) / 4;
-        const cardH = 48;
-        const kpis = [
-          { label: 'OPENING BALANCE', value: formatLKR(startBalance), color: [80, 80, 80] },
-          { label: 'TOTAL DEPOSITS', value: `+${formatLKR(totalIncome)}`, color: [46, 125, 50] },
-          { label: 'TOTAL WITHDRAWALS', value: `-${formatLKR(totalSpend)}`, color: [198, 40, 40] },
-          { label: 'NET CASHFLOW', value: `${netSavings >= 0 ? '+' : ''}${formatLKR(netSavings)}`, color: netSavings >= 0 ? [46, 125, 50] : [198, 40, 40] }
-        ];
-
-        kpis.forEach((kpi, idx) => {
-          const kpiX = margin + idx * (cardW + 8);
-          doc.setFillColor(252, 252, 253);
-          doc.rect(kpiX, curY, cardW, cardH, 'F');
-          doc.setDrawColor(225, 228, 232);
-          doc.rect(kpiX, curY, cardW, cardH, 'S');
-
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(7.5);
-          doc.setTextColor(120, 125, 135);
-          doc.text(kpi.label, kpiX + 8, curY + 14);
-
-          doc.setFont('courier', 'bold');
-          doc.setFontSize(10);
-          doc.setTextColor(...kpi.color);
-          doc.text(kpi.value, kpiX + 8, curY + 34);
-        });
-
-        curY += cardH + 18;
-
-        // Section 2: Expense Breakdown Chart
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(11);
-        doc.setTextColor(24, 28, 36);
-        doc.text('2. MONTHLY EXPENSE DISTRIBUTION & BY CATEGORY', margin, curY);
-        curY += 12;
-
-        const chartCanvas = generatePdfCategoryChartCanvas(categoryTotals, totalSpend);
-        if (chartCanvas) {
-          const chartDataUrl = chartCanvas.toDataURL('image/png');
-          const chartH = 175;
-          doc.addImage(chartDataUrl, 'PNG', margin, curY, contentWidth, chartH);
-          curY += chartH + 16;
-        }
-
-        // Section 3: Category Budget Performance
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(11);
-        doc.setTextColor(24, 28, 36);
-        doc.text('3. MONTHLY CATEGORY BUDGET ADHERENCE', margin, curY);
-        curY += 12;
-
-        const colW = [140, 95, 95, 95, 98];
-        const bHeaderY = curY;
-        doc.setFillColor(242, 244, 247);
-        doc.rect(margin, bHeaderY, contentWidth, 18, 'F');
-        doc.setDrawColor(218, 222, 228);
-        doc.rect(margin, bHeaderY, contentWidth, 18, 'S');
-
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(7.5);
-        doc.setTextColor(70, 75, 85);
-        let bX = margin + 6;
-        doc.text('CATEGORY', bX, bHeaderY + 12);
-        bX += colW[0];
-        doc.text('BUDGET LIMIT', bX, bHeaderY + 12);
-        bX += colW[1];
-        doc.text('ACTUAL SPENT', bX, bHeaderY + 12);
-        bX += colW[2];
-        doc.text('VARIANCE', bX, bHeaderY + 12);
-        bX += colW[3];
-        doc.text('UTILIZATION / STATUS', bX, bHeaderY + 12);
-
-        curY += 18;
-
-        const activeCats = Object.keys(CATEGORIES);
-        let budgetRowCount = 0;
-        activeCats.forEach((cat) => {
-          const limit = categoryBudgets[cat] || 0;
-          const spent = categoryTotals[cat] || 0;
-          if (limit === 0 && spent === 0) return;
-          budgetRowCount++;
-
-          const isOver = limit > 0 && spent > limit;
-          const variance = limit > 0 ? (limit - spent) : 0;
-          const pct = limit > 0 ? Math.round((spent / limit) * 100) : null;
-
-          const rowY = curY;
-          if (budgetRowCount % 2 === 0) {
-            doc.setFillColor(250, 250, 252);
-            doc.rect(margin, rowY, contentWidth, 16, 'F');
-          }
-          doc.setDrawColor(235, 235, 240);
-          doc.line(margin, rowY + 16, margin + contentWidth, rowY + 16);
-
-          doc.setFont('helvetica', 'normal');
-          doc.setFontSize(8);
-          doc.setTextColor(24, 28, 36);
-
-          let rX = margin + 6;
-          doc.text(cat, rX, rowY + 11);
-          rX += colW[0];
-          doc.setFont('courier', 'normal');
-          doc.text(limit > 0 ? formatLKR(limit) : 'No limit set', rX, rowY + 11);
-          rX += colW[1];
-          doc.text(formatLKR(spent), rX, rowY + 11);
-          rX += colW[2];
-
-          if (limit > 0) {
-            if (isOver) {
-              doc.setTextColor(198, 40, 40);
-              doc.text(`-${formatLKR(spent - limit)}`, rX, rowY + 11);
-            } else {
-              doc.setTextColor(46, 125, 50);
-              doc.text(`+${formatLKR(variance)}`, rX, rowY + 11);
-            }
-          } else {
-            doc.setTextColor(120, 120, 120);
-            doc.text('—', rX, rowY + 11);
-          }
-
-          rX += colW[3];
-          if (limit > 0) {
-            if (isOver) {
-              doc.setTextColor(198, 40, 40);
-              doc.setFont('helvetica', 'bold');
-              doc.text(`OVER BUDGET (${pct}%)`, rX, rowY + 11);
-            } else {
-              doc.setTextColor(60, 65, 75);
-              doc.setFont('helvetica', 'normal');
-              doc.text(`${pct}% utilized`, rX, rowY + 11);
-            }
-          } else {
-            doc.setTextColor(120, 120, 120);
-            doc.setFont('helvetica', 'normal');
-            doc.text('Unbudgeted', rX, rowY + 11);
-          }
-
-          curY += 16;
-        });
-
-        if (budgetRowCount === 0) {
-          doc.setFont('helvetica', 'italic');
-          doc.setFontSize(8.5);
-          doc.setTextColor(120, 120, 120);
-          doc.text('No category budgets configured for this period.', margin + 8, curY + 12);
-          curY += 20;
-        }
-
-        // === PAGE 2+ : PASSBOOK TRANSACTION HISTORY ===
-        doc.addPage();
-        drawPageHeader('TRANSACTION PASSBOOK HISTORY');
-
-        curY = 92;
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(11);
-        doc.setTextColor(24, 28, 36);
-        doc.text(`4. PASSBOOK LEDGER ENTRIES (${monthTxs.length} TRANSACTIONS)`, margin, curY);
-        curY += 12;
-
-        const txColW = [62, 110, 160, 65, 65, 61];
-        function drawTxTableHeader(y) {
-          doc.setFillColor(242, 244, 247);
-          doc.rect(margin, y, contentWidth, 18, 'F');
-          doc.setDrawColor(218, 222, 228);
-          doc.rect(margin, y, contentWidth, 18, 'S');
-
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(7.5);
-          doc.setTextColor(70, 75, 85);
-          let x = margin + 5;
-          doc.text('DATE', x, y + 12);
-          x += txColW[0];
-          doc.text('CATEGORY', x, y + 12);
-          x += txColW[1];
-          doc.text('DESCRIPTION / TAGS', x, y + 12);
-          x += txColW[2];
-          doc.text('DEBIT (-)', x, y + 12);
-          x += txColW[3];
-          doc.text('CREDIT (+)', x, y + 12);
-          x += txColW[4];
-          doc.text('BALANCE', x, y + 12);
-        }
-
-        drawTxTableHeader(curY);
-        curY += 18;
-
-        if (monthTxs.length === 0) {
-          doc.setFont('helvetica', 'italic');
-          doc.setFontSize(9);
-          doc.setTextColor(120, 120, 120);
-          doc.text('No passbook transactions logged for this month.', margin + 8, curY + 16);
-        } else {
-          monthTxs.forEach((t, index) => {
-            if (curY > pageHeight - 55) {
-              doc.addPage();
-              drawPageHeader('TRANSACTION PASSBOOK HISTORY (CONT.)');
-              curY = 92;
-              drawTxTableHeader(curY);
-              curY += 18;
-            }
-
-            const rowY = curY;
-            const isAlt = index % 2 === 0;
-            if (isAlt) {
-              doc.setFillColor(252, 252, 254);
-              doc.rect(margin, rowY, contentWidth, 17, 'F');
-            }
-            doc.setDrawColor(238, 240, 244);
-            doc.line(margin, rowY + 17, margin + contentWidth, rowY + 17);
-
-            const dObj = new Date(t.timestamp);
-            const dStr = dObj.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
-
-            let x = margin + 5;
-            // Date
-            doc.setFont('helvetica', 'normal');
-            doc.setFontSize(8);
-            doc.setTextColor(50, 55, 65);
-            doc.text(dStr, x, rowY + 12);
-
-            // Category
-            x += txColW[0];
-            doc.setFont('helvetica', 'bold');
-            doc.text(t.category.length > 18 ? t.category.substring(0, 17) + '…' : t.category, x, rowY + 12);
-
-            // Description / Note + Tags
-            x += txColW[1];
-            doc.setFont('helvetica', 'normal');
-            doc.setTextColor(80, 85, 95);
-            const noteText = t.note ? t.note : '';
-            const tagText = (t.tags && t.tags.length > 0) ? ' [' + t.tags.map(tg => '#' + tg).join(' ') + ']' : '';
-            const fullDesc = (noteText + tagText).trim() || '—';
-            doc.text(fullDesc.length > 34 ? fullDesc.substring(0, 33) + '…' : fullDesc, x, rowY + 12);
-
-            // Debit
-            x += txColW[2];
-            doc.setFont('courier', 'normal');
-            if (t.type === 'spend') {
-              doc.setTextColor(198, 40, 40);
-              doc.text(formatLKR(t.amount), x, rowY + 12);
-            } else {
-              doc.setTextColor(150, 150, 150);
-              doc.text('—', x, rowY + 12);
-            }
-
-            // Credit
-            x += txColW[3];
-            if (t.type === 'income') {
-              doc.setTextColor(46, 125, 50);
-              doc.text(formatLKR(t.amount), x, rowY + 12);
-            } else {
-              doc.setTextColor(150, 150, 150);
-              doc.text('—', x, rowY + 12);
-            }
-
-            // Balance
-            x += txColW[4];
-            doc.setTextColor(24, 28, 36);
-            doc.setFont('courier', 'bold');
-            doc.text(formatLKR(t.runningBalance), x, rowY + 12);
-
-            curY += 17;
+          // Page 1: picture, numbers, graphs, budgets
+          const bannerH = (W * 700) / 1600;
+          doc.addImage(banner.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, W, bannerH);
+          y = bannerH + 12;
+          const quarter = (inner - 24) / 4;
+          [['Started with', opening, look.text], ['In', data.income, look.income], ['Out', data.spent, look.text], ['Ended with', opening + data.net, opening + data.net < 0 ? look.spend : look.text]].forEach(([name, value, color], i) => {
+            const x = M + i * (quarter + 8);
+            box(x, y, quarter, 52, 10, look.soft);
+            text(name, x + 12, y + 19, { color: look.text2 });
+            text(formatLKRWhole(value), x + 12, y + 39, { size: 14, bold: true, color });
           });
+          y += 62;
+
+          const graphs = document.createElement('canvas');
+          graphs.width = 1080;
+          graphs.height = 964;
+          const ctx = graphs.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, 1080, 964);
+          const paper = { ...look, card: look.page };
+          drawCategoryRing(ctx, paper, 0, 0, 1080, data);
+          drawSpendingBars(ctx, paper, 0, 494, 1080, data, dailySpendingLimit);
+          const graphsH = (inner * 964) / 1080;
+          doc.addImage(graphs.toDataURL('image/jpeg', 0.92), 'JPEG', M, y, inner, graphsH);
+
+          doc.addPage();
+          y = 48;
+          const budgets = Object.keys(categoryBudgets).filter(name => categoryBudgets[name] > 0);
+          if (budgets.length) {
+            text('Budgets', M, y, { size: 16, bold: true });
+            y += 12;
+            table([['Category', 0, 180], ['Limit', 180, 110, 'right'], ['Spent', 290, 110, 'right'], ['Left', 400, inner - 400, 'right']], budgets.map(name => {
+              const limit = categoryBudgets[name];
+              const spent = (data.categories.find(c => c.name === name) || { amount: 0 }).amount;
+              const over = spent > limit;
+              return [{ v: name, bold: true }, { v: formatLKRWhole(limit) }, { v: formatLKRWhole(spent) }, { v: over ? `Over by ${formatLKRWhole(spent - limit)}` : formatLKRWhole(limit - spent), color: over ? look.spend : look.income }];
+            }));
+            y += 34;
+          }
+
+          text('Entries', M, y, { size: 16, bold: true });
+          y += 12;
+          if (entries.length) {
+            table([['Date', 0, 60], ['What', 60, 160], ['Category', 220, 95], ['In', 315, 68, 'right'], ['Out', 383, 68, 'right'], ['Balance', 451, inner - 451, 'right']], entries.map(t => {
+              const income = t.type === 'income';
+              return [
+                { v: new Date(t.timestamp).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }), color: look.text2 },
+                { v: t.note || t.category, bold: true },
+                { v: t.category, color: look.text2 },
+                { v: income ? formatWhole(t.amount) : '', color: look.income },
+                { v: income ? '' : formatWhole(t.amount) },
+                { v: formatWhole(t.runningBalance), color: look.text2 }
+              ];
+            }));
+          } else {
+            text('No entries this month', M, y + 14, { color: look.text2 });
+          }
+
+          const pages = doc.internal.getNumberOfPages();
+          for (let i = 1; i <= pages; i++) {
+            doc.setPage(i);
+            text('Made with Dedun', M, H - 20, { size: 8, color: look.text2 });
+            text(`${i} of ${pages}`, W - M, H - 20, { size: 8, color: look.text2, align: 'right' });
+          }
+
+          shareOrSaveFile({
+            base64Data: doc.output('datauristring'),
+            mimeType: 'application/pdf',
+            fileName: `dedun-${monthKey}.pdf`,
+            title: `Dedun, ${monthName}`,
+            action: action || 'save'
+          });
+        } catch (err) {
+          console.error('PDF export failed', err);
+          showToast('The PDF could not be made');
         }
-
-        // Add page numbers
-        const totalPages = doc.internal.getNumberOfPages();
-        for (let i = 1; i <= totalPages; i++) {
-          doc.setPage(i);
-          drawPageFooter(i, totalPages);
-        }
-
-        const pdfBase64 = doc.output('datauristring');
-        const fileName = `dedun-monthly-report-${monthKey}.pdf`;
-
-        shareOrSaveFile({
-          base64Data: pdfBase64,
-          mimeType: 'application/pdf',
-          fileName: fileName,
-          title: `Dedun Spending Report (${monthName})`,
-          action: action || 'save'
-        });
-
-        showToast(`PDF Report ready for ${monthName}!`);
       }
 
       function setupExportHubModal() {
@@ -15745,6 +15850,8 @@
         renderCategoryBudgets();
         updateHomeBudgetAlerts();
         renderRecurringExpenses();
+        renderReminders();
+        renderGoals();
         checkAllowanceReminder();
         populatePdfMonthOptions();
 
@@ -16084,7 +16191,7 @@
             else if (targetInput.id === 'inputWeeklyGoalTools' || targetInput.id === 'inputWeeklyGoal') resolvedLabel = 'Weekly Budget Target';
             else if (targetInput.id === 'inputReminderAmount') resolvedLabel = 'Allowance Reminder';
             else if (targetInput.id === 'inputCatBudget') resolvedLabel = 'Category Budget Limit';
-            else resolvedLabel = targetInput.getAttribute('aria-label') || targetInput.getAttribute('placeholder') || 'Enter Amount';
+            else resolvedLabel = targetInput.dataset.padLabel || targetInput.getAttribute('aria-label') || targetInput.getAttribute('placeholder') || 'Enter Amount';
           }
           labelElem.textContent = resolvedLabel;
         }
@@ -17102,7 +17209,7 @@
             closeCalculatorNumpad(true);
             return true;
           }
-          const openModal = document.querySelector('.modal-backdrop.open');
+          const openModal = [...document.querySelectorAll('.modal-backdrop.open')].pop();
           if (openModal) {
             openModal.classList.remove('open');
             return true;
@@ -17219,158 +17326,479 @@
         }
       }
 
-      // --- Month Summary Modal Logic & html2canvas Export ---
+      // --- Month Summary: the snapshot picture for one month ---
+      let monthPicture = null;
+
       function setupMonthSummary() {
         const modal = document.getElementById('monthSummaryModal');
-        const btnOpen = document.getElementById('btnOpenMonthSummary');
-        const btnClose = document.getElementById('btnCloseMonthModal');
-        const btnPrev = document.getElementById('btnPrevMonth');
-        const btnNext = document.getElementById('btnNextMonth');
-        const btnPng = document.getElementById('btnDownloadMonthPng');
-
-        btnOpen.addEventListener('click', () => {
+        document.getElementById('btnOpenMonthSummary').addEventListener('click', () => {
           selectedMonthOffset = 0;
-          renderMonthSummaryContent();
           modal.classList.add('open');
-          ensureHtml2CanvasLoaded().catch(() => {});
+          renderMonthSummaryContent();
         });
-
-        btnClose.addEventListener('click', () => {
-          modal.classList.remove('open');
-        });
-
-        modal.addEventListener('click', (e) => {
+        document.getElementById('btnCloseMonthModal').addEventListener('click', () => modal.classList.remove('open'));
+        modal.addEventListener('click', e => {
           if (e.target === modal) modal.classList.remove('open');
         });
-
-        btnPrev.addEventListener('click', () => {
+        document.getElementById('btnPrevMonth').addEventListener('click', () => {
           selectedMonthOffset--;
           renderMonthSummaryContent();
         });
-
-        btnNext.addEventListener('click', () => {
+        document.getElementById('btnNextMonth').addEventListener('click', () => {
           selectedMonthOffset++;
           renderMonthSummaryContent();
         });
-
-        btnPng.addEventListener('click', async () => {
-          const captureEl = document.getElementById('monthCaptureArea');
-          if (!captureEl) return;
-          showToast('Generating certificate image...');
-          if (typeof html2canvas !== 'function') {
-            try {
-              await ensureHtml2CanvasLoaded();
-            } catch (err) {
-              showToast('Snapshot engine not available');
-              return;
-            }
-          }
-          const label = document.getElementById('monthNavLabel')?.textContent || 'monthly';
-          const filename = `ledger-month-summary-${label.replace(/\s+/g, '-').toLowerCase()}.png`;
-
-          if (typeof html2canvas === 'function') {
-            html2canvas(captureEl, {
-              scale: 2,
-              backgroundColor: '#1c1a15'
-            }).then(canvas => {
-              const dataUrl = canvas.toDataURL('image/png');
-              shareOrSaveFile({
-                base64Data: dataUrl,
-                mimeType: 'image/png',
-                fileName: filename,
-                title: 'Monthly Ledger Certificate',
-                action: 'share'
-              });
-            }).catch(err => {
-              console.error(err);
-              showToast('Failed to generate image.');
-            });
-          } else {
-            showToast('Snapshot engine not ready');
-          }
+        document.getElementById('btnDownloadMonthPng').addEventListener('click', () => {
+          if (monthPicture) shareOrSaveFile({ ...monthPicture, mimeType: 'image/png', action: 'share' });
         });
       }
 
-      function getSelectedMonthDate() {
-        const d = new Date();
-        d.setDate(1);
-        d.setMonth(d.getMonth() + selectedMonthOffset);
-        return d;
-      }
+      async function renderMonthSummaryContent() {
+        const offset = selectedMonthOffset;
+        const now = new Date();
+        const from = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+        const next = new Date(now.getFullYear(), now.getMonth() + offset + 1, 1);
+        const title = from.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+        const img = document.getElementById('monthPreviewImg');
+        document.getElementById('monthNavLabel').textContent = title;
+        document.getElementById('btnNextMonth').disabled = offset >= 0;
+        monthPicture = null;
 
-      function renderMonthSummaryContent() {
-        const targetDate = getSelectedMonthDate();
-        const year = targetDate.getFullYear();
-        const month = targetDate.getMonth();
-
-        const monthName = targetDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-        document.getElementById('monthNavLabel').textContent = monthName;
-        document.getElementById('monthCertificateSub').textContent = `${monthName} Accounting Summary`;
-
-        let totalIn = 0;
-        let totalOut = 0;
-        const catMap = {};
-
-        transactions.forEach(t => {
-          const tDate = new Date(t.timestamp);
-          if (tDate.getFullYear() === year && tDate.getMonth() === month) {
-            if (t.type === 'income') {
-              totalIn += t.amount;
-            } else {
-              totalOut += t.amount;
-              catMap[t.category] = (catMap[t.category] || 0) + t.amount;
-            }
-          }
-        });
-
-        const net = totalIn - totalOut;
-        document.getElementById('monthModalTotalIn').textContent = formatLKR(totalIn);
-        document.getElementById('monthModalTotalOut').textContent = formatLKR(totalOut);
-        
-        const netElem = document.getElementById('monthModalNet');
-        netElem.textContent = formatLKR(net);
-        netElem.className = net >= 0 ? 'amount-mono num-credit' : 'amount-mono num-debit';
-
-        // Top 3 categories
-        const sortedCats = Object.keys(catMap).map(cat => ({
-          category: cat,
-          amount: catMap[cat]
-        })).sort((a, b) => b.amount - a.amount).slice(0, 3);
-
-        const listElem = document.getElementById('monthTopCategoriesList');
-        if (sortedCats.length === 0) {
-          listElem.innerHTML = '<div style="font-size: 12px; color: var(--text-muted); font-style: italic;">No expenditures logged in this month.</div>';
-        } else {
-          let html = '';
-          sortedCats.forEach((item, index) => {
-            const meta = CATEGORIES[item.category] || { icon: '' };
-            const pct = totalOut > 0 ? ((item.amount / totalOut) * 100).toFixed(1) : 0;
-            html += `
-              <div class="top-cat-badge">
-                <span>#${index + 1} ${meta.icon} ${item.category} (${pct}%)</span>
-                <span class="amount-mono num-debit">${formatLKR(item.amount)}</span>
-              </div>
-            `;
-          });
-          listElem.innerHTML = html;
+        const all = getTransactionsWithRunningBalances().slice().sort((a, b) => a.timestamp - b.timestamp).filter(t => t.timestamp < +next);
+        const entries = all.filter(t => t.timestamp >= +from);
+        const balance = all.length ? all[all.length - 1].runningBalance : 0;
+        try {
+          const canvas = await drawSnapshot({ title, entries, from, to: new Date(Math.min(+next - 1, Date.now())), balance, list: false });
+          if (offset !== selectedMonthOffset) return;
+          const base64Data = canvas.toDataURL('image/png');
+          const data = analyseEntries(entries, from, new Date(+next - 1));
+          monthPicture = { base64Data, title: `Dedun, ${title}`, fileName: `dedun-${localDateStr(from).slice(0, 7)}.png` };
+          img.alt = `${title}: in ${formatLKRWhole(data.income)}, out ${formatLKRWhole(data.spent)}`;
+          img.src = base64Data;
+        } catch (err) {
+          console.error('Month picture failed', err);
+          showToast('The picture could not be made');
         }
+      }
+
+      // --- Reminders and goals ---
+      // A reminder's date is always its next due day. Ticking a repeating one moves the date on.
+      // reminder: { id, title, amount, category, date, day, repeat: 'none'|'week'|'month', times, log, finished, done: [{ due, at, txId }] }
+      // goal: { id, name, kind: 'save'|'payoff'|'limit', target, date, category, period: 'week'|'month', main, entries: [{ amount, at }] }
+      let reminders = [];
+      let goals = [];
+
+      const newId = prefix => `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      const TICK_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+
+      function loadPlans() {
+        const read = key => {
+          try {
+            const list = JSON.parse(localStorage.getItem(key) || '[]');
+            return Array.isArray(list) ? list : [];
+          } catch (e) {
+            console.warn('Could not read', key, e);
+            return [];
+          }
+        };
+        reminders = read(STORAGE_KEYS.REMINDERS);
+        goals = read(STORAGE_KEYS.GOALS);
+      }
+
+      function saveReminders() {
+        localStorage.setItem(STORAGE_KEYS.REMINDERS, JSON.stringify(reminders));
+        renderReminders();
+      }
+
+      function saveGoals() {
+        localStorage.setItem(STORAGE_KEYS.GOALS, JSON.stringify(goals));
+        renderGoals();
+      }
+
+      function parseDateKey(key) {
+        const [y, m, d] = key.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function daysUntil(key) {
+        return Math.round((parseDateKey(key) - parseDateKey(localDateStr())) / 86400000);
+      }
+
+      function dueWords(key) {
+        const n = daysUntil(key);
+        if (n < 0) return `${-n} ${n === -1 ? 'day' : 'days'} late`;
+        if (n === 0) return 'Today';
+        if (n === 1) return 'Tomorrow';
+        const date = parseDateKey(key).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+        return n <= 14 ? `${date}, in ${n} days` : date;
+      }
+
+      function nextDue(reminder) {
+        const d = parseDateKey(reminder.date);
+        if (reminder.repeat === 'week') d.setDate(d.getDate() + 7);
+        else {
+          // Keep the chosen day, or the last day of a shorter month
+          const last = new Date(d.getFullYear(), d.getMonth() + 2, 0);
+          last.setDate(Math.min(reminder.day, last.getDate()));
+          return localDateStr(last);
+        }
+        return localDateStr(d);
+      }
+
+      function tickReminder(id) {
+        const r = reminders.find(item => item.id === id);
+        if (!r || r.finished) return;
+        const done = { due: r.date, at: Date.now() };
+        if (r.log && r.amount > 0) {
+          const saved = window.processTransactionEntry('spend', r.amount, r.category, r.title, [], { silent: true });
+          if (saved) done.txId = saved.transaction.id;
+        }
+        r.done.push(done);
+        if (r.repeat === 'none' || (r.times && r.done.length >= r.times)) r.finished = true;
+        else r.date = nextDue(r);
+        saveReminders();
+        showToast(done.txId ? `Paid. ${formatLKRTidy(r.amount)} added to Passbook` : r.finished ? 'Done' : `Done. Next: ${dueWords(r.date)}`);
+      }
+
+      function untickReminder(id) {
+        const r = reminders.find(item => item.id === id);
+        if (!r || !r.done.length) return;
+        const last = r.done.pop();
+        r.date = last.due;
+        r.finished = false;
+        syncTransactionsFromStorage();
+        const hadEntry = last.txId && transactions.some(t => t.id === last.txId);
+        if (hadEntry) {
+          transactions = transactions.filter(t => t.id !== last.txId);
+          saveTransactions();
+          refreshAllViews();
+        }
+        saveReminders();
+        showToast(hadEntry ? 'Not paid. The entry was taken out of Passbook' : 'Marked as not done');
+      }
+
+      function reminderRow(r) {
+        const late = daysUntil(r.date) < 0;
+        const count = r.times ? `${r.done.length + 1} of ${r.times}` : { week: 'every week', month: 'every month', none: '' }[r.repeat];
+        const details = [r.amount ? formatLKRTidy(r.amount) : '', dueWords(r.date), count].filter(Boolean).join(' · ');
+        return `<div class="plan-row${late ? ' is-late' : ''}">
+          <button type="button" class="plan-tick" data-tick="${escapeHtml(r.id)}" aria-label="Mark ${escapeHtml(r.title)} as ${r.amount ? 'paid' : 'done'}">${TICK_SVG}</button>
+          <button type="button" class="plan-main" data-edit-reminder="${escapeHtml(r.id)}"><strong>${escapeHtml(r.title)}</strong><span>${details}</span></button>
+        </div>`;
+      }
+
+      function doneRow(r) {
+        const last = r.done[r.done.length - 1];
+        const date = new Date(last.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+        const paid = r.amount ? 'Paid' : 'Done';
+        return `<div class="plan-row is-done">
+          <button type="button" class="plan-tick" data-untick="${escapeHtml(r.id)}" aria-label="Mark ${escapeHtml(r.title)} as not ${paid.toLowerCase()}">${TICK_SVG}</button>
+          <button type="button" class="plan-main" data-edit-reminder="${escapeHtml(r.id)}"><strong>${escapeHtml(r.title)}</strong><span>${[r.amount ? formatLKRTidy(r.amount) : '', `${paid} ${date}`, r.times ? `${r.done.length} of ${r.times}` : ''].filter(Boolean).join(' · ')}</span></button>
+        </div>`;
+      }
+
+      // Bills live in Settings. Here they can be seen, and the ones that don't add themselves can be ticked.
+      function billRow(bill) {
+        const now = new Date();
+        const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+        const posted = bill.lastProcessedMonth === localDateStr(now).slice(0, 7);
+        const due = localDateStr(new Date(now.getFullYear(), now.getMonth(), Math.min(bill.dayOfMonth, lastDay)));
+        const state = posted ? 'Paid this month' : bill.autoPost ? `${dueWords(due)}, adds itself` : dueWords(due);
+        const tick = posted ? `<span class="plan-tick" aria-hidden="true">${TICK_SVG}</span>`
+          : bill.autoPost ? '<span class="plan-tick is-auto" aria-hidden="true"></span>'
+          : `<button type="button" class="plan-tick" data-pay-bill="${escapeHtml(bill.id)}" aria-label="Mark ${escapeHtml(bill.title)} as paid">${TICK_SVG}</button>`;
+        return `<div class="plan-row${posted ? ' is-done' : !bill.autoPost && daysUntil(due) < 0 ? ' is-late' : ''}">${tick}
+          <button type="button" class="plan-main" data-edit-bill="${escapeHtml(bill.id)}"><strong>${escapeHtml(bill.title)}</strong><span>${formatLKRTidy(bill.amount)} · ${state}</span></button>
+        </div>`;
+      }
+
+      function renderReminders() {
+        const open = reminders.filter(r => !r.finished).sort((a, b) => a.date.localeCompare(b.date));
+        const recent = Date.now() - 31 * 86400000;
+        const done = reminders.filter(r => r.done.length && r.done[r.done.length - 1].at > recent)
+          .sort((a, b) => b.done[b.done.length - 1].at - a.done[a.done.length - 1].at);
+
+        // Home shows only what is late or due in the next 3 days
+        const soon = open.filter(r => daysUntil(r.date) <= 3);
+        const card = document.getElementById('homeReminders');
+        card.hidden = !soon.length;
+        document.getElementById('homeRemindersList').innerHTML = soon.slice(0, 3).map(reminderRow).join('')
+          + (soon.length > 3 ? `<button type="button" class="plan-more" data-open-reminders>${soon.length - 3} more</button>` : '');
+
+        const target = getAllowanceTargetDate();
+        const section = (title, rows) => (rows.length ? `<h4 class="plan-heading">${title}</h4><div class="plan-list">${rows.join('')}</div>` : '');
+        document.getElementById('remindersList').innerHTML =
+          section('Main', [`<div class="plan-row"><span class="plan-tick is-auto" aria-hidden="true"></span>
+            <button type="button" class="plan-main" data-edit-allowance><strong>Allowance</strong><span>${formatLKRTidy(allowanceReminder.amount || 0)} · ${target ? dueWords(localDateStr(target)) : 'No date yet'}</span></button></div>`])
+          + (open.length ? section('Mine', open.map(reminderRow)) : '<h4 class="plan-heading">Mine</h4><p class="plan-empty">A payment plan, a debt, anything to do on a date.</p>')
+          + section('Monthly bills', recurringTransactions.map(billRow))
+          + section('Done', done.map(doneRow));
+      }
+
+      // Progress of any goal: how much of the target, and the words under the bar
+      function goalProgress(goal) {
+        if (goal.kind === 'limit') {
+          const now = new Date();
+          const from = goal.period === 'week' ? new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6) : new Date(now.getFullYear(), now.getMonth(), 1);
+          const value = transactions.reduce((total, t) => total + (t.type === 'spend' && t.timestamp >= +from && (goal.category === 'ALL' || t.category === goal.category) ? t.amount : 0), 0);
+          const left = goal.target - value;
+          return { value, over: left < 0, words: left < 0 ? `Over by ${formatLKRWhole(-left)}` : `${formatLKRWhole(left)} left ${goal.period === 'week' ? 'in these 7 days' : 'this month'}` };
+        }
+        const value = goal.entries.reduce((total, e) => total + e.amount, 0);
+        const left = goal.target - value;
+        if (left <= 0) return { value, reached: true, words: goal.kind === 'payoff' ? 'All paid' : 'You did it' };
+        if (!goal.date) return { value, words: `${formatLKRWhole(left)} to go` };
+        const days = daysUntil(goal.date);
+        if (days <= 0) return { value, over: days < 0, words: `${formatLKRWhole(left)} to go, ${dueWords(goal.date).toLowerCase()}` };
+        const by = parseDateKey(goal.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+        return { value, words: days < 7 ? `${formatLKRWhole(left)} to go by ${by}` : `${formatLKRWhole(Math.ceil(left / (days / 7)))} a week to finish by ${by}` };
+      }
+
+      function goalCard(goal) {
+        const p = goalProgress(goal);
+        const percent = Math.min(100, Math.max(0, (p.value / goal.target) * 100));
+        const sub = goal.kind === 'limit' ? (goal.category === 'ALL' ? 'All spending' : goal.category) : goal.kind === 'payoff' ? 'Pay off' : 'Save up';
+        return `<div class="goal-card${p.over ? ' is-over' : ''}${p.reached ? ' is-reached' : ''}">
+          <button type="button" class="plan-main" data-edit-goal="${escapeHtml(goal.id)}">
+            <strong>${escapeHtml(goal.name)}</strong><span>${escapeHtml(sub)}</span>
+          </button>
+          ${goal.kind === 'limit' ? '' : `<button type="button" class="goal-add" data-goal-money="${escapeHtml(goal.id)}" aria-label="Add money to ${escapeHtml(goal.name)}">Add</button>`}
+          <div class="goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(percent)}" aria-label="${escapeHtml(goal.name)}"><i style="width: ${percent}%;"></i></div>
+          <div class="goal-line"><b class="amount-mono">${formatLKRWhole(p.value)}</b> of ${formatWhole(goal.target)}<span>${p.words}</span></div>
+        </div>`;
+      }
+
+      function renderGoals() {
+        const main = goals.filter(g => g.main);
+        const home = document.getElementById('homeGoals');
+        home.hidden = !main.length;
+        home.innerHTML = main.map(goalCard).join('');
+
+        const others = goals.filter(g => !g.main);
+        document.getElementById('goalsList').innerHTML = `
+          <h4 class="plan-heading">Main, shown on Home</h4>
+          <div class="plan-list"><div class="plan-row"><button type="button" class="plan-main" data-edit-weekly><strong>Weekly spending</strong><span>Up to ${formatLKRWhole(weeklyGoal)} in 7 days</span></button></div></div>
+          ${main.map(goalCard).join('')}
+          <h4 class="plan-heading">Others</h4>
+          ${others.length ? others.map(goalCard).join('') : '<p class="plan-empty">Save for something, pay off a debt, or spend less on one thing.</p>'}`;
+      }
+
+      function setupPlans() {
+        const $ = id => document.getElementById(id);
+        const open = id => $(id).classList.add('open');
+        const close = id => $(id).classList.remove('open');
+        const pressed = (group, value) => $(group).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.value === value)));
+        const chosen = group => $(group).querySelector('[aria-pressed="true"]').dataset.value;
+        const fail = (id, bad) => $(id).classList.toggle('visible', bad);
+        const spendOptions = Object.keys(CATEGORIES).map(name => `<option value="${name}">${name}</option>`).join('');
+        $('reminderCategory').innerHTML = spendOptions;
+        $('goalCategory').innerHTML = `<option value="ALL">All spending</option>${spendOptions}`;
+
+        pressed('reminderRepeat', 'none');
+        pressed('goalKind', 'save');
+        pressed('goalPeriod', 'month');
+
+        document.querySelectorAll('.plan-modal').forEach(modal => {
+          modal.addEventListener('click', e => {
+            if (e.target === modal || e.target.closest('.modal-close-btn')) modal.classList.remove('open');
+          });
+        });
+        document.querySelectorAll('.plan-modal .theme-segmented').forEach(group => {
+          group.addEventListener('click', e => {
+            const button = e.target.closest('button');
+            if (!button) return;
+            pressed(group.id, button.dataset.value);
+            updateForms();
+          });
+        });
+
+        // Deleting needs a second tap on the same button
+        const confirmDelete = (id, action) => {
+          const button = $(id);
+          button.addEventListener('click', () => {
+            if (button.dataset.sure) action();
+            else {
+              button.dataset.sure = '1';
+              button.textContent = 'Tap again to delete';
+            }
+          });
+        };
+        const resetDelete = (id, visible) => {
+          delete $(id).dataset.sure;
+          $(id).textContent = 'Delete';
+          $(id).hidden = !visible;
+        };
+
+        let editingReminder = null;
+        let editingGoal = null;
+        let moneyGoal = null;
+
+        function updateForms() {
+          const amount = parseFloat($('reminderAmount').value) > 0;
+          const log = amount && $('reminderLog').checked;
+          $('reminderLogRow').hidden = !amount;
+          $('reminderCategoryRow').hidden = !log;
+          $('reminderTimesRow').hidden = chosen('reminderRepeat') === 'none';
+          const limit = chosen('goalKind') === 'limit';
+          $('goalLimitRow').hidden = !limit;
+          $('goalDateRow').hidden = limit;
+          $('goalStartRow').hidden = limit || !!editingGoal;
+          $('goalStartLabel').textContent = chosen('goalKind') === 'payoff' ? 'Already paid' : 'Already saved';
+          $('goalTargetLabel').textContent = { save: 'How much do you need?', payoff: 'How much do you owe?', limit: 'Spend no more than' }[chosen('goalKind')];
+        }
+
+        function openReminderForm(reminder) {
+          editingReminder = reminder || null;
+          const r = reminder || { title: '', amount: 0, category: 'Other', date: localDateStr(), repeat: 'none', times: 0, log: true };
+          $('reminderFormTitle').textContent = reminder ? 'Edit reminder' : 'New reminder';
+          $('reminderTitle').value = r.title;
+          $('reminderAmount').value = r.amount || '';
+          $('reminderDate').value = r.date;
+          $('reminderCategory').value = r.category;
+          $('reminderTimes').value = r.times || '';
+          $('reminderLog').checked = r.log;
+          pressed('reminderRepeat', r.repeat);
+          fail('reminderTitleError', false);
+          fail('reminderDateError', false);
+          resetDelete('btnDeleteReminder', !!reminder);
+          updateForms();
+          open('reminderFormModal');
+        }
+
+        $('reminderAmount').addEventListener('input', updateForms);
+        $('reminderAmount').addEventListener('change', updateForms);
+        $('reminderLog').addEventListener('change', updateForms);
+
+        $('reminderForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const title = $('reminderTitle').value.trim();
+          const date = $('reminderDate').value;
+          fail('reminderTitleError', !title);
+          fail('reminderDateError', !date);
+          if (!title || !date) return;
+          const amount = Math.max(0, parseFloat($('reminderAmount').value) || 0);
+          const repeat = chosen('reminderRepeat');
+          const r = editingReminder || { id: newId('rem'), done: [] };
+          const times = repeat === 'none' ? 0 : Math.max(0, parseInt($('reminderTimes').value, 10) || 0);
+          const changedDate = r.date !== date;
+          Object.assign(r, { title, amount, repeat, times, date, category: $('reminderCategory').value, log: $('reminderLog').checked });
+          if (changedDate || !r.day) r.day = parseDateKey(date).getDate();
+          // Editing can reopen a finished one: a new date, or more payments in the plan
+          r.finished = repeat === 'none' ? r.done.length > 0 && !changedDate : !!times && r.done.length >= times;
+          if (!editingReminder) reminders.push(r);
+          saveReminders();
+          close('reminderFormModal');
+          showToast('Reminder saved');
+        });
+        confirmDelete('btnDeleteReminder', () => {
+          reminders = reminders.filter(r => r !== editingReminder);
+          saveReminders();
+          close('reminderFormModal');
+          showToast('Reminder deleted');
+        });
+
+        function openGoalForm(goal) {
+          editingGoal = goal || null;
+          const g = goal || { name: '', kind: 'save', target: '', date: '', category: 'ALL', period: 'month', main: true };
+          $('goalFormTitle').textContent = goal ? 'Edit goal' : 'New goal';
+          $('goalName').value = g.name;
+          $('goalTarget').value = g.target;
+          $('goalStart').value = '';
+          $('goalDate').value = g.date || '';
+          $('goalCategory').value = g.category;
+          $('goalMain').checked = g.main;
+          pressed('goalKind', g.kind);
+          pressed('goalPeriod', g.period);
+          fail('goalNameError', false);
+          fail('goalTargetError', false);
+          resetDelete('btnDeleteGoal', !!goal);
+          updateForms();
+          open('goalFormModal');
+        }
+
+        $('goalForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const name = $('goalName').value.trim();
+          const target = parseFloat($('goalTarget').value);
+          fail('goalNameError', !name);
+          fail('goalTargetError', !(target > 0));
+          if (!name || !(target > 0)) return;
+          const g = editingGoal || { id: newId('goal'), entries: [] };
+          Object.assign(g, { name, target, kind: chosen('goalKind'), date: $('goalDate').value, category: $('goalCategory').value, period: chosen('goalPeriod'), main: $('goalMain').checked });
+          if (!editingGoal) {
+            const start = parseFloat($('goalStart').value);
+            if (g.kind !== 'limit' && start > 0) g.entries.push({ amount: start, at: Date.now() });
+            goals.push(g);
+          }
+          saveGoals();
+          close('goalFormModal');
+          showToast('Goal saved');
+        });
+        confirmDelete('btnDeleteGoal', () => {
+          goals = goals.filter(g => g !== editingGoal);
+          saveGoals();
+          close('goalFormModal');
+          showToast('Goal deleted');
+        });
+
+        function moveGoalMoney(sign) {
+          const amount = parseFloat($('goalMoneyAmount').value);
+          const current = moneyGoal.entries.reduce((total, e) => total + e.amount, 0);
+          const bad = !(amount > 0) || (sign < 0 && amount > current);
+          fail('goalMoneyError', bad);
+          if (bad) return;
+          moneyGoal.entries.push({ amount: sign * amount, at: Date.now() });
+          saveGoals();
+          close('goalMoneyModal');
+          showToast(goalProgress(moneyGoal).reached ? `${moneyGoal.name}: you reached it!` : `${sign > 0 ? 'Added' : 'Took out'} ${formatLKRTidy(amount)}`);
+        }
+        $('btnGoalMoneyIn').addEventListener('click', () => moveGoalMoney(1));
+        $('btnGoalMoneyOut').addEventListener('click', () => moveGoalMoney(-1));
+
+        $('btnNewReminder').addEventListener('click', () => openReminderForm());
+        $('btnNewGoal').addEventListener('click', () => openGoalForm());
+        $('btnOpenReminderModal').addEventListener('click', () => { renderReminders(); open('remindersModal'); });
+        $('btnOpenGoalModal').addEventListener('click', () => { renderGoals(); open('goalsModal'); });
+
+        document.addEventListener('click', e => {
+          const hit = name => {
+            const el = e.target.closest(`[data-${name}]`);
+            return el && (el.getAttribute(`data-${name}`) || true);
+          };
+          let id;
+          if ((id = hit('tick'))) tickReminder(id);
+          else if ((id = hit('untick'))) untickReminder(id);
+          else if ((id = hit('pay-bill'))) postBillNow(id);
+          else if ((id = hit('edit-reminder'))) openReminderForm(reminders.find(r => r.id === id));
+          else if ((id = hit('edit-bill'))) openRecurringEditModal(id);
+          else if (hit('edit-allowance')) window.openReminderModal();
+          else if (hit('open-reminders')) $('btnOpenReminderModal').click();
+          else if ((id = hit('edit-goal'))) openGoalForm(goals.find(g => g.id === id));
+          else if (hit('edit-weekly')) window.openWeeklyGoalModal();
+          else if ((id = hit('goal-money'))) {
+            moneyGoal = goals.find(g => g.id === id);
+            $('goalMoneyTitle').textContent = moneyGoal.name;
+            $('goalMoneyAmount').value = '';
+            fail('goalMoneyError', false);
+            open('goalMoneyModal');
+          }
+        });
       }
 
       // --- Weekly Goal Modal ---
       function setupWeeklyGoalModal() {
         const modal = document.getElementById('weeklyGoalModal');
-        const btnOpen = document.getElementById('btnOpenGoalModal');
         const btnClose = document.getElementById('btnCloseGoalModal');
         const btnSave = document.getElementById('btnSaveWeeklyGoal');
         const input = document.getElementById('inputWeeklyGoal');
         const error = document.getElementById('weeklyGoalError');
 
-        btnOpen.addEventListener('click', () => {
+        window.openWeeklyGoalModal = () => {
           input.value = weeklyGoal;
           error.classList.remove('visible');
           modal.classList.add('open');
           input.focus();
-        });
+        };
 
         btnClose.addEventListener('click', () => modal.classList.remove('open'));
         modal.addEventListener('click', (e) => {
@@ -17482,7 +17910,6 @@
       // --- Allowance Reminder Modal ---
       function setupReminderModal() {
         const modal = document.getElementById('reminderModal');
-        const btnOpen = document.getElementById('btnOpenReminderModal');
         const btnClose = document.getElementById('btnCloseReminderModal');
         const btnSave = document.getElementById('btnSaveReminder');
         const selectDay = document.getElementById('selectReminderDay');
@@ -17510,10 +17937,6 @@
           inputAmount.focus();
         }
         window.openReminderModal = openReminderModal;
-
-        if (btnOpen) {
-          btnOpen.addEventListener('click', openReminderModal);
-        }
 
         if (triggerBtn) {
           triggerBtn.addEventListener('click', openReminderModal);
@@ -18020,6 +18443,32 @@
 
       let currentEditingRec = null;
 
+      function postBillNow(id) {
+        const rec = recurringTransactions.find(r => r.id === id);
+        if (!rec) return;
+
+        const now = new Date();
+        const currentMonthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+        const newTx = {
+          id: 'tx_rec_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7),
+          type: 'spend',
+          amount: rec.amount,
+          category: rec.category,
+          note: `[Recurring] ${rec.title}`,
+          timestamp: Date.now()
+        };
+        lastAddedTxId = newTx.id;
+        transactions.push(newTx);
+        rec.lastProcessedMonth = currentMonthKey;
+        rec.lastProcessedTimestamp = Date.now();
+
+        saveTransactions();
+        saveRecurringTransactions();
+        refreshAllViews();
+        renderRecurringExpenses();
+        showToast(`Posted ${rec.title} (${formatLKR(rec.amount)}) to passbook!`);
+      }
+
       function renderRecurringExpenses() {
         const container = document.getElementById('recurringExpensesList');
         const countLabel = document.getElementById('recurringCountLabel');
@@ -18094,30 +18543,7 @@
         // Post now button
         container.querySelectorAll('.btn-post-rec-now').forEach(btn => {
           btn.addEventListener('click', () => {
-            const id = btn.dataset.id;
-            const rec = recurringTransactions.find(r => r.id === id);
-            if (!rec) return;
-
-            const now = new Date();
-            const currentMonthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-            const newTx = {
-              id: 'tx_rec_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7),
-              type: 'spend',
-              amount: rec.amount,
-              category: rec.category,
-              note: `[Recurring] ${rec.title}`,
-              timestamp: Date.now()
-            };
-            lastAddedTxId = newTx.id;
-            transactions.push(newTx);
-            rec.lastProcessedMonth = currentMonthKey;
-            rec.lastProcessedTimestamp = Date.now();
-
-            saveTransactions();
-            saveRecurringTransactions();
-            refreshAllViews();
-            renderRecurringExpenses();
-            showToast(`Posted ${rec.title} (${formatLKR(rec.amount)}) to passbook!`);
+            postBillNow(btn.dataset.id);
           });
         });
 
@@ -18350,7 +18776,12 @@
                 recurringTransactions = data.recurringTransactions;
               }
 
+              if (Array.isArray(data.reminders)) reminders = data.reminders;
+              if (Array.isArray(data.goals)) goals = data.goals;
+
               saveTransactions();
+              saveReminders();
+              saveGoals();
               saveWeeklyGoal();
               saveDailySpendingLimit();
               saveEmergencyBuffer();
@@ -18529,7 +18960,7 @@
         applyTheme(currentTheme);
 
         // Theme toggle buttons
-        document.querySelectorAll('.theme-btn').forEach(btn => {
+        document.querySelectorAll('[data-theme-val]').forEach(btn => {
           btn.addEventListener('click', () => {
             applyTheme(btn.dataset.themeVal);
           });
@@ -18548,6 +18979,7 @@
         setupMonthSummary();
         setupWeeklyGoalModal();
         setupReminderModal();
+        setupPlans();
         setupAllowanceDateSheet();
         setupCategoryBudgetModal();
         setupHomeBudgetAlert();
