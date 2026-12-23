@@ -434,7 +434,7 @@
       border-radius: 40px;
       padding: 6px 8px;
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       align-items: center;
       gap: 3px;
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -508,7 +508,7 @@
       color: var(--accent-gold);
     }
 
-    /* Elevated Center Menu Button */
+    /* Elevated Menu Button */
     .dock-tab-home .dock-home-bubble {
       width: 36px;
       height: 36px;
@@ -2600,11 +2600,6 @@
       margin-bottom: 4px !important;
     }
 
-    .density-compact .passbook-table td,
-    .density-compact .passbook-table th {
-      padding: 6px 8px !important;
-    }
-
     .density-compact .quick-spend-grid {
       gap: 6px !important;
     }
@@ -3005,15 +3000,6 @@
     }
 
     /* Clickable row indicator */
-    .passbook-table tbody tr {
-      cursor: pointer;
-      transition: background-color 0.15s ease;
-    }
-
-    .passbook-table tbody tr:hover {
-      background-color: var(--row-hover);
-    }
-
     .btn-row-edit {
       background: transparent;
       border: 1px solid var(--border-strong);
@@ -6025,44 +6011,6 @@
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
     }
 
-    .passbook-table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 12.5px;
-    }
-
-    .passbook-table th {
-      background-color: var(--bg-desk);
-      color: var(--text-secondary);
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border-strong);
-      border-right: 1px solid var(--ruled-line);
-      font-weight: 700;
-    }
-
-    .passbook-table th:last-child {
-      border-right: none;
-    }
-
-    .passbook-table td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--ruled-line);
-      border-right: 1px solid var(--ruled-line);
-      vertical-align: middle;
-    }
-
-    .passbook-table td:last-child {
-      border-right: none;
-    }
-
-    .passbook-table tr:hover {
-      background-color: var(--bg-card-subtle);
-    }
-
     .col-date {
       width: 90px;
       font-family: var(--font-mono);
@@ -6360,237 +6308,14 @@
         overflow: visible !important;
       }
 
-      .passbook-table thead {
-        display: none !important;
-      }
-
-      .passbook-table {
-        display: block !important;
-        width: 100% !important;
-        border: none !important;
-      }
-
-      .passbook-table tbody {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 10px !important;
-        width: 100% !important;
-      }
-
-      .passbook-table tr {
-        display: grid !important;
-        grid-template-columns: 1fr auto !important;
-        grid-template-rows: auto auto auto !important;
-        grid-template-areas:
-          "date action"
-          "desc amount"
-          "balance balance" !important;
-        gap: 6px 12px !important;
-        align-items: center !important;
-        width: 100% !important;
-        box-sizing: border-box !important;
-        background-color: var(--bg-card) !important;
-        border: 1px solid var(--border-color) !important;
-        border-left: 3.5px solid var(--accent-gold) !important;
-        border-radius: 14px !important;
-        padding: 12px 14px !important;
-        position: relative !important;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
-        transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease !important;
-      }
-
-      .passbook-table tr:hover {
-        background-color: var(--bg-card-subtle) !important;
-        border-color: var(--border-strong) !important;
-      }
-
-      .passbook-table tr:active {
-        transform: scale(0.995) !important;
-      }
-
       /* Distinct left accent borders for transaction types */
-      .passbook-table tr.tx-spend,
-      .passbook-table tr[data-type="spend"] {
-        border-left-color: var(--accent-spend) !important;
-      }
-
-      .passbook-table tr.tx-income,
-      .passbook-table tr[data-type="income"] {
-        border-left-color: var(--accent-income) !important;
-      }
-
-      .passbook-table td {
-        padding: 0 !important;
-        border: none !important;
-        box-sizing: border-box !important;
-      }
-
       /* 1. Date aligned to the left */
-      .passbook-table .col-date {
-        grid-area: date !important;
-        width: auto !important;
-        font-family: var(--font-mono) !important;
-        font-size: 11px !important;
-        font-weight: 600 !important;
-        color: var(--accent-gold) !important;
-        letter-spacing: 0.05em !important;
-        text-align: left !important;
-        justify-self: start !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        gap: 6px !important;
-      }
-
-      .passbook-table .col-date::before {
-        content: '' !important;
-        display: inline-block !important;
-        width: 6px !important;
-        height: 6px !important;
-        border-radius: 50% !important;
-        background-color: currentColor !important;
-        opacity: 0.8 !important;
-      }
-
       /* 2. Actions aligned to the top right */
-      .passbook-table .col-action {
-        grid-area: action !important;
-        width: auto !important;
-        justify-self: end !important;
-        text-align: right !important;
-      }
-
-      .passbook-table .row-action-group {
-        display: inline-flex !important;
-        align-items: center !important;
-        gap: 6px !important;
-      }
-
-      .passbook-table .btn-row-quick-note,
-      .passbook-table .btn-row-edit,
-      .passbook-table .btn-row-del {
-        width: 26px !important;
-        height: 26px !important;
-        border-radius: 6px !important;
-        border: 1px solid var(--border-strong) !important;
-        background: var(--bg-card-subtle) !important;
-      }
-
       /* 3. Description with category icon aligned to the left */
-      .passbook-table .col-desc {
-        grid-area: desc !important;
-        min-width: 0 !important;
-        width: auto !important;
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        text-align: left !important;
-        justify-self: start !important;
-      }
-
-      .passbook-table .desc-category {
-        display: flex !important;
-        align-items: center !important;
-        gap: 8px !important;
-        font-size: 13.5px !important;
-        font-weight: 600 !important;
-        color: var(--text-primary) !important;
-        text-align: left !important;
-      }
-
-      .passbook-table .desc-category .icon-badge {
-        width: 28px !important;
-        height: 28px !important;
-        border-radius: 8px !important;
-        background: var(--bg-card-subtle) !important;
-        border: 1px solid var(--border-color) !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        flex-shrink: 0 !important;
-        color: var(--accent-gold) !important;
-        margin-left: 0 !important;
-      }
-
-      .passbook-table .desc-note {
-        font-size: 11px !important;
-        color: var(--text-secondary) !important;
-        margin-top: 2px !important;
-        padding-left: 36px !important;
-        word-break: break-word !important;
-        line-height: 1.3 !important;
-        text-align: left !important;
-      }
-
       /* 4. Active transaction amount displayed on the middle right */
-      .passbook-table tr .col-num.num-debit,
-      .passbook-table tr .col-num.num-credit {
-        grid-area: amount !important;
-        justify-self: end !important;
-        text-align: right !important;
-        font-family: var(--font-mono) !important;
-        font-size: 14.5px !important;
-        font-weight: 700 !important;
-        white-space: nowrap !important;
-        align-self: center !important;
-      }
-
       /* Hide opposite irrelevant columns in cards */
-      .passbook-table tr.tx-spend .num-credit,
-      .passbook-table tr[data-type="spend"] .num-credit {
-        display: none !important;
-      }
-
-      .passbook-table tr.tx-income .num-debit,
-      .passbook-table tr[data-type="income"] .num-debit {
-        display: none !important;
-      }
-
-      .passbook-table tr.tx-spend .num-debit::before {
-        content: '- ' !important;
-      }
-
-      .passbook-table tr.tx-income .num-credit::before {
-        content: '+ ' !important;
-      }
-
       /* 5. Running Balance spanning across the bottom */
-      .passbook-table .col-balance,
-      .passbook-table td[data-label="Running Balance"] {
-        grid-area: balance !important;
-        grid-column: 1 / -1 !important;
-        display: flex !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        border-top: 1px dashed var(--ruled-line) !important;
-        padding-top: 7px !important;
-        margin-top: 3px !important;
-        font-size: 11.5px !important;
-        font-family: var(--font-mono) !important;
-        font-weight: 600 !important;
-        color: var(--text-primary) !important;
-      }
-
-      .passbook-table .col-balance::before,
-      .passbook-table td[data-label="Running Balance"]::before {
-        content: 'Running Balance' !important;
-        font-family: var(--font-sans) !important;
-        font-size: 10.5px !important;
-        font-weight: 600 !important;
-        text-transform: uppercase !important;
-        letter-spacing: 0.06em !important;
-        color: var(--text-secondary) !important;
-      }
-
-      /* Empty State in Card Mode */
-      .passbook-table tr:has(.empty-ledger-state),
-      .passbook-table td.empty-ledger-state {
-        display: block !important;
-        grid-column: 1 / -1 !important;
-        border-left: 1px solid var(--border-color) !important;
-        text-align: center !important;
-        padding: 24px 12px !important;
-      }
-    }
+      /* Empty State in Card Mode */    }
 
     /* Subtle fade-in and slide-down animation for new passbook transaction row */
     @keyframes txRowSlideDownFadeIn {
@@ -6602,12 +6327,6 @@
         opacity: 1;
         transform: translateY(0);
       }
-    }
-
-    .passbook-table tr.tx-row-new-entry {
-      animation: txRowSlideDownFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both !important;
-      position: relative;
-      z-index: 2;
     }
 
     /* Empty state */
@@ -7361,7 +7080,7 @@
       font-size: 13px;
     }
 
-    /* Cashflow: month calendar and day sheet */
+    /* Passbook: spending calendar and day list */
     .cashflow-calendar-card {
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
@@ -7459,7 +7178,6 @@
 
     .calendar-day-btn.is-selected {
       border-color: var(--accent-gold);
-      background: var(--bg-card-subtle);
     }
 
     .calendar-day-btn .day-num {
@@ -7483,27 +7201,116 @@
       color: var(--accent-gold);
     }
 
-    .day-dots {
+    /* Colour strength = how much was spent; gold is within the daily limit, red is over it */
+    .calendar-day-btn {
+      position: relative;
+      z-index: 0;
+    }
+
+    .calendar-day-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: 10px;
+      background: var(--accent-gold);
+      opacity: var(--heat, 0);
+    }
+
+    .calendar-day-btn.is-over::before {
+      background: var(--accent-spend);
+    }
+
+    .day-mark {
       display: flex;
-      gap: 3px;
-      height: 6px;
+      align-items: center;
+      justify-content: center;
+      height: 10px;
+      color: var(--accent-gold);
     }
 
-    .day-dot {
-      display: inline-block;
-      width: 6px;
-      height: 6px;
+    .day-mark svg,
+    .calendar-legend svg {
+      width: 10px;
+      height: 10px;
+    }
+
+    .day-in {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+    }
+
+    .day-in,
+    .calendar-legend i {
+      width: 7px;
+      height: 7px;
       border-radius: 9999px;
+      background: var(--accent-income);
     }
 
-    .day-dot.dot-in { background: var(--accent-income); }
-    .day-dot.dot-out { background: var(--accent-spend); }
+    .calendar-day-btn.is-allowance {
+      border: 1.5px dashed var(--accent-gold);
+      color: var(--accent-gold);
+      opacity: 1;
+    }
+
+    .calendar-grid.is-week {
+      position: relative;
+      gap: 6px;
+    }
+
+    .calendar-grid.is-week .calendar-day-btn {
+      justify-content: flex-end;
+      padding: 4px 0;
+    }
+
+    .day-bar {
+      position: relative;
+      width: 100%;
+      max-width: 26px;
+      height: 72px;
+      display: flex;
+      align-items: flex-end;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg-card-subtle);
+    }
+
+    .day-bar::before {
+      content: '';
+      width: 100%;
+      height: var(--fill, 0%);
+      border-radius: 8px;
+      background: var(--accent-gold);
+    }
+
+    .is-over .day-bar::before {
+      background: var(--accent-spend);
+    }
+
+    /* The daily limit sits halfway up every bar */
+    .day-bar::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 50%;
+      border-top: 1.5px dashed var(--text-secondary);
+    }
+
+    .day-name {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
 
     .calendar-legend {
       display: flex;
+      flex-wrap: wrap;
       justify-content: center;
-      gap: 16px;
-      margin-top: 8px;
+      gap: 4px 14px;
+      margin-top: 10px;
       font-size: 12px;
       color: var(--text-secondary);
     }
@@ -7511,13 +7318,203 @@
     .calendar-legend > span {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      white-space: nowrap;
     }
 
-    .calendar-legend .legend-today {
-      width: 12px;
-      height: 12px;
+    .calendar-legend svg {
+      color: var(--accent-gold);
+    }
+
+    .calendar-legend .legend-over {
+      background: var(--accent-spend);
+    }
+
+    .calendar-view-switch {
+      display: flex;
+      align-self: center;
+      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
       border-radius: 9999px;
+      background: var(--bg-card);
+    }
+
+    .calendar-view-switch button {
+      min-width: 64px;
+      min-height: 44px;
+      padding: 0 12px;
+      border: none;
+      border-radius: 9999px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .calendar-view-switch button[aria-pressed="true"] {
+      background: var(--accent-gold);
+      color: var(--bg-page);
+    }
+
+    .passbook-export-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .passbook-export-row .btn-safety {
+      min-height: 44px;
+      padding: 0 4px;
+      justify-content: center;
+      white-space: nowrap;
+    }
+
+    .passbook-filter-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .passbook-filter-note[hidden] {
+      display: none;
+    }
+
+    .passbook-filter-note button {
+      min-height: 44px;
+      padding: 0 8px;
+      border: none;
+      background: transparent;
+      color: var(--accent-gold);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .passbook-days {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pb-day {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      overflow: hidden;
+      scroll-margin-top: 12px;
+    }
+
+    .pb-day.is-selected {
+      border-color: var(--accent-gold);
+    }
+
+    .pb-day-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--bg-card-subtle);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .pb-day-title {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .pb-day-balance {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .pb-day-totals {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pb-entry {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      column-gap: 10px;
+      align-items: center;
+      padding: 8px 6px 8px 14px;
+      cursor: pointer;
+    }
+
+    .pb-entry + .pb-entry {
+      border-top: 1px solid var(--ruled-line);
+    }
+
+    .pb-entry:active {
+      background: var(--bg-card-subtle);
+    }
+
+    .pb-entry-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      overflow-wrap: anywhere;
+    }
+
+    .pb-entry-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+      overflow-wrap: anywhere;
+    }
+
+    .pb-entry-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .pb-entry-amt {
+      padding-right: 8px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pb-entry-actions {
+      display: flex;
+    }
+
+    .pb-entry-actions button {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 9999px;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .pb-entry-actions button:active {
+      color: var(--accent-gold);
+    }
+
+    .pb-entry-actions svg {
+      width: 17px;
+      height: 17px;
     }
 
     .calendar-month-totals {
@@ -7565,7 +7562,7 @@
       white-space: nowrap;
     }
 
-    /* Bottom sheets (day details, next allowance date) */
+    /* Bottom sheet (next allowance date) */
     .day-sheet-backdrop {
       position: fixed;
       top: 0;
@@ -7647,94 +7644,6 @@
       margin: 0;
     }
 
-    .day-sheet-net {
-      font-family: var(--font-mono);
-      font-size: 28px;
-      font-weight: 700;
-      line-height: 1.2;
-      margin-bottom: 12px;
-    }
-
-    .day-sheet-summary-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .day-sheet-figure {
-      background: var(--bg-card-subtle);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-
-    .day-sheet-figure-label {
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-
-    .day-sheet-figure-amt {
-      font-family: var(--font-mono);
-      font-size: 16px;
-      font-weight: 600;
-    }
-
-    .day-sheet-tx-list {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-    }
-
-    .day-sheet-tx-item {
-      width: 100%;
-      min-height: 56px;
-      padding: 8px 0;
-      background: transparent;
-      border: none;
-      border-top: 1px solid var(--border-strong);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--font-sans);
-      color: var(--text-primary);
-      text-align: left;
-      cursor: pointer;
-    }
-
-    .day-sheet-tx-item:active {
-      background: var(--bg-card-subtle);
-    }
-
-    .day-sheet-tx-item .tx-main {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .day-sheet-tx-item .tx-cat {
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .day-sheet-tx-item .tx-sub {
-      font-size: 12px;
-      color: var(--text-secondary);
-      overflow-wrap: anywhere;
-    }
-
-    .day-sheet-tx-item .tx-amt {
-      font-family: var(--font-mono);
-      font-size: 14px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .day-sheet-empty {
-      padding: 24px 0;
-      text-align: center;
-      font-size: 14px;
-      color: var(--text-secondary);
-    }
 
     /* Next allowance date */
     .btn-set-date-link {
@@ -8807,76 +8716,48 @@
         </div>
       </section>
 
-      <!-- SECTION 2.5: CASHFLOW (Month totals & calendar) -->
-      <section class="tab-page-section" id="secCashflow" data-section="cashflow" aria-labelledby="tabCashflow">
+      <!-- SECTION 3: PASSBOOK (Core Bank Passbook Ledger Table) -->
+      <section class="tab-page-section" id="secPassbook" data-section="passbook" aria-labelledby="tabPassbook">
         <div class="section-header">
-          <h2 class="section-title serif-title">Cashflow</h2>
+          <h2 id="passbookTitle" class="section-title serif-title">Passbook</h2>
+          <div class="calendar-view-switch" role="group" aria-label="Calendar view">
+            <button type="button" data-cal-view="week" aria-pressed="true">7 days</button>
+            <button type="button" data-cal-view="month" aria-pressed="false">Month</button>
+          </div>
         </div>
 
-        <!-- Month Calendar with Day Drill-In -->
+        <!-- Spending calendar: last 7 days as bars, or a month as a colour map -->
         <div class="cashflow-calendar-card" id="cashflowCalendarCard">
           <div class="calendar-nav-header">
-            <button type="button" class="calendar-nav-btn" id="btnCalPrevMonth" aria-label="Previous Month">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-            </button>
-            <div class="calendar-month-heading" id="calMonthHeading" aria-live="polite">October 2026</div>
-            <button type="button" class="calendar-nav-btn" id="btnCalNextMonth" aria-label="Next Month">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
+            <button type="button" class="calendar-nav-btn" id="btnCalPrevMonth" aria-label="Previous Month"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <div class="calendar-month-heading" id="calMonthHeading" aria-live="polite"></div>
+            <button type="button" class="calendar-nav-btn" id="btnCalNextMonth" aria-label="Next Month"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
           </div>
           <div class="calendar-month-totals">
             <div><span>In</span><strong class="num-credit" id="calMonthIn">Rs. 0</strong></div>
             <div><span>Out</span><strong class="num-debit" id="calMonthOut">Rs. 0</strong></div>
             <div><span>Net</span><strong id="calMonthNet">Rs. 0</strong></div>
           </div>
-          <div class="calendar-weekdays-row" aria-hidden="true">
-            <span class="calendar-weekday-cell">S</span>
-            <span class="calendar-weekday-cell">M</span>
-            <span class="calendar-weekday-cell">T</span>
-            <span class="calendar-weekday-cell">W</span>
-            <span class="calendar-weekday-cell">T</span>
-            <span class="calendar-weekday-cell">F</span>
-            <span class="calendar-weekday-cell">S</span>
+          <div class="calendar-weekdays-row" id="calWeekdaysRow" aria-hidden="true">
+            <span class="calendar-weekday-cell">S</span><span class="calendar-weekday-cell">M</span><span class="calendar-weekday-cell">T</span><span class="calendar-weekday-cell">W</span><span class="calendar-weekday-cell">T</span><span class="calendar-weekday-cell">F</span><span class="calendar-weekday-cell">S</span>
           </div>
-          <div class="calendar-grid" id="cashflowCalendarGrid" role="grid" aria-label="Monthly Cash Flow Calendar">
-            <!-- Dynamically populated day cells -->
-          </div>
-          <div class="calendar-legend" aria-hidden="true">
-            <span><i class="day-dot dot-in"></i>In</span>
-            <span><i class="day-dot dot-out"></i>Out</span>
-            <span><i class="legend-today"></i>Today</span>
-          </div>
+          <div class="calendar-grid" id="cashflowCalendarGrid"></div>
+          <div class="calendar-legend" id="calLegend"></div>
         </div>
 
-      </section>
-
-      <!-- SECTION 3: PASSBOOK (Core Bank Passbook Ledger Table) -->
-      <section class="tab-page-section" id="secPassbook" data-section="passbook" aria-labelledby="tabPassbook">
-        <div class="section-header">
-          <h2 id="passbookTitle" class="section-title serif-title">Passbook</h2>
-          <span class="header-subtext">Historical Entries & Bank Ledger</span>
-        </div>
-
-        <!-- Passbook Interactive Hint Bar -->
-        <div class="passbook-hint-bar">
-          <div class="hint-text">
-            <span id="hintEditIcon"></span>
-            <span><strong>Tip:</strong> Tap any row in the passbook table to edit amount, category, or note.</span>
-          </div>
-          <div style="display: flex; gap: 6px; align-items: center; flex-shrink: 0;">
-            <button type="button" class="btn-safety" id="btnQuickExportXlsx" style="padding: 5px 10px; font-size: 11px; display: inline-flex; align-items: center; gap: 4px; color: var(--accent-gold, #c9a66b);" title="Download Passbook Excel (.xlsx) file">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="16" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-              <span>Excel .xlsx</span>
-            </button>
-            <button type="button" class="btn-safety" id="btnDownloadPassbookSnapshot" style="padding: 5px 10px; font-size: 11px; display: inline-flex; align-items: center; gap: 4px;">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-              <span>Snapshot PNG</span>
-            </button>
-            <button type="button" class="btn-safety" id="btnPassbookExportHub" style="padding: 5px 10px; font-size: 11px; display: inline-flex; align-items: center; gap: 4px;">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-              <span>Export Hub</span>
-            </button>
-          </div>
+        <div class="passbook-export-row">
+          <button type="button" class="btn-safety" id="btnQuickExportXlsx">
+            <svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="16" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <span>Excel</span>
+          </button>
+          <button type="button" class="btn-safety" id="btnDownloadPassbookSnapshot">
+            <svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+            <span>Snapshot</span>
+          </button>
+          <button type="button" class="btn-safety" id="btnPassbookExportHub">
+            <svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Export Hub</span>
+          </button>
         </div>
 
         <!-- Filter Controls with Quick Search Suggestions -->
@@ -8913,24 +8794,13 @@
         <!-- Dynamic Tag Quick-Filter Pills -->
         <div class="passbook-tag-pills" id="passbookTagPills" aria-label="Quick tag filters"></div>
 
-        <!-- Passbook Table -->
-        <div class="passbook-table-card" id="passbookTableCard">
-          <table class="passbook-table" id="passbookTable">
-            <thead>
-              <tr>
-                <th scope="col" class="col-date">Date</th>
-                <th scope="col" class="col-desc">Description</th>
-                <th scope="col" class="col-num">Spent</th>
-                <th scope="col" class="col-num">Added</th>
-                <th scope="col" class="col-num">Balance</th>
-                <th scope="col" class="col-action">Action</th>
-              </tr>
-            </thead>
-            <tbody id="passbookBody">
-              <!-- Dynamically populated passbook rows -->
-            </tbody>
-          </table>
+        <div class="passbook-filter-note" id="passbookFilterNote" hidden>
+          <span id="passbookFilterText"></span>
+          <button type="button" id="btnClearPassbookFilters">Clear</button>
         </div>
+
+        <!-- Entries grouped by day -->
+        <div class="passbook-days" id="passbookBody"></div>
       </section>
 
       <!-- SECTION 4: SETTINGS (Topics Menu & Single-Topic Drilldown Views) -->
@@ -9710,22 +9580,10 @@
     </div><!-- /.ledger-inner-wrap -->
   </main>
 
-  <!-- Floating Curved Bottom Navigation Dock with 5 Items -->
+  <!-- Floating Curved Bottom Navigation Dock with 4 Items -->
   <nav class="bottom-dock-bar" aria-label="Main Navigation">
-    <div class="bottom-dock-inner dock-five-items" role="tablist">
-      <!-- 1. Report -->
-      <button type="button" class="dock-tab-btn" data-target-section="expense" role="tab" aria-selected="false" id="tabExpense" aria-label="Expense Report">
-        <span class="dock-tab-icon" id="dockIconExpense"></span>
-        <span class="dock-tab-label">Report</span>
-      </button>
-
-      <!-- 2. Cashflow -->
-      <button type="button" class="dock-tab-btn" data-target-section="cashflow" role="tab" aria-selected="false" id="tabCashflow" aria-label="Cash Flow">
-        <span class="dock-tab-icon" id="dockIconCashflow"></span>
-        <span class="dock-tab-label">Cashflow</span>
-      </button>
-
-      <!-- 3. Menu (Center Home Hub) -->
+    <div class="bottom-dock-inner dock-four-items" role="tablist">
+      <!-- 1. Menu -->
       <button type="button" class="dock-tab-btn dock-tab-home active" data-target-section="home" role="tab" aria-selected="true" id="tabHome" aria-label="Menu Home">
         <div class="dock-home-bubble">
           <span class="dock-tab-icon" id="dockIconHome"></span>
@@ -9733,13 +9591,19 @@
         <span class="dock-tab-label">Menu</span>
       </button>
 
-      <!-- 4. Passbook -->
+      <!-- 2. Passbook -->
       <button type="button" class="dock-tab-btn" data-target-section="passbook" role="tab" aria-selected="false" id="tabPassbook" aria-label="Passbook">
         <span class="dock-tab-icon" id="dockIconPassbook"></span>
         <span class="dock-tab-label">Passbook</span>
       </button>
 
-      <!-- 5. Settings -->
+      <!-- 3. Report -->
+      <button type="button" class="dock-tab-btn" data-target-section="expense" role="tab" aria-selected="false" id="tabExpense" aria-label="Expense Report">
+        <span class="dock-tab-icon" id="dockIconExpense"></span>
+        <span class="dock-tab-label">Report</span>
+      </button>
+
+      <!-- 4. Settings -->
       <button type="button" class="dock-tab-btn" data-target-section="settings" role="tab" aria-selected="false" id="tabSettings" aria-label="Settings">
         <span class="dock-tab-icon" id="dockIconSettings"></span>
         <span class="dock-tab-label">Settings</span>
@@ -10405,34 +10269,6 @@
             </button>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 15. Cashflow Day Detail Bottom Sheet Modal -->
-  <div id="dayDetailModal" class="day-sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="daySheetDateHeading">
-    <div class="day-sheet-card">
-      <div class="day-sheet-handle" id="daySheetHandle" title="Dismiss Sheet"></div>
-      <div class="day-sheet-header">
-        <h3 id="daySheetDateHeading" class="day-sheet-title">Date Details</h3>
-        <button type="button" class="modal-close-btn" id="btnCloseDayDetailSheet" aria-label="Close day detail sheet" style="min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;">&times;</button>
-      </div>
-
-      <div class="day-sheet-net" id="daySheetNet">Rs. 0</div>
-
-      <div class="day-sheet-summary-row">
-        <div class="day-sheet-figure">
-          <div class="day-sheet-figure-label">In</div>
-          <div class="day-sheet-figure-amt num-credit" id="daySheetMoneyIn">Rs. 0</div>
-        </div>
-        <div class="day-sheet-figure">
-          <div class="day-sheet-figure-label">Out</div>
-          <div class="day-sheet-figure-amt num-debit" id="daySheetMoneyOut">Rs. 0</div>
-        </div>
-      </div>
-
-      <div class="day-sheet-tx-list" id="daySheetTxList" role="list">
-        <!-- Dynamically populated day entries -->
       </div>
     </div>
   </div>
@@ -14254,72 +14090,56 @@
           return true;
         });
 
+        const isFiltered = selectedCat !== 'ALL' || selectedTag !== 'ALL' || !!searchTerm;
+        const filterNote = document.getElementById('passbookFilterNote');
+        filterNote.hidden = !isFiltered;
+        if (isFiltered) {
+          const names = [];
+          if (searchTerm) names.push(`"${searchTerm}"`);
+          if (selectedCat !== 'ALL') names.push(selectedCat);
+          if (selectedTag !== 'ALL') names.push(selectedTag === '__untagged__' ? 'Untagged' : '#' + selectedTag);
+          document.getElementById('passbookFilterText').textContent = 'Totals show only ' + names.join(', ');
+        }
+
         if (filtered.length === 0) {
-          tbody.innerHTML = `
-            <tr>
-              <td colspan="6" class="empty-ledger-state">
-                No matching transactions recorded in this passbook.
-              </td>
-            </tr>
-          `;
+          tbody.innerHTML = `<div class="empty-ledger-state">${isFiltered ? 'No matching entries' : 'No entries yet'}</div>`;
           return;
         }
 
-        let rows = '';
-        filtered.forEach(t => {
-          const isNew = (lastAddedTxId && t.id === lastAddedTxId);
-          const newClass = isNew ? ' tx-row-new-entry' : '';
-          const dateObj = new Date(t.timestamp);
-          const dateStr = dateObj.toLocaleDateString('en-GB', {
-            day: '2-digit',
-            month: 'short',
-            year: 'numeric'
-          });
-
-          const meta = t.type === 'income'
-            ? (INCOME_SOURCES[t.category] || { icon: ICONS.otherIncome })
-            : (CATEGORIES[t.category] || { icon: ICONS.other });
-
-          const withdrawalStr = t.type === 'spend' ? formatLKR(t.amount) : '—';
-          const depositStr = t.type === 'income' ? formatLKR(t.amount) : '—';
-          const balanceStr = formatLKR(t.runningBalance);
-
-          const tagsHtml = (t.tags && t.tags.length > 0)
-            ? `<div class="desc-tags">${t.tags.map(tg => `<span class="tx-tag-badge" data-tag="${escapeHtml(tg)}" title="Filter by #${escapeHtml(tg)}">#${escapeHtml(tg)}</span>`).join('')}</div>`
-            : '';
-
-          const addedLaterHtml = t.catchUp ? '<span class="added-later-badge">Added later</span>' : '';
-
-          rows += `
-            <tr data-id="${t.id}" data-type="${t.type}" class="clickable-tx-row tx-${t.type}${newClass}" title="Click to edit entry">
-              <td class="col-date">${dateStr}</td>
-              <td class="col-desc">
-                <div class="desc-category" style="display: flex; align-items: center; flex-wrap: wrap;">
-                  <span class="icon-badge">${meta.icon}</span>
-                  <span>${escapeHtml(t.category)}</span>
-                  ${addedLaterHtml}
-                </div>
-                ${t.note ? `<div class="desc-note">${escapeHtml(t.note)}</div>` : ''}
-                ${tagsHtml}
-              </td>
-              <td class="col-num num-debit" data-label="Spent">${withdrawalStr}</td>
-              <td class="col-num num-credit" data-label="Added">${depositStr}</td>
-              <td class="col-num col-balance" data-label="Running Balance" style="font-weight: 600;">${balanceStr}</td>
-              <td class="col-action">
-                <div class="row-action-group">
-                  <button type="button" class="btn-row-edit" data-id="${t.id}" title="Edit entry" aria-label="Edit entry">
-                    ${ICONS.edit}
-                  </button>
-                  <button type="button" class="btn-row-del" data-id="${t.id}" title="Delete entry" aria-label="Delete entry">
-                    ${ICONS.trash}
-                  </button>
-                </div>
-              </td>
-            </tr>
-          `;
+        // Balance at the end of each day, from every entry (newest first), whatever the filter
+        const endBalances = {};
+        allWithBalance.forEach(t => {
+          const key = localDateStr(new Date(t.timestamp));
+          if (!(key in endBalances)) endBalances[key] = t.runningBalance;
         });
 
-        tbody.innerHTML = rows;
+        const days = [];
+        filtered.forEach(t => {
+          const key = localDateStr(new Date(t.timestamp));
+          let day = days[days.length - 1];
+          if (!day || day.key !== key) {
+            day = { key, income: 0, spend: 0, items: [] };
+            days.push(day);
+          }
+          day[t.type === 'income' ? 'income' : 'spend'] += t.amount;
+          day.items.push(t);
+        });
+
+        tbody.innerHTML = days.map(day => `
+          <section class="pb-day${day.key === selectedCashflowDay ? ' is-selected' : ''}" data-date="${day.key}">
+            <div class="pb-day-head">
+              <div>
+                <h3 class="pb-day-title">${formatPassbookDay(day.key)}</h3>
+                <div class="pb-day-balance">Balance <span class="amount-mono">${formatLKRTidy(endBalances[day.key])}</span></div>
+              </div>
+              <div class="pb-day-totals">
+                ${day.spend > 0 ? `<span class="num-debit">-${formatLKRTidy(day.spend)}</span>` : ''}
+                ${day.income > 0 ? `<span class="num-credit">+${formatLKRTidy(day.income)}</span>` : ''}
+              </div>
+            </div>
+            ${day.items.map(renderPassbookEntry).join('')}
+          </section>
+        `).join('');
 
         if (lastAddedTxId) {
           const animatedRow = tbody.querySelector('.tx-row-new-entry');
@@ -14332,39 +14152,42 @@
             lastAddedTxId = null;
           }
         }
+      }
 
-        // Click on tag badges to quick-filter
-        tbody.querySelectorAll('.tx-tag-badge').forEach(badge => {
-          badge.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const tag = badge.dataset.tag;
-            setPassbookTagFilter(tag);
-          });
-        });
+      function formatPassbookDay(dateKey) {
+        const [y, m, d] = dateKey.split('-').map(Number);
+        const date = new Date(y, m - 1, d);
+        const now = new Date();
+        const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+        const short = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', ...(y === now.getFullYear() ? {} : { year: 'numeric' }) });
+        if (dateKey === localDateStr(now)) return 'Today, ' + short;
+        if (dateKey === localDateStr(yesterday)) return 'Yesterday, ' + short;
+        return date.toLocaleDateString('en-GB', { weekday: 'short' }) + ', ' + short;
+      }
 
-        // Click on entire row to edit (or on edit button)
-        tbody.querySelectorAll('tr[data-id]').forEach(tr => {
-          tr.addEventListener('click', (e) => {
-            if (e.target.closest('.btn-row-del')) return;
-            const id = tr.dataset.id;
-            openEditTransactionModal(id);
-          });
-        });
-
-        tbody.querySelectorAll('.btn-row-edit').forEach(btn => {
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            openEditTransactionModal(btn.dataset.id);
-          });
-        });
-
-        // Delete button in row
-        tbody.querySelectorAll('.btn-row-del').forEach(btn => {
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            deleteTransaction(btn.dataset.id);
-          });
-        });
+      function renderPassbookEntry(t) {
+        const isIncome = t.type === 'income';
+        const meta = isIncome
+          ? (INCOME_SOURCES[t.category] || { icon: ICONS.otherIncome })
+          : (CATEGORIES[t.category] || { icon: ICONS.other });
+        const time = new Date(t.timestamp).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+        const tags = (t.tags || []).map(tg => `<span class="tx-tag-badge" data-tag="${escapeHtml(tg)}">#${escapeHtml(tg)}</span>`).join('');
+        return `
+          <div class="pb-entry${lastAddedTxId && t.id === lastAddedTxId ? ' tx-row-new-entry' : ''}" data-id="${escapeHtml(t.id)}">
+            <span class="icon-badge">${meta.icon}</span>
+            <div>
+              <div class="pb-entry-name">${escapeHtml(t.category)}${t.catchUp ? ' <span class="added-later-badge">Added later</span>' : ''}</div>
+              <div class="pb-entry-note">${time}${t.note ? ' · ' + escapeHtml(t.note) : ''}</div>
+              ${tags ? `<div class="desc-tags">${tags}</div>` : ''}
+            </div>
+            <div class="pb-entry-side">
+              <span class="pb-entry-amt ${isIncome ? 'num-credit' : 'num-debit'}">${isIncome ? '+' : '-'}${formatLKRTidy(t.amount)}</span>
+              <div class="pb-entry-actions">
+                <button type="button" data-action="edit" aria-label="Edit ${escapeHtml(t.category)}">${ICONS.edit}</button>
+                <button type="button" data-action="delete" aria-label="Delete ${escapeHtml(t.category)}">${ICONS.trash}</button>
+              </div>
+            </div>
+          </div>`;
       }
 
       // --- Recent Activity on Home Tab ---
@@ -14494,7 +14317,13 @@
           'K4 other months ignored': () => Object.keys(buildDaySummaries([tx('spend', 1, at(30, 9, 0, 8))], 2026, 9)).length === 0,
           'K5 empty and null input': () => [[], null].every(v => Object.keys(buildDaySummaries(v, 2026, 9)).length === 0),
           'K6 compact amounts': () => [0, 450, -450, 1234, -1234, 12500, -2300000, 999.6, 999999].map(formatCompactAmount).join() ===
-            '0,+450,-450,+1.2k,-1.2k,+13k,-2.3M,+1k,+1M'
+            '0,+450,-450,+1.2k,-1.2k,+13k,-2.3M,+1k,+1M',
+          'K7 days are rated against the limit': () => {
+            const rate = (spend, done = true) => rateSpendingDay({ spend, count: 1 }, 1000, done);
+            return rate(1000).good && !rate(1000).over && rate(1001).over && !rate(1001).good && !rate(200, false).good &&
+              rate(200).heat < rate(500).heat && rate(500).heat < rate(1000).heat && rate(1000).fill === 50 &&
+              rate(9000).fill === 100 && !rateSpendingDay(undefined, 1000, true).good;
+          }
         };
         return Object.entries(cases).map(([name, fn]) => {
           const pass = fn();
@@ -14540,273 +14369,178 @@
       }
 
       let selectedCashflowDay = '';
+      let calendarView = 'week';
+      try {
+        if (localStorage.getItem('dedun_calendar_view') === 'month') calendarView = 'month';
+      } catch (e) {}
+
+      const SPARK_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>';
+      const FLAG_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V3"/><path d="M6 4h13l-4 4.5 4 4.5H6z"/></svg>';
+
+      // How a day compares with the daily limit. Colour strength grows with spending.
+      function rateSpendingDay(day, limit, isFinished) {
+        const spend = day ? day.spend : 0;
+        const ratio = limit > 0 ? spend / limit : 0;
+        const over = ratio > 1;
+        let heat = 0;
+        if (spend > 0) {
+          if (over) heat = ratio > 2 ? 0.6 : 0.4;
+          else heat = ratio > 0.75 ? 0.45 : (ratio > 0.4 ? 0.28 : 0.14);
+        }
+        return { over, heat, fill: Math.min(ratio / 2, 1) * 100, good: !!day && day.count > 0 && !over && isFinished };
+      }
 
       function renderCashflowCalendar() {
-        const secCashflow = document.getElementById('secCashflow');
-        if (!secCashflow || !secCashflow.classList.contains('active')) {
-          return;
-        }
+        const section = document.getElementById('secPassbook');
+        if (!section || !section.classList.contains('active')) return;
 
         const grid = document.getElementById('cashflowCalendarGrid');
         const heading = document.getElementById('calMonthHeading');
         const btnPrev = document.getElementById('btnCalPrevMonth');
         const btnNext = document.getElementById('btnCalNextMonth');
-        if (!grid || !heading) return;
+        const isWeek = calendarView === 'week';
 
         const now = new Date();
-        const currentYear = now.getFullYear();
-        const currentMonth = now.getMonth();
-        const todayStr = localDateStr(now);
-
-        // Clamp cashflowCalendarYear/Month so it cannot exceed current month
-        if (cashflowCalendarYear > currentYear || (cashflowCalendarYear === currentYear && cashflowCalendarMonth > currentMonth)) {
-          cashflowCalendarYear = currentYear;
-          cashflowCalendarMonth = currentMonth;
-        }
+        const year = now.getFullYear();
+        const month = now.getMonth();
+        const todayKey = localDateStr(now);
+        const monthIndex = (y, m) => y * 12 + m;
 
         const oldest = getOldestTransactionMonth();
-        if (cashflowCalendarYear < oldest.year || (cashflowCalendarYear === oldest.year && cashflowCalendarMonth < oldest.month)) {
-          cashflowCalendarYear = oldest.year;
-          cashflowCalendarMonth = oldest.month;
-        }
+        const shown = Math.max(
+          Math.min(monthIndex(cashflowCalendarYear, cashflowCalendarMonth), monthIndex(year, month)),
+          Math.min(monthIndex(oldest.year, oldest.month), monthIndex(year, month))
+        );
+        cashflowCalendarYear = Math.floor(shown / 12);
+        cashflowCalendarMonth = shown % 12;
 
-        // Header: "October 2026"
-        const displayDate = new Date(cashflowCalendarYear, cashflowCalendarMonth, 1);
-        const monthName = displayDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-        heading.textContent = monthName;
-
-        // Nav buttons enable/disable
-        const isAtCurrentMonth = (cashflowCalendarYear === currentYear && cashflowCalendarMonth === currentMonth);
-        const isAtOldestMonth = (cashflowCalendarYear === oldest.year && cashflowCalendarMonth === oldest.month);
-        if (btnNext) btnNext.disabled = isAtCurrentMonth;
-        if (btnPrev) btnPrev.disabled = isAtOldestMonth;
-
-        // Single pass over transactions for this month
-        const summaries = buildDaySummaries(transactions, cashflowCalendarYear, cashflowCalendarMonth);
-
-        let monthIn = 0;
-        let monthOut = 0;
-        Object.values(summaries).forEach(day => {
-          monthIn += day.income;
-          monthOut += day.spend;
-        });
-        const monthNet = monthIn - monthOut;
-        document.getElementById('calMonthIn').textContent = formatLKRWhole(monthIn);
-        document.getElementById('calMonthOut').textContent = formatLKRWhole(monthOut);
-        const monthNetEl = document.getElementById('calMonthNet');
-        monthNetEl.textContent = (monthNet > 0 ? '+' : '') + formatLKRWhole(monthNet);
-        monthNetEl.className = monthNet > 0 ? 'num-credit' : (monthNet < 0 ? 'num-debit' : '');
-
-        // First day of month (0 = Sunday, ..., 6 = Saturday)
-        const firstDayOfWeek = new Date(cashflowCalendarYear, cashflowCalendarMonth, 1).getDay();
-        const daysInMonth = new Date(cashflowCalendarYear, cashflowCalendarMonth + 1, 0).getDate();
-
-        let gridHtml = '';
-
-        // Empty cells for padding before 1st of month
-        for (let pad = 0; pad < firstDayOfWeek; pad++) {
-          gridHtml += `<div class="calendar-day-btn empty-slot" aria-hidden="true"></div>`;
-        }
-
-        // Day cells
-        for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
-          const dateObj = new Date(cashflowCalendarYear, cashflowCalendarMonth, dayNum);
-          const dateKey = localDateStr(dateObj);
-          const daySummary = summaries[dateKey];
-          const isToday = dateKey === todayStr;
-
-          const isFuture = dateKey > todayStr;
-          let dotsHtml = '';
-          let ariaLabel = '';
-          let btnClass = 'calendar-day-btn';
-          if (isToday) btnClass += ' is-today';
-          if (isFuture) btnClass += ' is-future';
-          if (dateKey === selectedCashflowDay) btnClass += ' is-selected';
-
-          const monthLong = dateObj.toLocaleDateString('en-US', { month: 'long' });
-
-          if (daySummary && daySummary.count > 0) {
-            const net = daySummary.net;
-            if (daySummary.income > 0) dotsHtml += '<i class="day-dot dot-in"></i>';
-            if (daySummary.spend > 0) dotsHtml += '<i class="day-dot dot-out"></i>';
-
-            const signWord = net > 0 ? 'plus ' : (net < 0 ? 'minus ' : '');
-            const entriesWord = daySummary.count === 1 ? '1 entry' : `${daySummary.count} entries`;
-            ariaLabel = `${dayNum} ${monthLong}, net ${signWord}Rs. ${Math.abs(Math.round(net))}, ${entriesWord}`;
-          } else {
-            btnClass += ' no-entries';
-            ariaLabel = `${dayNum} ${monthLong}, no entries`;
+        const dates = [];
+        let summaries;
+        if (isWeek) {
+          for (let back = 6; back >= 0; back--) dates.push(new Date(year, month, now.getDate() - back));
+          const first = dates[0];
+          summaries = buildDaySummaries(transactions, year, month);
+          if (first.getMonth() !== month) {
+            summaries = { ...buildDaySummaries(transactions, first.getFullYear(), first.getMonth()), ...summaries };
           }
-
-          gridHtml += `
-            <button type="button" class="${btnClass}" data-date="${dateKey}" aria-label="${escapeHtml(ariaLabel)}"${isFuture ? ' disabled' : ''}>
-              <span class="day-num">${dayNum}</span>
-              <span class="day-dots">${dotsHtml}</span>
-            </button>
-          `;
+          heading.textContent = 'Last 7 days';
+        } else {
+          const count = new Date(cashflowCalendarYear, cashflowCalendarMonth + 1, 0).getDate();
+          for (let d = 1; d <= count; d++) dates.push(new Date(cashflowCalendarYear, cashflowCalendarMonth, d));
+          summaries = buildDaySummaries(transactions, cashflowCalendarYear, cashflowCalendarMonth);
+          heading.textContent = dates[0].toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
         }
 
-        grid.innerHTML = gridHtml;
-
-        // Attach click listeners to all day buttons
-        grid.querySelectorAll('.calendar-day-btn:not(.empty-slot)').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const dateStr = btn.dataset.date;
-            if (dateStr) {
-              openDayDetailSheet(dateStr);
-            }
-          });
+        btnPrev.style.visibility = btnNext.style.visibility = isWeek ? 'hidden' : '';
+        btnNext.disabled = shown >= monthIndex(year, month);
+        btnPrev.disabled = shown <= monthIndex(oldest.year, oldest.month);
+        document.getElementById('calWeekdaysRow').hidden = isWeek;
+        document.querySelectorAll('[data-cal-view]').forEach(btn => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.calView === calendarView));
         });
+
+        const allowanceDate = getAllowanceTargetDate();
+        const allowanceKey = allowanceDate ? localDateStr(allowanceDate) : '';
+        let totalIn = 0;
+        let totalOut = 0;
+        let goodDays = 0;
+        let showsAllowance = false;
+
+        let html = isWeek ? '' : '<span class="calendar-day-btn empty-slot" aria-hidden="true"></span>'.repeat(dates[0].getDay());
+        dates.forEach(date => {
+          const key = localDateStr(date);
+          const day = summaries[key];
+          const isFuture = key > todayKey;
+          const isAllowance = key === allowanceKey && key >= todayKey;
+          const rate = rateSpendingDay(day, dailySpendingLimit, key < todayKey);
+          if (day) {
+            totalIn += day.income;
+            totalOut += day.spend;
+          }
+          if (rate.good) goodDays++;
+          if (isAllowance) showsAllowance = true;
+
+          const cls = ['calendar-day-btn'];
+          if (key === todayKey) cls.push('is-today');
+          if (isFuture) cls.push('is-future');
+          if (!day) cls.push('no-entries');
+          if (rate.over) cls.push('is-over');
+          if (isAllowance) cls.push('is-allowance');
+          if (key === selectedCashflowDay) cls.push('is-selected');
+
+          const label = [
+            date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }),
+            day && day.spend > 0 ? 'spent ' + formatLKRTidy(day.spend) : '',
+            day && day.income > 0 ? 'in ' + formatLKRTidy(day.income) : '',
+            !day && !isFuture ? 'no entries' : '',
+            rate.over ? 'over daily limit' : (rate.good ? 'within daily limit' : ''),
+            isAllowance ? 'allowance day' : ''
+          ].filter(Boolean).join(', ');
+          const mark = isAllowance ? FLAG_SVG : (rate.good ? SPARK_SVG : '');
+
+          html += `
+            <button type="button" class="${cls.join(' ')}" data-date="${key}" aria-label="${escapeHtml(label)}" style="${isWeek ? `--fill:${rate.fill.toFixed(0)}%` : `--heat:${rate.heat}`}"${isFuture ? ' disabled' : ''}>
+              ${day && day.income > 0 ? '<i class="day-in"></i>' : ''}
+              ${isWeek ? `<span class="day-mark">${mark}</span><span class="day-bar"></span><span class="day-name">${date.toLocaleDateString('en-GB', { weekday: 'short' })}</span>` : ''}
+              <span class="day-num">${date.getDate()}</span>
+              ${isWeek ? '' : `<span class="day-mark">${mark}</span>`}
+            </button>`;
+        });
+        grid.classList.toggle('is-week', isWeek);
+        grid.innerHTML = html;
+
+        const net = totalIn - totalOut;
+        document.getElementById('calMonthIn').textContent = formatLKRWhole(totalIn);
+        document.getElementById('calMonthOut').textContent = formatLKRWhole(totalOut);
+        const netEl = document.getElementById('calMonthNet');
+        netEl.textContent = (net > 0 ? '+' : '') + formatLKRWhole(net);
+        netEl.className = net > 0 ? 'num-credit' : (net < 0 ? 'num-debit' : '');
+
+        document.getElementById('calLegend').innerHTML = `
+          <span>${SPARK_SVG}${goodDays === 1 ? '1 good day' : goodDays + ' good days'}</span>
+          <span><i class="legend-over"></i>Over limit</span>
+          <span><i></i>Money in</span>
+          ${showsAllowance ? `<span>${FLAG_SVG}Allowance</span>` : ''}`;
       }
       window.renderCashflowCalendar = renderCashflowCalendar;
 
-      function openDayDetailSheet(dateKey) {
-        const modal = document.getElementById('dayDetailModal');
-        const heading = document.getElementById('daySheetDateHeading');
-        const moneyInEl = document.getElementById('daySheetMoneyIn');
-        const moneyOutEl = document.getElementById('daySheetMoneyOut');
-        const netEl = document.getElementById('daySheetNet');
-        const listEl = document.getElementById('daySheetTxList');
-        if (!modal || !heading || !listEl) return;
-
+      // Tapping a day scrolls the list to it
+      function goToPassbookDay(dateKey) {
         selectedCashflowDay = dateKey;
-        document.querySelectorAll('#cashflowCalendarGrid .calendar-day-btn').forEach(btn => {
-          btn.classList.toggle('is-selected', btn.dataset.date === dateKey);
+        document.querySelectorAll('#cashflowCalendarGrid .calendar-day-btn, #passbookBody .pb-day').forEach(el => {
+          el.classList.toggle('is-selected', el.dataset.date === dateKey);
         });
-
-        // Parse dateKey (YYYY-MM-DD) into display string
-        const parts = String(dateKey).split('-');
-        let headingText = dateKey;
-        if (parts.length === 3) {
-          const dObj = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
-          if (!isNaN(dObj.getTime())) {
-            headingText = dObj.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-          }
-        }
-        heading.textContent = headingText;
-
-        // Filter transactions for this day
-        const dayTxs = (Array.isArray(transactions) ? transactions : []).filter(t => {
-          if (!t || typeof t.timestamp !== 'number') return false;
-          return localDateStr(new Date(t.timestamp)) === dateKey;
-        });
-
-        // Sort newest first (descending timestamp)
-        dayTxs.sort((a, b) => b.timestamp - a.timestamp);
-
-        let totalIn = 0;
-        let totalOut = 0;
-        dayTxs.forEach(t => {
-          if (t.type === 'income') totalIn += t.amount;
-          else totalOut += t.amount;
-        });
-        const net = totalIn - totalOut;
-
-        if (moneyInEl) moneyInEl.textContent = formatLKRTidy(totalIn);
-        if (moneyOutEl) moneyOutEl.textContent = formatLKRTidy(totalOut);
-        if (netEl) {
-          netEl.textContent = (net > 0 ? '+' : '') + formatLKRTidy(net);
-          netEl.className = 'day-sheet-net ' + (net > 0 ? 'num-credit' : (net < 0 ? 'num-debit' : ''));
-        }
-
-        if (dayTxs.length === 0) {
-          listEl.innerHTML = '<div class="day-sheet-empty">Nothing logged</div>';
+        const target = document.querySelector(`#passbookBody .pb-day[data-date="${dateKey}"]`);
+        if (target) {
+          const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          target.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
         } else {
-          let listHtml = '';
-          dayTxs.forEach(t => {
-            const isInc = t.type === 'income';
-            const meta = isInc
-              ? (INCOME_SOURCES[t.category] || { icon: ICONS.otherIncome })
-              : (CATEGORIES[t.category] || { icon: ICONS.other });
-
-            const dObj = new Date(t.timestamp);
-            const timeStr = dObj.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
-
-            const addedLaterHtml = t.catchUp ? '<span class="added-later-badge">Added later</span>' : '';
-
-            const amtClass = isInc ? 'num-credit' : 'num-debit';
-            const sign = isInc ? '+' : '-';
-
-            listHtml += `
-              <button type="button" class="day-sheet-tx-item" data-id="${t.id}">
-                <span class="icon-badge">${meta.icon}</span>
-                <span class="tx-main">
-                  <span class="tx-cat">${escapeHtml(t.category)}</span>${addedLaterHtml}
-                  <span class="tx-sub" style="display: block;">${timeStr}${t.note ? ` · ${escapeHtml(t.note)}` : ''}</span>
-                </span>
-                <span class="tx-amt ${amtClass}">${sign}${formatLKRTidy(t.amount)}</span>
-              </button>
-            `;
-          });
-          listEl.innerHTML = listHtml;
-
-          // Tapping an entry closes the sheet and calls openEditTransactionModal(id)
-          listEl.querySelectorAll('.day-sheet-tx-item').forEach(item => {
-            const handleItemClick = () => {
-              const id = item.dataset.id;
-              closeDayDetailSheet();
-              if (id && typeof openEditTransactionModal === 'function') {
-                openEditTransactionModal(id);
-              }
-            };
-            item.addEventListener('click', handleItemClick);
-          });
-        }
-
-        modal.classList.add('open');
-      }
-      window.openDayDetailSheet = openDayDetailSheet;
-
-      function closeDayDetailSheet() {
-        const modal = document.getElementById('dayDetailModal');
-        if (modal) {
-          modal.classList.remove('open');
+          const hasEntries = transactions.some(t => localDateStr(new Date(t.timestamp)) === dateKey);
+          showToast(hasEntries ? 'Hidden by your filter' : 'Nothing logged that day');
         }
       }
-      window.closeDayDetailSheet = closeDayDetailSheet;
 
       function setupCashflowCalendarListeners() {
-        const btnPrev = document.getElementById('btnCalPrevMonth');
-        const btnNext = document.getElementById('btnCalNextMonth');
-        if (btnPrev) {
-          btnPrev.addEventListener('click', () => {
-            cashflowCalendarMonth -= 1;
-            if (cashflowCalendarMonth < 0) {
-              cashflowCalendarMonth = 11;
-              cashflowCalendarYear -= 1;
-            }
+        const stepMonth = step => {
+          const next = new Date(cashflowCalendarYear, cashflowCalendarMonth + step, 1);
+          cashflowCalendarYear = next.getFullYear();
+          cashflowCalendarMonth = next.getMonth();
+          renderCashflowCalendar();
+        };
+        document.getElementById('btnCalPrevMonth').addEventListener('click', () => stepMonth(-1));
+        document.getElementById('btnCalNextMonth').addEventListener('click', () => stepMonth(1));
+        document.getElementById('cashflowCalendarGrid').addEventListener('click', e => {
+          const btn = e.target.closest('button[data-date]');
+          if (btn) goToPassbookDay(btn.dataset.date);
+        });
+        document.querySelectorAll('[data-cal-view]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            calendarView = btn.dataset.calView;
+            try {
+              localStorage.setItem('dedun_calendar_view', calendarView);
+            } catch (e) {}
             renderCashflowCalendar();
           });
-        }
-        if (btnNext) {
-          btnNext.addEventListener('click', () => {
-            cashflowCalendarMonth += 1;
-            if (cashflowCalendarMonth > 11) {
-              cashflowCalendarMonth = 0;
-              cashflowCalendarYear += 1;
-            }
-            renderCashflowCalendar();
-          });
-        }
-
-        // Day detail sheet dismissals
-        const sheet = document.getElementById('dayDetailModal');
-        const btnClose = document.getElementById('btnCloseDayDetailSheet');
-        const handle = document.getElementById('daySheetHandle');
-        if (btnClose) btnClose.addEventListener('click', closeDayDetailSheet);
-        if (handle) handle.addEventListener('click', closeDayDetailSheet);
-        if (sheet) {
-          sheet.addEventListener('click', (e) => {
-            if (e.target === sheet) {
-              closeDayDetailSheet();
-            }
-          });
-        }
-
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && sheet && sheet.classList.contains('open')) {
-            closeDayDetailSheet();
-          }
         });
       }
 
@@ -15100,8 +14834,6 @@
         const dockExpense = document.getElementById('dockIconExpense');
         if (dockExpense) dockExpense.innerHTML = ICONS.navExpense;
 
-        const dockCashflow = document.getElementById('dockIconCashflow');
-        if (dockCashflow) dockCashflow.innerHTML = ICONS.navCashflow;
 
         const dockHome = document.getElementById('dockIconHome');
         if (dockHome) dockHome.innerHTML = ICONS.navHome;
@@ -15112,8 +14844,6 @@
         const dockSettings = document.getElementById('dockIconSettings');
         if (dockSettings) dockSettings.innerHTML = ICONS.navTools;
 
-        const hintEditIcon = document.getElementById('hintEditIcon');
-        if (hintEditIcon) hintEditIcon.innerHTML = ICONS.edit;
 
         // Bottom dock button event listeners
         document.querySelectorAll('.dock-tab-btn').forEach(btn => {
@@ -15397,11 +15127,9 @@
           lastRenderDay = localDateStr();
           dirtyViews.add('home');
           dirtyViews.add('expense');
-          dirtyViews.add('cashflow');
           dirtyViews.add('passbook');
           renderedSections.delete('home');
           renderedSections.delete('expense');
-          renderedSections.delete('cashflow');
           renderedSections.delete('passbook');
           refreshAllViews();
         }
@@ -15498,13 +15226,8 @@
               } else if (chartInstance) {
                 chartInstance.resize();
               }
-            } else if (sectionKey === 'cashflow') {
-              if (isDirty) {
-                renderCashflowCalendar();
-                dirtyViews.delete('cashflow');
-                renderedSections.add('cashflow');
-              }
             } else if (sectionKey === 'passbook') {
+              renderCashflowCalendar();
               if (isDirty) {
                 updatePassbookTagFilterOptions();
                 renderPassbook();
@@ -17124,7 +16847,7 @@
 
         runOrDefer('expense', () => renderExpenseReport());
         runOrDefer('expense', () => renderWeeklyChart());
-        runOrDefer('cashflow', () => renderCashflowCalendar());
+        runOrDefer('passbook', () => renderCashflowCalendar());
         runOrDefer('passbook', () => updatePassbookTagFilterOptions());
         runOrDefer('passbook', () => renderPassbook());
         runOrDefer('home', () => renderRecentActivity());
@@ -17182,11 +16905,11 @@
 
           const step1Hero = heroCalls > 0;
           const step1DeferredDidNotRun = (passbookCalls === 0 && expenseCalls === 0 && weeklyChartCalls === 0 && calendarCalls === 0);
-          const step1DirtyContainsAll = dirtyViews.has('passbook') && dirtyViews.has('expense') && dirtyViews.has('cashflow');
+          const step1DirtyContainsAll = dirtyViews.has('passbook') && dirtyViews.has('expense');
 
           console.log(`[Test Output 1] updateHeroOverview ran: ${heroCalls} time(s) (expected >= 1)`);
           console.log(`[Test Output 1] Deferred functions calls: passbook=${passbookCalls}, expense=${expenseCalls}, weeklyChart=${weeklyChartCalls}, calendar=${calendarCalls} (expected all 0)`);
-          console.log(`[Test Output 1] dirtyViews set: [${Array.from(dirtyViews).join(', ')}] (expected passbook, expense, cashflow)`);
+          console.log(`[Test Output 1] dirtyViews set: [${Array.from(dirtyViews).join(', ')}] (expected passbook, expense)`);
 
           results.push({
             test: 'refreshAllViews(): updateHeroOverview ran immediately',
@@ -17194,12 +16917,12 @@
             actual: `heroCalls=${heroCalls}`
           });
           results.push({
-            test: 'refreshAllViews(): deferred functions (passbook, expense, cashflow) did not run',
+            test: 'refreshAllViews(): deferred functions (passbook, expense, calendar) did not run',
             pass: step1DeferredDidNotRun,
             actual: `passbook=${passbookCalls}, expense=${expenseCalls}, weeklyChart=${weeklyChartCalls}, calendar=${calendarCalls}`
           });
           results.push({
-            test: 'refreshAllViews(): dirtyViews contains passbook, expense, and cashflow',
+            test: 'refreshAllViews(): dirtyViews contains passbook and expense',
             pass: step1DirtyContainsAll,
             actual: Array.from(dirtyViews).join(', ')
           });
@@ -17209,14 +16932,14 @@
           switchSection('passbook');
           await new Promise(r => setTimeout(r, 150));
 
-          const step2PassbookRanOnce = (passbookCalls === 1);
+          const step2PassbookRanOnce = (passbookCalls === 1 && calendarCalls === 1);
           const step2PassbookLeftDirty = !dirtyViews.has('passbook');
           console.log(`[Test Output 2] renderPassbook calls: ${passbookCalls} (expected 1), dirtyViews.has("passbook"): ${dirtyViews.has('passbook')} (expected false)`);
 
           results.push({
-            test: 'switchSection("passbook"): renderPassbook ran once',
+            test: 'switchSection("passbook"): renderPassbook and renderCashflowCalendar ran once',
             pass: step2PassbookRanOnce,
-            actual: `passbookCalls=${passbookCalls}`
+            actual: `passbookCalls=${passbookCalls}, calendarCalls=${calendarCalls}`
           });
           results.push({
             test: 'switchSection("passbook"): passbook key left dirtyViews',
@@ -17242,26 +16965,6 @@
             test: 'switchSection("expense"): expense key left dirtyViews',
             pass: step3ExpenseLeftDirty,
             actual: `dirtyViews.has("expense")=${dirtyViews.has('expense')}`
-          });
-
-          // Step 4: Repeat for cashflow
-          console.log('[Test Input] switchSection("cashflow") and waiting 150ms');
-          switchSection('cashflow');
-          await new Promise(r => setTimeout(r, 150));
-
-          const step4CalendarRanOnce = (calendarCalls === 1);
-          const step4CashflowLeftDirty = !dirtyViews.has('cashflow');
-          console.log(`[Test Output 4] calendarCalls: ${calendarCalls} (expected 1), dirtyViews.has("cashflow"): ${dirtyViews.has('cashflow')} (expected false)`);
-
-          results.push({
-            test: 'switchSection("cashflow"): renderCashflowCalendar ran once',
-            pass: step4CalendarRanOnce,
-            actual: `calendarCalls=${calendarCalls}`
-          });
-          results.push({
-            test: 'switchSection("cashflow"): cashflow key left dirtyViews',
-            pass: step4CashflowLeftDirty,
-            actual: `dirtyViews.has("cashflow")=${dirtyViews.has('cashflow')}`
           });
 
         } finally {
@@ -17312,7 +17015,6 @@
           const step1DayIsToday = (lastRenderDay === todayStr);
           const step1DirtyContainsAll = dirtyViews.has('home') &&
                                         dirtyViews.has('expense') &&
-                                        dirtyViews.has('cashflow') &&
                                         dirtyViews.has('passbook');
 
           console.log(`[Test Output 1] refreshAllViews ran: ${refreshCalls} time(s) (expected 1)`);
@@ -18487,11 +18189,6 @@
             closeAllowanceDateSheet();
             return true;
           }
-          const daySheet = document.getElementById('dayDetailModal');
-          if (daySheet && daySheet.classList.contains('open')) {
-            closeDayDetailSheet();
-            return true;
-          }
           const numpad = document.getElementById('calculatorNumpadDrawer');
           if (numpad && numpad.classList.contains('open')) {
             closeCalculatorNumpad(true);
@@ -18567,6 +18264,20 @@
         const searchInput = document.getElementById('searchFilter');
         const categorySelect = document.getElementById('categoryFilter');
         const tagSelect = document.getElementById('tagFilter');
+
+        document.getElementById('passbookBody').addEventListener('click', e => {
+          const tag = e.target.closest('.tx-tag-badge');
+          const entry = e.target.closest('.pb-entry');
+          if (tag) setPassbookTagFilter(tag.dataset.tag);
+          else if (e.target.closest('[data-action="delete"]')) deleteTransaction(entry.dataset.id);
+          else if (entry) openEditTransactionModal(entry.dataset.id);
+        });
+
+        document.getElementById('btnClearPassbookFilters').addEventListener('click', () => {
+          searchInput.value = '';
+          categorySelect.value = 'ALL';
+          setPassbookTagFilter('ALL');
+        });
 
         let passbookDebounceTimer = null;
         function debouncedRenderPassbook(delay = 280) {
