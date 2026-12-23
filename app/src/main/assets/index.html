@@ -12248,7 +12248,7 @@
 
         const now = new Date();
         const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-        const sevenDaysAgo = now.getTime() - 7 * 86400000;
+        const sevenDaysAgo = +new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6); // today and the 6 days before
         const currentYear = now.getFullYear();
         const currentMonth = now.getMonth();
 
@@ -13045,7 +13045,7 @@
         let startTime = 0;
 
         if (expenseReportRange === 'week') {
-          startTime = now.getTime() - 7 * 86400000;
+          startTime = +new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6); // today and the 6 days before
         } else if (expenseReportRange === 'month') {
           const mStart = new Date(now.getFullYear(), now.getMonth(), 1);
           startTime = mStart.getTime();
