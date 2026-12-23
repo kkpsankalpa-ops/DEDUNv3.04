@@ -5249,7 +5249,7 @@
 
     .entry-action-buttons {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 0;
     }
@@ -7857,6 +7857,12 @@
     html.anim-intensity-off .ledger-page.splash-dashboard-in {
       animation: none !important;
     }
+    /* Narrow phones: keep the full Add Money / Spend Money labels readable */
+    @media (max-width: 430px) {
+      .entry-action-buttons .btn-entry-action { padding: 11px 10px; gap: 4px; }
+      .entry-action-buttons .action-main-title { white-space: normal; overflow: visible; line-height: 1.2; }
+      .entry-action-buttons .entry-action-right { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -8151,6 +8157,8 @@
               </div>
             </div>
           </div>
+
+          </div><!-- /todayForecastCollapsibleWrap -->
 
         <!-- Home Screen Category Budget Alert (Visible when any category exceeds its monthly limit) -->
         <div id="homeBudgetAlertSection" class="home-budget-alert-card" style="display: none;" role="alert" aria-live="polite">
