@@ -32,7 +32,7 @@
           localStorage.setItem('dedun_look', '4');
         }
         // Presets from before the worlds, and the world that replaced each
-        var moved = { nebula: 'cosmic', cosmic_ledger: 'cosmic', neo_ledger: 'city', premium_slate: 'city', cool_mint: 'ocean', terracotta_bazaar: 'sunset', passbook_gold: 'sunset', vivid: 'dedun' };
+        var moved = { nebula: 'cosmic', cosmic_ledger: 'cosmic', neo_ledger: 'city', premium_slate: 'city', cool_mint: 'water', ocean: 'water', terracotta_bazaar: 'fire', passbook_gold: 'fire', sunset: 'fire', vivid: 'dedun' };
         var preset = localStorage.getItem('ledger_theme_preset') || 'dedun';
         if (moved[preset]) {
           preset = moved[preset];
@@ -7249,7 +7249,7 @@
       background: none;
     }
 
-    /* Ocean: starts below the drawn water line */
+    /* Water: starts below the drawn water line */
     .scene-under {
       position: absolute;
       inset: min(70vw, 408px) 0 0;
@@ -7649,7 +7649,7 @@
       --s-neon2: #45e0ff;
     }
 
-    :root[data-theme-preset="ocean"] {
+    :root[data-theme-preset="water"] {
       --bg-desk: #dff3f4;
       --bg-page: #dff3f4;
       --bg-page-inner: #dff3f4;
@@ -7682,7 +7682,7 @@
       --ledger-stamp: #04707f;
     }
 
-    :root[data-theme-preset="ocean"][data-theme="dark"] {
+    :root[data-theme-preset="water"][data-theme="dark"] {
       --bg-desk: #04202e;
       --bg-page: #04202e;
       --bg-page-inner: #04202e;
@@ -7715,12 +7715,13 @@
       --ledger-stamp: #4fd8e0;
     }
 
-    .scene-ocean {
+    .scene-water {
       --scene-ground: linear-gradient(#a9e0e4 min(72vw, 420px),#d5f0f1 65%,#e6f7f6);
       --scene-sky: linear-gradient(#bfe8f7,#fff1d6);
       --s-orb: #ffcf6b;
       --s-foam: #2b8c9b;
-      --s-sea1: #7dd0d8;
+      --s-sea1: #2a9fc0;
+      --s-spray: #ffffff;
       --s-sea2: #54bcc8;
       --s-sea3: #a9e0e4;
       --s-boat: #8a4b2d;
@@ -7728,12 +7729,13 @@
       --s-sail2: #ff9d7a;
     }
 
-    [data-theme="dark"] .scene-ocean {
+    [data-theme="dark"] .scene-water {
       --scene-ground: linear-gradient(#0b5468 min(72vw, 420px),#06384c 60%,#04202e);
       --scene-sky: linear-gradient(#081c36,#123f5e 70%,#2a6a80);
       --s-orb: #fff0c9;
       --s-foam: #a6eef2;
-      --s-sea1: #14718a;
+      --s-sea1: #1b83a3;
+      --s-spray: #cdf5f7;
       --s-sea2: #0f6078;
       --s-sea3: #0b5468;
       --s-boat: #2a1a1c;
@@ -7741,90 +7743,464 @@
       --s-sail2: #ff9d7a;
     }
 
-    :root[data-theme-preset="sunset"] {
-      --bg-desk: #fff0e4;
-      --bg-page: #fff0e4;
-      --bg-page-inner: #fff0e4;
-      --bg-card: #fffaf5;
-      --bg-card-subtle: #ffe5d3;
-      --border-color: #f8d8c3;
-      --border-strong: #eabfa4;
-      --border-focus: #b8431a;
-      --ruled-line: #f8d8c3;
-      --text-primary: #32160f;
-      --text-secondary: #74493c;
-      --text-muted: #855e52;
-      --accent-gold: #b8431a;
-      --accent-spend: #b8264a;
-      --accent-spend-bg: #fde3e6;
-      --accent-spend-border: #e8aab7;
-      --accent-income: #2f7040;
-      --accent-income-bg: #e0f1df;
-      --accent-income-border: #abcaaf;
-      --accent-goal: #b8431a;
-      --accent-goal-bg: #ffe5d3;
-      --accent-goal-border: #e6ac92;
+    :root[data-theme-preset="fire"] {
+      --bg-desk: #ffeee3;
+      --bg-page: #ffeee3;
+      --bg-page-inner: #ffeee3;
+      --bg-card: #ffffff;
+      --bg-card-subtle: #ffe1d0;
+      --border-color: #f8d3bf;
+      --border-strong: #ecb79c;
+      --border-focus: #b83a10;
+      --ruled-line: #f8d3bf;
+      --text-primary: #3a130b;
+      --text-secondary: #7a4334;
+      --text-muted: #8a5546;
+      --accent-gold: #b83a10;
+      --accent-spend: #b3203f;
+      --accent-spend-bg: #f5e2e6;
+      --accent-spend-border: #e1a6b2;
+      --accent-income: #0e7050;
+      --accent-income-bg: #e0ece8;
+      --accent-income-border: #9fc6b9;
+      --accent-goal: #b83a10;
+      --accent-goal-bg: #ffe1d0;
+      --accent-goal-border: #dfa693;
       --input-bg: #ffffff;
-      --btn-primary-bg: #b8431a;
+      --btn-primary-bg: #b83a10;
       --btn-primary-text: #ffffff;
-      --btn-secondary-bg: #ffe5d3;
-      --btn-secondary-text: #32160f;
-      --toast-bg: #32160f;
-      --toast-text: #fff0e4;
-      --ledger-stamp: #b8431a;
+      --btn-secondary-bg: #ffe1d0;
+      --btn-secondary-text: #3a130b;
+      --toast-bg: #3a130b;
+      --toast-text: #ffeee3;
+      --ledger-stamp: #b83a10;
     }
 
-    :root[data-theme-preset="sunset"][data-theme="dark"] {
-      --bg-desk: #20101f;
-      --bg-page: #20101f;
-      --bg-page-inner: #20101f;
-      --bg-card: #321a2c;
-      --bg-card-subtle: #45253b;
-      --border-color: #512c45;
-      --border-strong: #70405e;
-      --border-focus: #ffb05c;
-      --ruled-line: #512c45;
-      --text-primary: #fff3ea;
-      --text-secondary: #d6aeb0;
-      --text-muted: #c29ca0;
-      --accent-gold: #ffb05c;
-      --accent-spend: #ff7f86;
-      --accent-spend-bg: #561f38;
-      --accent-spend-border: #893c4f;
-      --accent-income: #8fdc9a;
-      --accent-income-bg: #2a4038;
-      --accent-income-border: #486f55;
-      --accent-goal: #ffb05c;
-      --accent-goal-bg: #45253b;
-      --accent-goal-border: #865647;
-      --input-bg: #20101f;
-      --btn-primary-bg: #ffb05c;
-      --btn-primary-text: #20101f;
-      --btn-secondary-bg: #45253b;
-      --btn-secondary-text: #fff3ea;
-      --toast-bg: #fff3ea;
-      --toast-text: #20101f;
-      --ledger-stamp: #ffb05c;
+    :root[data-theme-preset="fire"][data-theme="dark"] {
+      --bg-desk: #1c0b0d;
+      --bg-page: #1c0b0d;
+      --bg-page-inner: #1c0b0d;
+      --bg-card: #2f1516;
+      --bg-card-subtle: #4a2321;
+      --border-color: #4d2624;
+      --border-strong: #7a3d35;
+      --border-focus: #ff9a4d;
+      --ruled-line: #4d2624;
+      --text-primary: #fff1e8;
+      --text-secondary: #e8bfae;
+      --text-muted: #cda394;
+      --accent-gold: #ff9a4d;
+      --accent-spend: #ff8f94;
+      --accent-spend-bg: #4a2526;
+      --accent-spend-border: #824648;
+      --accent-income: #86dfa6;
+      --accent-income-bg: #3a2f29;
+      --accent-income-border: #526650;
+      --accent-goal: #ff9a4d;
+      --accent-goal-bg: #4a2321;
+      --accent-goal-border: #8d512f;
+      --input-bg: #1c0b0d;
+      --btn-primary-bg: #ff9a4d;
+      --btn-primary-text: #2a0d05;
+      --btn-secondary-bg: #4a2321;
+      --btn-secondary-text: #fff1e8;
+      --toast-bg: #fff1e8;
+      --toast-text: #1c0b0d;
+      --ledger-stamp: #ff9a4d;
     }
 
-    .scene-sunset {
-      --scene-ground: #ffe7d3;
-      --scene-sky: linear-gradient(#ffd9a8,#ffb58f 55%,#ff9a8b);
-      --s-halo: rgba(255,244,200,.55);
-      --s-sun: #fff1a8;
-      --s-cloud: #ffd2b8;
-      --s-sea: #f08a78;
-      --s-palm: #7a3a2c;
+    .scene-fire {
+      --scene-ground: #ffeee3;
+      --scene-sky: linear-gradient(#ffd9a6,#ffab78 55%,#ff7f5c);
+      --s-halo: #ffe9b0;
+      --s-rock: #8f3b34;
+      --s-rock2: #b9564266;
+      --s-lava: #ff7a1f;
+      --s-hot: #fff0b0;
+      --s-cloud: #ffc9a6;
+      --s-cloud2: #f0977d;
+      --s-spark: #d9480f;
     }
 
-    [data-theme="dark"] .scene-sunset {
-      --scene-ground: #20101f;
-      --scene-sky: linear-gradient(#35184a,#a23a5e 55%,#ff8a55);
-      --s-halo: rgba(255,190,110,.35);
-      --s-sun: #ffc766;
-      --s-cloud: #c9506a;
-      --s-sea: #5e2450;
-      --s-palm: #20101f;
+    [data-theme="dark"] .scene-fire {
+      --scene-ground: #1c0b0d;
+      --scene-sky: linear-gradient(#1b0a1c,#6f1b29 50%,#e85c2e);
+      --s-halo: #ffb14a;
+      --s-rock: #3a1120;
+      --s-rock2: #5a1b2866;
+      --s-lava: #ff7a1f;
+      --s-hot: #ffe58a;
+      --s-cloud: #8b3341;
+      --s-cloud2: #4f1a2a;
+      --s-spark: #ffb84d;
+    }
+
+    :root[data-theme-preset="earth"] {
+      --bg-desk: #eef4e2;
+      --bg-page: #eef4e2;
+      --bg-page-inner: #eef4e2;
+      --bg-card: #ffffff;
+      --bg-card-subtle: #dfebcd;
+      --border-color: #cfdfb9;
+      --border-strong: #adc692;
+      --border-focus: #3f6b1c;
+      --ruled-line: #cfdfb9;
+      --text-primary: #16290f;
+      --text-secondary: #465c3b;
+      --text-muted: #566b4b;
+      --accent-gold: #3f6b1c;
+      --accent-spend: #b23330;
+      --accent-spend-bg: #f5e4e4;
+      --accent-spend-border: #e0adac;
+      --accent-income: #0d6e4f;
+      --accent-income-bg: #e0ece8;
+      --accent-income-border: #9ec5b9;
+      --accent-goal: #3f6b1c;
+      --accent-goal-bg: #dfebcd;
+      --accent-goal-border: #a9bc99;
+      --input-bg: #ffffff;
+      --btn-primary-bg: #3f6b1c;
+      --btn-primary-text: #ffffff;
+      --btn-secondary-bg: #dfebcd;
+      --btn-secondary-text: #16290f;
+      --toast-bg: #16290f;
+      --toast-text: #eef4e2;
+      --ledger-stamp: #3f6b1c;
+    }
+
+    :root[data-theme-preset="earth"][data-theme="dark"] {
+      --bg-desk: #0f2016;
+      --bg-page: #0f2016;
+      --bg-page-inner: #0f2016;
+      --bg-card: #1a3123;
+      --bg-card-subtle: #294a35;
+      --border-color: #2a4a36;
+      --border-strong: #44704f;
+      --border-focus: #dcc761;
+      --ruled-line: #2a4a36;
+      --text-primary: #f3f7e6;
+      --text-secondary: #bdd0ae;
+      --text-muted: #a3b896;
+      --accent-gold: #dcc761;
+      --accent-spend: #ff9a8c;
+      --accent-spend-bg: #383f31;
+      --accent-spend-border: #765b4d;
+      --accent-income: #93e39c;
+      --accent-income-bg: #2a4833;
+      --accent-income-border: #4a7853;
+      --accent-goal: #dcc761;
+      --accent-goal-bg: #294a35;
+      --accent-goal-border: #71743f;
+      --input-bg: #0f2016;
+      --btn-primary-bg: #dcc761;
+      --btn-primary-text: #1b2206;
+      --btn-secondary-bg: #294a35;
+      --btn-secondary-text: #f3f7e6;
+      --toast-bg: #f3f7e6;
+      --toast-text: #0f2016;
+      --ledger-stamp: #dcc761;
+    }
+
+    .scene-earth {
+      --scene-ground: #eef4e2;
+      --scene-sky: linear-gradient(#bfe3dc,#e9f0bd 70%,#fdeeb6);
+      --s-sun: #fff6c9;
+      --s-far: #8fbf84;
+      --s-mid: #6aa565;
+      --s-trunk: #6b4a30;
+      --s-leaf: #5f9f3f;
+      --s-leaf2: #3f7d38;
+      --s-stone: #a5ad96;
+      --s-rune: #f7ffd0;
+      --s-fly: #7f9a1f;
+    }
+
+    [data-theme="dark"] .scene-earth {
+      --scene-ground: #0f2016;
+      --scene-sky: linear-gradient(#143529,#4d7a4c 60%,#d9c873);
+      --s-sun: #fff3bd;
+      --s-far: #3f6b45;
+      --s-mid: #28503a;
+      --s-trunk: #3f2b20;
+      --s-leaf: #5c9945;
+      --s-leaf2: #234a2e;
+      --s-stone: #74826c;
+      --s-rune: #d9f08a;
+      --s-fly: #f1f0a0;
+    }
+
+    :root[data-theme-preset="wind"] {
+      --bg-desk: #f1edff;
+      --bg-page: #f1edff;
+      --bg-page-inner: #f1edff;
+      --bg-card: #ffffff;
+      --bg-card-subtle: #e6dffc;
+      --border-color: #dad1f7;
+      --border-strong: #bfb2ea;
+      --border-focus: #6b48cf;
+      --ruled-line: #dad1f7;
+      --text-primary: #231c47;
+      --text-secondary: #575080;
+      --text-muted: #696192;
+      --accent-gold: #6b48cf;
+      --accent-spend: #b82e58;
+      --accent-spend-bg: #f6e4e9;
+      --accent-spend-border: #e3abbc;
+      --accent-income: #0c7054;
+      --accent-income-bg: #dfece9;
+      --accent-income-border: #9ec6bb;
+      --accent-goal: #6b48cf;
+      --accent-goal-bg: #e6dffc;
+      --accent-goal-border: #bcade9;
+      --input-bg: #ffffff;
+      --btn-primary-bg: #6b48cf;
+      --btn-primary-text: #ffffff;
+      --btn-secondary-bg: #e6dffc;
+      --btn-secondary-text: #231c47;
+      --toast-bg: #231c47;
+      --toast-text: #f1edff;
+      --ledger-stamp: #6b48cf;
+    }
+
+    :root[data-theme-preset="wind"][data-theme="dark"] {
+      --bg-desk: #161433;
+      --bg-page: #161433;
+      --bg-page-inner: #161433;
+      --bg-card: #221f49;
+      --bg-card-subtle: #342f68;
+      --border-color: #373169;
+      --border-strong: #554d92;
+      --border-focus: #c3b1ff;
+      --ruled-line: #373169;
+      --text-primary: #f5f2ff;
+      --text-secondary: #c4bdea;
+      --text-muted: #aba4d2;
+      --accent-gold: #c3b1ff;
+      --accent-spend: #ff91ab;
+      --accent-spend-bg: #3f2e56;
+      --accent-spend-border: #7a4d70;
+      --accent-income: #7fe3bd;
+      --accent-income-bg: #2e3858;
+      --accent-income-border: #476d77;
+      --accent-goal: #c3b1ff;
+      --accent-goal-bg: #342f68;
+      --accent-goal-border: #6a619b;
+      --input-bg: #161433;
+      --btn-primary-bg: #c3b1ff;
+      --btn-primary-text: #1b1440;
+      --btn-secondary-bg: #342f68;
+      --btn-secondary-text: #f5f2ff;
+      --toast-bg: #f5f2ff;
+      --toast-text: #161433;
+      --ledger-stamp: #c3b1ff;
+    }
+
+    .scene-wind {
+      --scene-ground: #f1edff;
+      --scene-sky: linear-gradient(#a7b9ff,#dcd6ff 60%,#ffe9f1);
+      --s-cloud: #ffffff;
+      --s-cloud2: #d5caf5;
+      --s-rock: #8d79bd;
+      --s-rock2: #6d599f;
+      --s-grass: #74c793;
+      --s-bloom: #ff94b8;
+      --s-bloom2: #ffc3d8;
+      --s-trunk: #6b4a5a;
+      --s-wind: #ffffff;
+    }
+
+    [data-theme="dark"] .scene-wind {
+      --scene-ground: #161433;
+      --scene-sky: linear-gradient(#141238,#3d3585 60%,#9a73c4);
+      --s-cloud: #8f86cf;
+      --s-cloud2: #4e4694;
+      --s-rock: #5b4c93;
+      --s-rock2: #413571;
+      --s-grass: #4fa285;
+      --s-bloom: #f084ac;
+      --s-bloom2: #ffb7d0;
+      --s-trunk: #2c2147;
+      --s-wind: #cfc6ff;
+    }
+
+    :root[data-theme-preset="moon"] {
+      --bg-desk: #eef0f5;
+      --bg-page: #eef0f5;
+      --bg-page-inner: #eef0f5;
+      --bg-card: #ffffff;
+      --bg-card-subtle: #e1e5ee;
+      --border-color: #d2d8e5;
+      --border-strong: #b3bccf;
+      --border-focus: #2f55b5;
+      --ruled-line: #d2d8e5;
+      --text-primary: #161c2c;
+      --text-secondary: #4b5468;
+      --text-muted: #5b6478;
+      --accent-gold: #2f55b5;
+      --accent-spend: #b52f45;
+      --accent-spend-bg: #f5e4e7;
+      --accent-spend-border: #e1acb5;
+      --accent-income: #0c6d58;
+      --accent-income-bg: #dfece9;
+      --accent-income-border: #9ec5bc;
+      --accent-goal: #2f55b5;
+      --accent-goal-bg: #e1e5ee;
+      --accent-goal-border: #a1b2de;
+      --input-bg: #ffffff;
+      --btn-primary-bg: #2f55b5;
+      --btn-primary-text: #ffffff;
+      --btn-secondary-bg: #e1e5ee;
+      --btn-secondary-text: #161c2c;
+      --toast-bg: #161c2c;
+      --toast-text: #eef0f5;
+      --ledger-stamp: #2f55b5;
+    }
+
+    :root[data-theme-preset="moon"][data-theme="dark"] {
+      --bg-desk: #0b0d14;
+      --bg-page: #0b0d14;
+      --bg-page-inner: #0b0d14;
+      --bg-card: #181b26;
+      --bg-card-subtle: #272c3b;
+      --border-color: #2a2f40;
+      --border-strong: #454d66;
+      --border-focus: #a9c8ff;
+      --ruled-line: #2a2f40;
+      --text-primary: #f4f6fc;
+      --text-secondary: #b7bed1;
+      --text-muted: #9ca4ba;
+      --accent-gold: #a9c8ff;
+      --accent-spend: #ff8d98;
+      --accent-spend-bg: #362a35;
+      --accent-spend-border: #744954;
+      --accent-income: #7fe0c2;
+      --accent-income-bg: #25353a;
+      --accent-income-border: #416a64;
+      --accent-goal: #a9c8ff;
+      --accent-goal-bg: #272c3b;
+      --accent-goal-border: #596988;
+      --input-bg: #0b0d14;
+      --btn-primary-bg: #a9c8ff;
+      --btn-primary-text: #0c1526;
+      --btn-secondary-bg: #272c3b;
+      --btn-secondary-text: #f4f6fc;
+      --toast-bg: #f4f6fc;
+      --toast-text: #0b0d14;
+      --ledger-stamp: #a9c8ff;
+    }
+
+    .scene-moon {
+      --scene-ground: #eef0f5;
+      --scene-sky: linear-gradient(#b9c6e2,#e2e7f1);
+      --s-star: #7484a8;
+      --s-earth: #5b9de0;
+      --s-land: #6cbf8a;
+      --s-shade: #2d4f8a;
+      --s-far: #c3cad9;
+      --s-mid: #d5dae5;
+      --s-pit: #b4bccd;
+      --s-ship: #ffffff;
+      --s-ship2: #e8604f;
+    }
+
+    [data-theme="dark"] .scene-moon {
+      --scene-ground: #0b0d14;
+      --scene-sky: linear-gradient(#05060b,#141a2c);
+      --s-star: #ffffff;
+      --s-earth: #4b93e0;
+      --s-land: #63bd86;
+      --s-shade: #0a1230;
+      --s-far: #5d6478;
+      --s-mid: #3c4254;
+      --s-pit: #2b3040;
+      --s-ship: #f1f3fa;
+      --s-ship2: #ff7f66;
+    }
+
+    :root[data-theme-preset="galaxy"] {
+      --bg-desk: #f8ecfb;
+      --bg-page: #f8ecfb;
+      --bg-page-inner: #f8ecfb;
+      --bg-card: #ffffff;
+      --bg-card-subtle: #f1dcf6;
+      --border-color: #e6cbee;
+      --border-strong: #d0a8dd;
+      --border-focus: #9425a6;
+      --ruled-line: #e6cbee;
+      --text-primary: #2c1138;
+      --text-secondary: #664a72;
+      --text-muted: #775a83;
+      --accent-gold: #9425a6;
+      --accent-spend: #bb2a4d;
+      --accent-spend-bg: #f6e3e8;
+      --accent-spend-border: #e4aab8;
+      --accent-income: #0b6f5c;
+      --accent-income-bg: #dfecea;
+      --accent-income-border: #9dc5be;
+      --accent-goal: #9425a6;
+      --accent-goal-bg: #f1dcf6;
+      --accent-goal-border: #cf9dd7;
+      --input-bg: #ffffff;
+      --btn-primary-bg: #9425a6;
+      --btn-primary-text: #ffffff;
+      --btn-secondary-bg: #f1dcf6;
+      --btn-secondary-text: #2c1138;
+      --toast-bg: #2c1138;
+      --toast-text: #f8ecfb;
+      --ledger-stamp: #9425a6;
+    }
+
+    :root[data-theme-preset="galaxy"][data-theme="dark"] {
+      --bg-desk: #0c0718;
+      --bg-page: #0c0718;
+      --bg-page-inner: #0c0718;
+      --bg-card: #1b1130;
+      --bg-card-subtle: #2e1d4d;
+      --border-color: #302050;
+      --border-strong: #523884;
+      --border-focus: #f19bff;
+      --ruled-line: #302050;
+      --text-primary: #faf2ff;
+      --text-secondary: #cbb6e2;
+      --text-muted: #b19bc9;
+      --accent-gold: #f19bff;
+      --accent-spend: #ff8fa0;
+      --accent-spend-bg: #39213f;
+      --accent-spend-border: #76435d;
+      --accent-income: #76e6cb;
+      --accent-income-bg: #272d44;
+      --accent-income-border: #3f666e;
+      --accent-goal: #f19bff;
+      --accent-goal-bg: #2e1d4d;
+      --accent-goal-border: #7b4f8d;
+      --input-bg: #0c0718;
+      --btn-primary-bg: #f19bff;
+      --btn-primary-text: #26092e;
+      --btn-secondary-bg: #2e1d4d;
+      --btn-secondary-text: #faf2ff;
+      --toast-bg: #faf2ff;
+      --toast-text: #0c0718;
+      --ledger-stamp: #f19bff;
+    }
+
+    .scene-galaxy {
+      --scene-ground: #f8ecfb;
+      --scene-sky: radial-gradient(70% 60% at 78% 60%,#ffc4ea,transparent),linear-gradient(#cdbcff,#f3dcfa);
+      --s-star: #8a4bb0;
+      --s-arm: #c46be0;
+      --s-arm2: #5f8df0;
+      --s-core: #fff3c9;
+      --s-haze: #ffffff;
+    }
+
+    [data-theme="dark"] .scene-galaxy {
+      --scene-ground: #0c0718;
+      --scene-sky: radial-gradient(75% 60% at 76% 62%,#5a1f86,transparent),radial-gradient(60% 50% at 10% 90%,#12306b,transparent),linear-gradient(#0c0718,#160b2b);
+      --s-star: #ffffff;
+      --s-arm: #f58cf0;
+      --s-arm2: #7fb2ff;
+      --s-core: #fff0c2;
+      --s-haze: #b56cff;
     }
 
     /* Day and night: one place, four times of day */
@@ -8026,6 +8402,65 @@
 
     .theme-preset-card.is-wide .scene-art {
       aspect-ratio: 360 / 196;
+    }
+
+    /* A world with several versions: one picture, and a button for each version */
+    .world-group {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .world-group .theme-preset-card {
+      flex: none;
+    }
+
+    .theme-preset-card[data-preset="custom"] {
+      align-self: start;
+    }
+
+    /* The galaxy's sky melts into the page */
+    .scene-galaxy .scene-art {
+      -webkit-mask-image: linear-gradient(#000 62%, transparent);
+      mask-image: linear-gradient(#000 62%, transparent);
+    }
+
+    .world-group.is-half {
+      grid-column: auto;
+    }
+
+    .world-options {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: 6px;
+    }
+
+    .world-options button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 56px;
+      padding: 4px 2px;
+      border: 2px solid transparent;
+      border-radius: 16px;
+      background: var(--bg-card-subtle);
+      color: var(--text-primary);
+      font: 700 12px var(--font-sans);
+      cursor: pointer;
+    }
+
+    .world-options button[aria-pressed="true"] {
+      border-color: var(--accent-gold);
+    }
+
+    .world-options svg {
+      width: 20px;
+      height: 20px;
+      color: var(--accent-gold);
     }
 
     .compact-preset-name small {
@@ -9789,7 +10224,7 @@
               <!-- Sub-screen 1: Theme Presets -->
               <div class="appearance-sub-panel" id="subPanelThemePresets" style="display: none;">
                 <p class="appearance-sub-desc">
-                  Each world has its own scene and colours.
+                  Tap a world, then pick your version of it.
                 </p>
                 <div class="compact-presets-grid" id="themePresetsGrid" role="radiogroup" aria-label="Theme Presets">
                   <div class="theme-preset-card is-wide" data-preset="sky" role="radio" aria-checked="false" tabindex="0">
@@ -9797,30 +10232,41 @@
                     <span class="compact-preset-name">Day and night <small>follows the clock</small></span>
                     <span class="compact-preset-check">✓</span>
                   </div>
-                  <div class="theme-preset-card" data-preset="dedun" role="radio" aria-checked="false" tabindex="0">
-                    <div class="scene-thumb scene-dedun"></div>
-                    <span class="compact-preset-name">Dedun</span>
-                    <span class="compact-preset-check">✓</span>
+                  <div class="world-group" id="worldElements">
+                    <div class="theme-preset-card is-wide" data-preset="fire" role="radio" aria-checked="false" tabindex="0">
+                      <div class="scene-thumb"></div>
+                      <span class="compact-preset-name">Elements</span>
+                      <span class="compact-preset-check">✓</span>
+                    </div>
+                    <div class="world-options" role="group" aria-label="Elements">
+                      <button type="button" data-world="fire" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3.500 2-4.500 0 2 1 3 2 3 1-3-1-6 2-9.500z"/></svg>Fire</button>
+                      <button type="button" data-world="water" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16c3 0 3-2 6-2s3 2 6 2 3-2 6-2M3 20c3 0 3-2 6-2s3 2 6 2 3-2 6-2M4 11c2-6 8-8 13-5-3 0-5 2-4 5"/></svg>Water</button>
+                      <button type="button" data-world="earth" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8M12 13a5 5 0 1 0-4.500-7A4 4 0 0 0 8 14h8a4 4 0 0 0 .5-8M7 21h10"/></svg>Earth</button>
+                      <button type="button" data-world="wind" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h6"/></svg>Air</button>
+                    </div>
                   </div>
-                  <div class="theme-preset-card" data-preset="cosmic" role="radio" aria-checked="false" tabindex="0">
-                    <div class="scene-thumb scene-cosmic"></div>
-                    <span class="compact-preset-name">Cosmic</span>
-                    <span class="compact-preset-check">✓</span>
+                  <div class="world-group" id="worldSpace">
+                    <div class="theme-preset-card is-wide" data-preset="cosmic" role="radio" aria-checked="false" tabindex="0">
+                      <div class="scene-thumb"></div>
+                      <span class="compact-preset-name">Space</span>
+                      <span class="compact-preset-check">✓</span>
+                    </div>
+                    <div class="world-options" role="group" aria-label="Space">
+                      <button type="button" data-world="cosmic" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M7.500 14C3 17 1.500 19 2.500 20.500c1.500 2 8-1 13-6S23 5 21.500 3.500C20.500 2.500 18 4 15 7.500"/></svg>Planet</button>
+                      <button type="button" data-world="moon" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/></svg>Moon</button>
+                      <button type="button" data-world="galaxy" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c0-2 3-2 3 .5S12 16 10 15s-3-5 0-7 8 0 8.500 4-2.500 8-7 8.500M12 12c0 2-3 2-3-.5M5.500 12C5 8 8 4 12.500 3.500"/></svg>Galaxy</button>
+                    </div>
                   </div>
-                  <div class="theme-preset-card" data-preset="city" role="radio" aria-checked="false" tabindex="0">
-                    <div class="scene-thumb scene-city"></div>
-                    <span class="compact-preset-name">Neon City</span>
-                    <span class="compact-preset-check">✓</span>
-                  </div>
-                  <div class="theme-preset-card" data-preset="ocean" role="radio" aria-checked="false" tabindex="0">
-                    <div class="scene-thumb scene-ocean"></div>
-                    <span class="compact-preset-name">Ocean</span>
-                    <span class="compact-preset-check">✓</span>
-                  </div>
-                  <div class="theme-preset-card" data-preset="sunset" role="radio" aria-checked="false" tabindex="0">
-                    <div class="scene-thumb scene-sunset"></div>
-                    <span class="compact-preset-name">Sunset</span>
-                    <span class="compact-preset-check">✓</span>
+                  <div class="world-group is-half" id="worldDedun">
+                    <div class="theme-preset-card" data-preset="dedun" role="radio" aria-checked="false" tabindex="0">
+                      <div class="scene-thumb"></div>
+                      <span class="compact-preset-name">Dedun</span>
+                      <span class="compact-preset-check">✓</span>
+                    </div>
+                    <div class="world-options" role="group" aria-label="Dedun">
+                      <button type="button" data-world="dedun" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18a9 9 0 0 1 18 0M7 18a5 5 0 0 1 10 0"/></svg>Rainbow</button>
+                      <button type="button" data-world="city" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V10h6v11M10 21V4h6v17M16 21v-9h4v9M3 21h18M13 8v.01M13 12v.01"/></svg>City</button>
+                    </div>
                   </div>
 
                   <!-- Custom Theme Card -->
@@ -11609,10 +12055,14 @@
       const THEME_PRESETS_DEF = {
         sky: { name: 'Day and night', accent: '#ffd98a', darkDesk: '#0a1130' },
         dedun: { name: 'Dedun', accent: '#b9a3ff', darkDesk: '#15122a' },
-        cosmic: { name: 'Cosmic', accent: '#ffd27a', darkDesk: '#070716' },
-        city: { name: 'Neon City', accent: '#ff5fb0', darkDesk: '#0a0d1c' },
-        ocean: { name: 'Ocean', accent: '#4fd8e0', darkDesk: '#04202e' },
-        sunset: { name: 'Sunset', accent: '#ffb05c', darkDesk: '#20101f' }
+        city: { name: 'City', accent: '#ff5fb0', darkDesk: '#0a0d1c' },
+        fire: { name: 'Fire', accent: '#ff9a4d', darkDesk: '#1c0b0d' },
+        water: { name: 'Water', accent: '#4fd8e0', darkDesk: '#04202e' },
+        earth: { name: 'Earth', accent: '#dcc761', darkDesk: '#0f2016' },
+        wind: { name: 'Air', accent: '#c3b1ff', darkDesk: '#161433' },
+        cosmic: { name: 'Planet', accent: '#ffd27a', darkDesk: '#070716' },
+        moon: { name: 'Moon', accent: '#a9c8ff', darkDesk: '#0b0d14' },
+        galaxy: { name: 'Galaxy', accent: '#f19bff', darkDesk: '#0c0718' }
       };
 
       const FONT_PAIRINGS_DEF = {
@@ -11680,6 +12130,20 @@
         for (let i = 0; i < count; i++) out += draw(rnd, i);
         return out;
       }
+
+      // A soft cloud: the same circles twice, the lit side on top
+      function sceneCloud(x, y, k, seed) {
+        const puffs = (grow, dx, dy) => sceneScatter(seed, 18, (rnd, i) => {
+          const high = i % 3 === 2;
+          const [px, py, r] = [(rnd() - 0.5) * (high ? 70 : 130), high ? -14 - rnd() * 34 : -2 - rnd() * 10, 15 + rnd() * 10];
+          return `<circle cx="${(px + dx).toFixed(0)}" cy="${(py + dy).toFixed(0)}" r="${(r * grow).toFixed(0)}"/>`;
+        });
+        return `<g transform="translate(${x} ${y}) scale(${k})"><g fill="var(--s-cloud2)">${puffs(1, 0, 0)}</g><g fill="var(--s-cloud)">${puffs(0.8, -5, -6)}</g></g>`;
+      }
+
+      // Small things rising up the whole page
+      const sceneRising = (seed, count, size) => sceneScatter(seed, count, rnd =>
+        `<circle class="sc-rise" style="animation-duration: ${(12 + rnd() * 14).toFixed(0)}s; animation-delay: -${(rnd() * 20).toFixed(0)}s;" cx="${(rnd() * 100).toFixed(1)}%" cy="${(100 + rnd() * 10).toFixed(0)}%" r="${(size + rnd() * size * 1.4).toFixed(1)}"/>`);
 
       const SCENES = {
         sky: {
@@ -11797,20 +12261,23 @@
           }
         },
 
-        ocean: {
+        water: {
           art() {
             // One 120-wide swell repeated, so sliding by 120 loops
             const swell = (y, h) => `M0 ${y}${`q30 ${-h} 60 0t60 0`.repeat(4)}V270H0Z`;
-            return `<circle cx="302" cy="108" r="26" fill="var(--s-orb)"/>
-              <g stroke="var(--s-foam)" stroke-width="1.600" stroke-linecap="round" fill="none" opacity="0.7"><path d="M186 92q5-6 9 0q5-6 9 0M210 108q4-5 7 0q4-5 7 0"/></g>
-              <path class="sc-wave2" fill="var(--s-sea1)" d="${swell(186, 14)}"/>
-              <g class="sc-bob"><path d="M232 196h62q-8 14-22 14h-24q-12 0-16-14z" fill="var(--s-boat)"/><path d="M262 194V136" stroke="var(--s-boat)" stroke-width="2.500"/><path d="M265 140q30 22 24 48h-24z" fill="var(--s-sail)"/><path d="M259 148q-20 18-20 40h20z" fill="var(--s-sail2)"/></g>
-              <path class="sc-wave1" fill="var(--s-sea2)" d="${swell(208, 16)}"/>
-              <path class="sc-wave2" fill="var(--s-sea3)" d="${swell(230, 13)}"/>`;
+            const foam = [[262, 146, 9], [278, 141, 11], [297, 142, 12], [315, 151, 12], [327, 166, 10], [330, 182, 7], [246, 153, 7]]
+              .map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('');
+            return `<circle cx="318" cy="96" r="20" fill="var(--s-orb)"/>
+              <g stroke="var(--s-foam)" stroke-width="1.600" stroke-linecap="round" fill="none" opacity="0.7"><path d="M210 66q5-6 9 0q5-6 9 0M234 80q4-5 7 0q4-5 7 0"/></g>
+              <path fill="var(--s-sea1)" d="M96 262C122 214 176 164 252 146C308 136 340 168 328 196C318 180 294 178 282 194C274 208 288 222 360 218V262Z"/>
+              <g fill="none" stroke="var(--s-spray)" stroke-width="4" stroke-linecap="round" opacity="0.75"><path d="M136 246C158 200 200 172 250 163M176 246C192 212 218 192 248 182M218 246C226 222 238 208 256 200"/></g>
+              <g fill="var(--s-spray)">${foam}<circle class="sc-tw1" cx="344" cy="150" r="3"/><circle class="sc-tw2" cx="238" cy="132" r="2.500"/><circle class="sc-tw1" cx="352" cy="176" r="2"/></g>
+              <g class="sc-bob"><g transform="translate(-112 76) scale(0.72)"><path d="M232 196h62q-8 14-22 14h-24q-12 0-16-14z" fill="var(--s-boat)"/><path d="M262 194V136" stroke="var(--s-boat)" stroke-width="3"/><path d="M265 140q30 22 24 48h-24z" fill="var(--s-sail)"/><path d="M259 148q-20 18-20 40h20z" fill="var(--s-sail2)"/></g></g>
+              <path class="sc-wave1" fill="var(--s-sea2)" d="${swell(214, 14)}"/>
+              <path class="sc-wave2" fill="var(--s-sea3)" d="${swell(234, 12)}"/>`;
           },
           air() {
-            const bubbles = sceneScatter(37, 16, rnd =>
-              `<circle class="sc-rise" style="animation-duration: ${(12 + rnd() * 14).toFixed(0)}s; animation-delay: -${(rnd() * 20).toFixed(0)}s;" cx="${(rnd() * 100).toFixed(1)}%" cy="${(100 + rnd() * 10).toFixed(0)}%" r="${(2 + rnd() * 6).toFixed(1)}"/>`);
+            const bubbles = sceneRising(37, 16, 3);
             const fish = (x, y, k, flip) => `<svg x="${x}%" y="${y}%" overflow="visible"><g transform="scale(${flip ? -k : k} ${k})"><path d="M0 0q14-13 30 0l10-8v16l-10-8q-16 13-30 0z"/></g></svg>`;
             // Bubbles stay under the water line
             return `<div class="scene-under"><svg class="scene-air" fill="none" stroke="var(--s-foam)" stroke-width="1.500" opacity="0.45">${bubbles}</svg>
@@ -11818,24 +12285,92 @@
           }
         },
 
-        sunset: {
+        fire: {
           art() {
-            const palm = (x, y, k, lean) => `<g transform="translate(${x} ${y}) scale(${k})" stroke="var(--s-palm)" fill="none" stroke-linecap="round">
-              <path stroke-width="6" d="M0 0Q${lean / 2} -46 ${lean} -92"/>
-              <g stroke-width="5" transform="translate(${lean} -92)"><path d="M0 0Q-22 -20 -46 -4M0 0Q-30 -6 -40 20M0 0Q-10 -30 -30 -34M0 0Q20 -24 46 -8M0 0Q28 -8 40 18M0 0Q8 -30 28 -36"/></g></g>`;
-            return `<circle cx="250" cy="196" r="56" fill="var(--s-halo)"/><circle cx="250" cy="196" r="40" fill="var(--s-sun)"/>
-              <g fill="var(--s-cloud)" class="sc-drift"><rect x="24" y="172" width="92" height="7" rx="3.500"/><rect x="60" y="184" width="70" height="6" rx="3"/><rect x="146" y="92" width="58" height="6" rx="3"/></g>
-              <g stroke="var(--s-palm)" stroke-width="1.800" stroke-linecap="round" fill="none"><path d="M246 84q5-6 9 0q5-6 9 0M226 72q4-5 7 0q4-5 7 0"/></g>
-              <rect y="200" width="360" height="60" fill="var(--s-sea)"/>
-              <g stroke="var(--s-sun)" stroke-width="3" stroke-linecap="round"><path class="sc-tw1" d="M214 207h72M236 221h34"/><path class="sc-tw2" d="M226 214h54M244 228h18"/></g>
-              ${palm(316, 252, 1.15, 14)}${palm(346, 256, 0.85, -16)}
-              <path fill="var(--scene-ground)" d="M0 246Q120 236 220 246T360 232V260H0Z"/>`;
+            return `<g transform="translate(28 14)">${sceneCloud(312, 58, 0.36, 41)}${sceneCloud(272, 92, 0.42, 19)}
+              <circle cx="262" cy="122" r="58" fill="var(--s-halo)" opacity="0.28"/><circle cx="262" cy="122" r="36" fill="var(--s-halo)" opacity="0.45"/>
+              <path fill="var(--s-rock)" d="M112 262L232 122Q262 134 292 122L372 216V262Z"/><path fill="var(--s-rock2)" d="M292 122L372 216V262H304Q316 190 280 128Z"/>
+              <path fill="var(--s-lava)" d="M232 122Q262 134 292 122L284 134Q262 144 240 134Z"/>
+              <path fill="var(--s-lava)" d="M254 134C250 162 276 170 262 196S232 226 244 262H288C274 232 294 212 286 188S272 156 274 134Z"/>
+              <path fill="none" stroke="var(--s-hot)" stroke-width="7" stroke-linecap="round" d="M264 138C262 166 280 172 271 198S254 228 264 258"/>
+              <g fill="var(--s-hot)"><circle class="sc-tw1" cx="244" cy="96" r="3"/><circle class="sc-tw2" cx="286" cy="84" r="2.400"/><circle class="sc-tw1" cx="264" cy="74" r="2"/><circle class="sc-tw2" cx="304" cy="104" r="2.600"/></g></g>
+              <path fill="var(--scene-ground)" d="M0 236C46 206 104 226 160 240S290 232 360 246V262H0Z"/>`;
+          },
+          air: () => `<svg class="scene-air" fill="var(--s-spark)" opacity="0.6">${sceneRising(37, 26, 1.1)}</svg>`
+        },
+
+        earth: {
+          art() {
+            const leaves = list => list.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('');
+            return `<circle cx="118" cy="182" r="34" fill="var(--s-sun)" opacity="0.9"/>
+              <path fill="var(--s-far)" d="M0 214L62 164L118 208L182 148L252 212L322 168L360 188V262H0Z"/>
+              <path fill="var(--s-mid)" d="M0 238C80 204 150 236 220 226S320 214 360 222V262H0Z"/>
+              <g transform="translate(26 14)"><path fill="var(--s-trunk)" d="M258 250C268 214 260 194 242 178L250 171Q266 180 272 194Q274 172 288 160L296 166Q283 186 287 210Q290 232 304 252Z"/>
+              <g fill="var(--s-leaf2)">${leaves([[226, 154, 30], [264, 128, 38], [312, 142, 35], [284, 166, 30]])}</g>
+              <g fill="var(--s-leaf)">${leaves([[220, 145, 22], [258, 117, 29], [306, 131, 26], [280, 154, 18]])}</g></g>
+              <g fill="var(--s-stone)"><path d="M42 248l5-34 13-6 10 8 4 32Z"/><path d="M84 248l4-22 11-3 7 25Z"/></g>
+              <path fill="none" stroke="var(--s-rune)" stroke-width="2.600" stroke-linecap="round" d="M52 234q2-14 12-10t2 10q-6 2-6-4"/>
+              <path fill="var(--scene-ground)" d="M0 246C100 226 200 250 360 236V262H0Z"/>`;
           },
           air() {
-            const flies = sceneScatter(83, 22, (rnd, i) =>
-              `<circle class="sc-tw${1 + (i % 2)}" cx="${(rnd() * 100).toFixed(1)}%" cy="${(40 + rnd() * 60).toFixed(1)}%" r="${(1.2 + rnd() * 1.4).toFixed(1)}"/>`);
-            return `<svg class="scene-air" fill="var(--s-sun)" opacity="0.7">${flies}</svg>`;
+            const flies = sceneScatter(83, 26, (rnd, i) =>
+              `<circle class="sc-tw${1 + (i % 2)}" cx="${(rnd() * 100).toFixed(1)}%" cy="${(36 + rnd() * 64).toFixed(1)}%" r="${(1.2 + rnd() * 1.4).toFixed(1)}"/>`);
+            return `<svg class="scene-air" fill="var(--s-fly)" opacity="0.7">${flies}</svg>`;
           }
+        },
+
+        wind: {
+          art() {
+            const island = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path fill="var(--s-rock)" d="M-58 0C-40 38 -14 44 -4 70C8 48 38 36 58 0Z"/><path fill="var(--s-rock2)" d="M-20 0C-12 28 0 38 -4 70C8 48 38 36 58 0Z"/>
+              <path fill="var(--s-grass)" d="M-62 2C-50 -13 50 -13 62 2C40 13 -40 13 -62 2Z"/><path stroke="var(--s-trunk)" stroke-width="5" d="M-20 -8v-22M18 -8v-16"/>
+              <g fill="var(--s-bloom)"><circle cx="-20" cy="-38" r="17"/><circle cx="18" cy="-28" r="12"/></g><circle cx="-10" cy="-31" r="10" fill="var(--s-bloom2)"/></g>`;
+            return `<g class="sc-drift">${sceneCloud(36, 214, 0.75, 5)}</g>
+              <g class="sc-bob">${island(280, 152, 0.92)}</g><g class="sc-bob" style="animation-delay: -2s;">${island(136, 182, 0.42)}</g>
+              <g fill="none" stroke="var(--s-wind)" stroke-width="3.500" stroke-linecap="round" opacity="0.8"><path d="M176 186C200 170 214 182 214 192S198 200 199 190M214 74C250 60 290 78 336 62"/></g>
+              ${sceneCloud(318, 232, 0.95, 7)}${sceneCloud(170, 244, 0.8, 23)}
+              <path fill="var(--scene-ground)" d="M0 244Q30 226 62 240Q96 222 134 242Q176 228 214 244Q262 226 300 242Q334 228 360 240V262H0Z"/>`;
+          },
+          air() {
+            const petals = sceneScatter(59, 18, rnd => {
+              const [x, y, turn] = [rnd() * 100, rnd() * 100, rnd() * 180];
+              return `<svg x="${x.toFixed(1)}%" y="${y.toFixed(1)}%" overflow="visible"><ellipse rx="5" ry="2.600" transform="rotate(${turn.toFixed(0)})"/></svg>`;
+            });
+            return `<svg class="scene-air sc-rain" style="height: 200%; animation-duration: 34s;" fill="var(--s-bloom)" opacity="0.55">
+              <svg width="100%" height="50%">${petals}</svg><svg y="50%" width="100%" height="50%">${petals}</svg></svg>`;
+          }
+        },
+
+        moon: {
+          art() {
+            const pit = (x, y, rx) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${(rx * 0.3).toFixed(1)}" fill="var(--s-pit)"/>`;
+            return `<g fill="var(--s-star)"><circle class="sc-tw1" cx="214" cy="76" r="1.600"/><circle class="sc-tw2" cx="336" cy="70" r="1.800"/><circle cx="196" cy="176" r="1.400"/><circle class="sc-tw1" cx="148" cy="182" r="1.800"/><circle cx="36" cy="180" r="1.500"/></g>
+              <circle cx="276" cy="136" r="46" fill="var(--s-earth)"/>
+              <g fill="var(--s-land)"><path d="M244 108q14-16 32-14q10 6 0 14q-2 10-14 12q-6 12-14 6q-8-8-4-18z"/><path d="M288 128q16-8 28 0q6 16-6 30q-12 6-14-8q-14-8-8-22z"/><path d="M250 158q12-4 18 4q-2 10-10 10q-8-4-8-14z"/></g>
+              <path fill="var(--s-shade)" opacity="0.45" d="M300 97a46 46 0 0 1-62 65a50 50 0 0 0 62-65z"/>
+              <path fill="var(--s-far)" d="M0 220Q60 192 126 212T250 206T360 196V262H0Z"/>${pit(60, 216, 16)}${pit(200, 220, 12)}
+              <path fill="var(--s-mid)" d="M0 236Q100 214 200 234T360 222V262H0Z"/>${pit(290, 238, 22)}${pit(150, 238, 12)}${pit(30, 244, 14)}
+              <g transform="translate(96 226)"><path stroke="var(--s-ship2)" stroke-width="3" stroke-linecap="round" d="M-9 -8L-16 4M9 -8L16 4"/><path fill="var(--s-ship)" d="M0 -46C12 -36 13 -18 9 -5H-9C-13 -18 -12 -36 0 -46Z"/><path fill="var(--s-ship2)" d="M0 -46C5 -42 8 -37 9.500 -32H-9.500C-8 -37 -5 -42 0 -46Z"/><circle cy="-22" r="4.500" fill="var(--s-earth)"/></g>
+              <path fill="var(--scene-ground)" d="M0 250Q120 236 220 248T360 240V262H0Z"/>`;
+          },
+          air: () => SCENES.cosmic.air()
+        },
+
+        galaxy: {
+          art() {
+            // Two arms of stars winding out from the middle
+            const arm = (turn, color, seed) => `<g fill="var(${color})">${sceneScatter(seed, 130, (rnd, i) => {
+              const far = i / 130;
+              const angle = turn + far * 6.600 + (rnd() - 0.5) * 0.7;
+              const dist = 9 + far * 78 + (rnd() - 0.5) * 12;
+              return `<circle cx="${(Math.cos(angle) * dist).toFixed(1)}" cy="${(Math.sin(angle) * dist * 0.42).toFixed(1)}" r="${(0.8 + rnd() * 2.200 * (1.200 - far)).toFixed(1)}"/>`;
+            })}</g>`;
+            return `<g transform="translate(262 164) rotate(-20)"><ellipse rx="92" ry="38" fill="var(--s-haze)" opacity="0.13"/><ellipse rx="62" ry="25" fill="var(--s-haze)" opacity="0.2"/>
+                ${arm(0, '--s-arm', 31)}${arm(3.140, '--s-arm2', 77)}
+                <ellipse rx="25" ry="13" fill="var(--s-core)" opacity="0.4"/><ellipse rx="14" ry="8" fill="var(--s-core)"/></g>
+              <g fill="var(--s-star)"><path class="sc-tw1" d="M320 82l2.400 7.600l7.600 2.400l-7.600 2.400l-2.400 7.600l-2.400-7.600l-7.600-2.400l7.600-2.400z"/><path class="sc-tw2" d="M66 190l2.400 7.600l7.600 2.400l-7.600 2.400l-2.400 7.600l-2.400-7.600l-7.600-2.400l7.600-2.400z"/><circle cx="128" cy="222" r="2"/></g>
+              <path class="sc-shoot" d="M330 26l34-17" stroke="var(--s-star)" stroke-width="2" stroke-linecap="round"/>`;
+          },
+          air: () => SCENES.cosmic.air()
         }
       };
 
@@ -12086,6 +12621,19 @@
 
       function updateAppearanceUI() {
         // Theme Presets selection
+        // A group's picture follows the version in use, or the last one picked
+        document.querySelectorAll('.world-group').forEach(group => {
+          const card = group.querySelector('.theme-preset-card');
+          if (group.querySelector(`[data-world="${themePreset}"]`)) card.dataset.preset = themePreset;
+          const shown = card.dataset.preset;
+          const thumb = card.querySelector('.scene-thumb');
+          if (thumb.dataset.scene !== shown) {
+            thumb.dataset.scene = shown;
+            thumb.className = `scene-thumb scene-${shown}`;
+            thumb.innerHTML = sceneArt(shown);
+          }
+          group.querySelectorAll('[data-world]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.world === themePreset)));
+        });
         document.querySelectorAll('#themePresetsGrid .theme-preset-card').forEach(card => {
           const isSelected = card.dataset.preset === themePreset;
           card.classList.toggle('active', isSelected);
@@ -12240,7 +12788,16 @@
         // 1. Theme Presets Grid
         document.querySelectorAll('#themePresetsGrid .theme-preset-card').forEach(card => {
           const thumb = card.querySelector('.scene-thumb');
-          if (thumb) thumb.innerHTML = sceneArt(card.dataset.preset);
+          if (thumb && !card.closest('.world-group')) thumb.innerHTML = sceneArt(card.dataset.preset);
+        });
+        document.querySelectorAll('.world-options').forEach(row => {
+          row.addEventListener('click', e => {
+            const btn = e.target.closest('[data-world]');
+            if (!btn) return;
+            const card = row.parentElement.querySelector('.theme-preset-card');
+            card.dataset.preset = btn.dataset.world;
+            card.click();
+          });
         });
         document.querySelectorAll('#themePresetsGrid .theme-preset-card').forEach(card => {
           card.addEventListener('click', () => {
@@ -15858,7 +16415,7 @@
         const sky = gradientToSvg(style.get('--scene-sky') || style.get('--scene-ground'));
         // Stars stay clear of the name and the balance
         const clear = '<clipPath id="clear"><path clip-rule="evenodd" d="M0 0H360V260H0zM8 8h122v38H8zM8 82h206v62H8z"/></clipPath>';
-        const picture = (style.key === 'cosmic' ? scene.air() : '') + scene.art(style.part);
+        const picture = (['cosmic', 'moon', 'galaxy'].includes(style.key) ? scene.air() : '') + scene.art(style.part);
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="780" viewBox="0 0 360 260">${clear}${sky}<g clip-path="url(#clear)">${fill(picture)}</g></svg>`;
         return new Promise((resolve, reject) => {
           const img = new Image();
