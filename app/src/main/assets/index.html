@@ -7323,47 +7323,77 @@
       background: color-mix(in srgb, var(--bg-card) 92%, transparent);
     }
 
-    /* Preset picker */
-    .compact-presets-grid,
+    /* Theme picker: small picture tiles, all on one screen */
     .compact-presets-grid#themePresetsGrid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .world-title {
+      margin: 0 0 6px;
+      font: 700 14px var(--font-sans);
+      color: var(--text-primary);
+    }
+
+    .world-row {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: 8px;
     }
 
     .theme-preset-card[data-preset] {
       position: relative;
       display: block;
+      min-width: 0;
       padding: 0;
-      overflow: hidden;
-      border: 2px solid transparent;
-      border-radius: 20px;
-      background: var(--bg-card-subtle);
+      overflow: visible;
+      border: 0;
+      background: none;
       box-shadow: none;
     }
 
-    .theme-preset-card[data-preset].active {
-      border-color: var(--accent-gold);
+    .theme-preset-card[data-preset] .scene-art {
+      height: clamp(56px, 17vw, 76px);
+      aspect-ratio: auto;
+      border-radius: 14px;
     }
 
     .theme-preset-card .scene-thumb {
       display: block;
+      border-radius: 14px;
       background: var(--scene-ground);
     }
 
-    .theme-preset-card .compact-preset-name {
-      display: flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 0 14px;
-      font-size: 14px;
-      font-weight: 700;
+    .theme-preset-card[data-preset].active .scene-thumb,
+    .theme-preset-card.active #customCompactSwatch {
+      outline: 3px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+
+    .theme-preset-card[data-preset] .compact-preset-name {
+      display: block;
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 18px;
+      letter-spacing: -0.02em;
+      text-align: center;
+      white-space: nowrap;
+      overflow: visible;
       color: var(--text-primary);
+    }
+
+    .theme-preset-card[data-preset].active .compact-preset-name {
+      font-weight: 800;
     }
 
     .theme-preset-card .compact-preset-check {
       position: absolute;
-      right: 14px;
-      bottom: 12px;
+      top: 4px;
+      right: 4px;
+      color: var(--btn-primary-text);
     }
 
     .app-splash-screen {
@@ -8396,78 +8426,10 @@
       --s-line: #fdf3d0;
     }
 
-    .theme-preset-card.is-wide {
-      grid-column: 1 / -1;
-    }
-
-    .theme-preset-card.is-wide .scene-art {
-      aspect-ratio: 360 / 196;
-    }
-
-    /* A world with several versions: one picture, and a button for each version */
-    .world-group {
-      grid-column: 1 / -1;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .world-group .theme-preset-card {
-      flex: none;
-    }
-
-    .theme-preset-card[data-preset="custom"] {
-      align-self: start;
-    }
-
     /* The galaxy's sky melts into the page */
     .scene-galaxy .scene-art {
       -webkit-mask-image: linear-gradient(#000 62%, transparent);
       mask-image: linear-gradient(#000 62%, transparent);
-    }
-
-    .world-group.is-half {
-      grid-column: auto;
-    }
-
-    .world-options {
-      display: grid;
-      grid-auto-flow: column;
-      grid-auto-columns: minmax(0, 1fr);
-      gap: 6px;
-    }
-
-    .world-options button {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      min-height: 56px;
-      padding: 4px 2px;
-      border: 2px solid transparent;
-      border-radius: 16px;
-      background: var(--bg-card-subtle);
-      color: var(--text-primary);
-      font: 700 12px var(--font-sans);
-      cursor: pointer;
-    }
-
-    .world-options button[aria-pressed="true"] {
-      border-color: var(--accent-gold);
-    }
-
-    .world-options svg {
-      width: 20px;
-      height: 20px;
-      color: var(--accent-gold);
-    }
-
-    .compact-preset-name small {
-      margin-left: 6px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-secondary);
     }
 
     .brand-time {
@@ -10223,57 +10185,76 @@
 
               <!-- Sub-screen 1: Theme Presets -->
               <div class="appearance-sub-panel" id="subPanelThemePresets" style="display: none;">
-                <p class="appearance-sub-desc">
-                  Tap a world, then pick your version of it.
-                </p>
                 <div class="compact-presets-grid" id="themePresetsGrid" role="radiogroup" aria-label="Theme Presets">
-                  <div class="theme-preset-card is-wide" data-preset="sky" role="radio" aria-checked="false" tabindex="0">
-                    <div class="scene-thumb scene-sky"></div>
-                    <span class="compact-preset-name">Day and night <small>follows the clock</small></span>
-                    <span class="compact-preset-check">✓</span>
-                  </div>
-                  <div class="world-group" id="worldElements">
-                    <div class="theme-preset-card is-wide" data-preset="fire" role="radio" aria-checked="false" tabindex="0">
-                      <div class="scene-thumb"></div>
-                      <span class="compact-preset-name">Elements</span>
-                      <span class="compact-preset-check">✓</span>
-                    </div>
-                    <div class="world-options" role="group" aria-label="Elements">
-                      <button type="button" data-world="fire" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3.500 2-4.500 0 2 1 3 2 3 1-3-1-6 2-9.500z"/></svg>Fire</button>
-                      <button type="button" data-world="water" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16c3 0 3-2 6-2s3 2 6 2 3-2 6-2M3 20c3 0 3-2 6-2s3 2 6 2 3-2 6-2M4 11c2-6 8-8 13-5-3 0-5 2-4 5"/></svg>Water</button>
-                      <button type="button" data-world="earth" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8M12 13a5 5 0 1 0-4.500-7A4 4 0 0 0 8 14h8a4 4 0 0 0 .5-8M7 21h10"/></svg>Earth</button>
-                      <button type="button" data-world="wind" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h6"/></svg>Air</button>
-                    </div>
-                  </div>
-                  <div class="world-group" id="worldSpace">
-                    <div class="theme-preset-card is-wide" data-preset="cosmic" role="radio" aria-checked="false" tabindex="0">
-                      <div class="scene-thumb"></div>
-                      <span class="compact-preset-name">Space</span>
-                      <span class="compact-preset-check">✓</span>
-                    </div>
-                    <div class="world-options" role="group" aria-label="Space">
-                      <button type="button" data-world="cosmic" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M7.500 14C3 17 1.500 19 2.500 20.500c1.500 2 8-1 13-6S23 5 21.500 3.500C20.500 2.500 18 4 15 7.500"/></svg>Planet</button>
-                      <button type="button" data-world="moon" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/></svg>Moon</button>
-                      <button type="button" data-world="galaxy" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c0-2 3-2 3 .5S12 16 10 15s-3-5 0-7 8 0 8.500 4-2.500 8-7 8.500M12 12c0 2-3 2-3-.5M5.500 12C5 8 8 4 12.500 3.500"/></svg>Galaxy</button>
+                  <div>
+                    <h5 class="world-title">Dedun</h5>
+                    <div class="world-row">
+                      <div class="theme-preset-card" data-preset="sky" role="radio" aria-checked="false" tabindex="0">
+                        <div class="scene-thumb scene-sky"></div>
+                        <span class="compact-preset-name">Day/night</span>
+                        <span class="compact-preset-check">✓</span>
+                      </div>
+                      <div class="theme-preset-card" data-preset="dedun" role="radio" aria-checked="false" tabindex="0">
+                        <div class="scene-thumb scene-dedun"></div>
+                        <span class="compact-preset-name">Rainbow</span>
+                        <span class="compact-preset-check">✓</span>
+                      </div>
+                      <div class="theme-preset-card" data-preset="city" role="radio" aria-checked="false" tabindex="0">
+                        <div class="scene-thumb scene-city"></div>
+                        <span class="compact-preset-name">City</span>
+                        <span class="compact-preset-check">✓</span>
+                      </div>
+                      <div class="theme-preset-card" data-preset="custom" role="radio" aria-checked="false" tabindex="0">
+                        <div class="scene-art" id="customCompactSwatch" style="background: #c9a66b;"></div>
+                        <span class="compact-preset-name">My own</span>
+                        <span class="compact-preset-check">✓</span>
+                      </div>
                     </div>
                   </div>
-                  <div class="world-group is-half" id="worldDedun">
-                    <div class="theme-preset-card" data-preset="dedun" role="radio" aria-checked="false" tabindex="0">
-                      <div class="scene-thumb"></div>
-                      <span class="compact-preset-name">Dedun</span>
-                      <span class="compact-preset-check">✓</span>
-                    </div>
-                    <div class="world-options" role="group" aria-label="Dedun">
-                      <button type="button" data-world="dedun" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18a9 9 0 0 1 18 0M7 18a5 5 0 0 1 10 0"/></svg>Rainbow</button>
-                      <button type="button" data-world="city" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V10h6v11M10 21V4h6v17M16 21v-9h4v9M3 21h18M13 8v.01M13 12v.01"/></svg>City</button>
+                  <div>
+                    <h5 class="world-title">Elements</h5>
+                    <div class="world-row">
+                      <div class="theme-preset-card" data-preset="fire" role="radio" aria-checked="false" tabindex="0">
+                        <div class="scene-thumb scene-fire"></div>
+                        <span class="compact-preset-name">Fire</span>
+                        <span class="compact-preset-check">✓</span>
+                      </div>
+                      <div class="theme-preset-card" data-preset="water" role="radio" aria-checked="false" tabindex="0">
+                        <div class="scene-thumb scene-water"></div>
+                        <span class="compact-preset-name">Water</span>
+                        <span class="compact-preset-check">✓</span>
+                      </div>
+                      <div class="theme-preset-card" data-preset="earth" role="radio" aria-checked="false" tabindex="0">
+                        <div class="scene-thumb scene-earth"></div>
+                        <span class="compact-preset-name">Earth</span>
+                        <span class="compact-preset-check">✓</span>
+                      </div>
+                      <div class="theme-preset-card" data-preset="wind" role="radio" aria-checked="false" tabindex="0">
+                        <div class="scene-thumb scene-wind"></div>
+                        <span class="compact-preset-name">Air</span>
+                        <span class="compact-preset-check">✓</span>
+                      </div>
                     </div>
                   </div>
-
-                  <!-- Custom Theme Card -->
-                  <div class="theme-preset-card" data-preset="custom" role="radio" aria-checked="false" tabindex="0">
-                    <div class="scene-art" id="customCompactSwatch" style="background: #c9a66b;"></div>
-                    <span class="compact-preset-name">My own</span>
-                    <span class="compact-preset-check">✓</span>
+                  <div>
+                    <h5 class="world-title">Space</h5>
+                    <div class="world-row">
+                      <div class="theme-preset-card" data-preset="cosmic" role="radio" aria-checked="false" tabindex="0">
+                        <div class="scene-thumb scene-cosmic"></div>
+                        <span class="compact-preset-name">Planet</span>
+                        <span class="compact-preset-check">✓</span>
+                      </div>
+                      <div class="theme-preset-card" data-preset="moon" role="radio" aria-checked="false" tabindex="0">
+                        <div class="scene-thumb scene-moon"></div>
+                        <span class="compact-preset-name">Moon</span>
+                        <span class="compact-preset-check">✓</span>
+                      </div>
+                      <div class="theme-preset-card" data-preset="galaxy" role="radio" aria-checked="false" tabindex="0">
+                        <div class="scene-thumb scene-galaxy"></div>
+                        <span class="compact-preset-name">Galaxy</span>
+                        <span class="compact-preset-check">✓</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
@@ -12374,8 +12355,8 @@
         }
       };
 
-      function sceneArt(key) {
-        return `<div class="scene-art"><svg viewBox="0 0 360 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${SCENES[key].art()}</svg></div>`;
+      function sceneArt(key, view = '0 0 360 260') {
+        return `<div class="scene-art"><svg viewBox="${view}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${SCENES[key].art()}</svg></div>`;
       }
 
       function renderScene() {
@@ -12621,19 +12602,6 @@
 
       function updateAppearanceUI() {
         // Theme Presets selection
-        // A group's picture follows the version in use, or the last one picked
-        document.querySelectorAll('.world-group').forEach(group => {
-          const card = group.querySelector('.theme-preset-card');
-          if (group.querySelector(`[data-world="${themePreset}"]`)) card.dataset.preset = themePreset;
-          const shown = card.dataset.preset;
-          const thumb = card.querySelector('.scene-thumb');
-          if (thumb.dataset.scene !== shown) {
-            thumb.dataset.scene = shown;
-            thumb.className = `scene-thumb scene-${shown}`;
-            thumb.innerHTML = sceneArt(shown);
-          }
-          group.querySelectorAll('[data-world]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.world === themePreset)));
-        });
         document.querySelectorAll('#themePresetsGrid .theme-preset-card').forEach(card => {
           const isSelected = card.dataset.preset === themePreset;
           card.classList.toggle('active', isSelected);
@@ -12788,16 +12756,7 @@
         // 1. Theme Presets Grid
         document.querySelectorAll('#themePresetsGrid .theme-preset-card').forEach(card => {
           const thumb = card.querySelector('.scene-thumb');
-          if (thumb && !card.closest('.world-group')) thumb.innerHTML = sceneArt(card.dataset.preset);
-        });
-        document.querySelectorAll('.world-options').forEach(row => {
-          row.addEventListener('click', e => {
-            const btn = e.target.closest('[data-world]');
-            if (!btn) return;
-            const card = row.parentElement.querySelector('.theme-preset-card');
-            card.dataset.preset = btn.dataset.world;
-            card.click();
-          });
+          if (thumb) thumb.innerHTML = sceneArt(card.dataset.preset, '156 62 204 190'); // zoomed in on the main thing
         });
         document.querySelectorAll('#themePresetsGrid .theme-preset-card').forEach(card => {
           card.addEventListener('click', () => {
